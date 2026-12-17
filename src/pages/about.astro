@@ -45,6 +45,10 @@ const security = [
   },
 ];
 
+// People in alphabetical order by surname (or by the only name, for a handle like freQniK).
+const surname = (name: string) => name.split(' ').at(-1)!;
+const byName = [...people].sort((a, b) => surname(a.name).localeCompare(surname(b.name), 'en', { sensitivity: 'base' }));
+
 const community = [
   {
     year: '2021',
@@ -235,7 +239,7 @@ const community = [
         <h2 id="people"><Key />People I've worked with</h2>
         <ul class="people">
           {
-            people.map((p) => (
+            byName.map((p) => (
               <li>
                 <h3>{p.name}</h3>
                 <p class="muted">{p.who}</p>
