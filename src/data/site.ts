@@ -305,7 +305,7 @@ export const people: { name: string; who: string; with: string; links: { label: 
   {
     name: 'Pietro Biondi',
     who: 'PhD in automotive security at the University of Catania, author of the TOUCAN and CINNAMON protocols for in-vehicle networks.',
-    with: 'A close friend I went through university with. CTFs, GDG Catania events: we were always there together.',
+    with: 'A close friend since university, and one of the people who mattered most to me in those years. We studied together, played CTFs on the same team and went to GDG Catania events side by side.',
     links: [
       { label: 'Website', href: 'https://pietrobiondi.github.io/' },
       { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=hzxroXwAAAAJ' },
