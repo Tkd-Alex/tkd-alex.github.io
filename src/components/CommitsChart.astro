@@ -20,7 +20,7 @@ const band = (W - pad.l - pad.r) / rows.length;
 const barW = Math.min(36, band * 0.62);
 const y = (v: number) => pad.t + (1 - v / peak.commits) * (H - pad.t - pad.b);
 ---
-<figure class="chart">
+<figure class="chart" data-reveal>
   <figcaption>
     <span class="chart-title">
       {now.commits} commits so far in {now.year}; the peak was {peak.year} with {peak.commits}
@@ -43,6 +43,7 @@ const y = (v: number) => pad.t + (1 - v / peak.commits) * (H - pad.t - pad.b);
               height={H - pad.b - top}
               rx="2"
               class={current ? 'bar is-now' : 'bar'}
+              style={`--i:${i}`}
             >
               <title>{`${r.year}: ${r.commits} commits`}</title>
             </rect>
@@ -87,6 +88,15 @@ const y = (v: number) => pad.t + (1 - v / peak.commits) * (H - pad.t - pad.b);
   .bar {
     fill: var(--muted);
     opacity: 0.6;
+    transform-box: fill-box;
+    transform-origin: bottom;
+    transition: transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bar {
+    transition-delay: calc(var(--i, 0) * 40ms);
+  }
+  :global(.is-armed:not(.is-on)) .bar {
+    transform: scaleY(0);
   }
   .bar.is-now {
     fill: var(--signal);
