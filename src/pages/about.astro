@@ -72,184 +72,184 @@ const community = [
 <Base title="About" description="Alessandro Maggio, IT Security Auditor at Poste Italiane: background, work, study, security track record and certifications.">
   <div class="page with-spy">
     <div>
-    <header class="intro">
-      <img src="/images/alessandro.webp" alt="Alessandro Maggio" width="160" height="160" />
-      <div>
-        <h1>About</h1>
-        <p class="muted">IT Security Auditor, Rome.</p>
-      </div>
-    </header>
+      <header class="intro">
+        <img src="/images/alessandro.webp" alt="Alessandro Maggio" width="160" height="160" />
+        <div>
+          <h1>About</h1>
+          <p class="muted">IT Security Auditor, Rome.</p>
+        </div>
+      </header>
 
-    <section class="prose story" id="story" data-spy="story">
-      <p>
-        I started writing code at 14, in Sicily. My first real release was MSN Skin Maker in 2010, a Windows tool for
-        custom Messenger skins, shared on Italian forums and download sites and updated up to version 3.0. I've built
-        things ever since, mostly to make a computer do the boring part for me: if a task repeats, I write a bot for
-        it.
-      </p>
-      <p>
-        At the University of Catania I studied computer science, then networks and security. I published a paper on a
-        string-matching research tool at the Prague Stringology Conference, wrote my bachelor's thesis on a Telegram bot,
-        and my master's thesis on penetration testing instant-messaging apps. CyberChallenge.IT turned security from a
-        course into a habit.
-      </p>
-      <p>
-        Since then I've worked on the defensive side: research on text analysis at the university, incident response
-        and threat-intelligence automation in Sogei's CERT, and now application security and compliance automation at
-        Poste Italiane.
-      </p>
-      <p>
-        Outside work I keep shipping. My Twitch channel-points miner passed 240,000 Docker pulls and lives on in a
-        community fork. I wrote Sentinel's JavaScript SDK and the ChibaTunnel dVPN client, and I run a validator on the
-        chain. For two shops in my town I've built and run their management software since 2016. Lately I also build
-        with AI agents, and <a href="/writing/">I write about how that goes</a>.
-      </p>
-    </section>
+      <section class="prose story" id="story" data-spy="story">
+        <p>
+          I started writing code at 14, in Sicily. My first real release was MSN Skin Maker in 2010, a Windows tool for
+          custom Messenger skins, shared on Italian forums and download sites and updated up to version 3.0. I've built
+          things ever since, mostly to make a computer do the boring part for me: if a task repeats, I write a bot for
+          it.
+        </p>
+        <p>
+          At the University of Catania I studied computer science, then networks and security. I published a paper on a
+          string-matching research tool at the Prague Stringology Conference, wrote my bachelor's thesis on a Telegram bot,
+          and my master's thesis on penetration testing instant-messaging apps. CyberChallenge.IT turned security from a
+          course into a habit.
+        </p>
+        <p>
+          Since then I've worked on the defensive side: research on text analysis at the university, incident response
+          and threat-intelligence automation in Sogei's CERT, and now application security and compliance automation at
+          Poste Italiane.
+        </p>
+        <p>
+          Outside work I keep shipping. My Twitch channel-points miner passed 240,000 Docker pulls and lives on in a
+          community fork. I wrote Sentinel's JavaScript SDK and the ChibaTunnel dVPN client, and I run a validator on the
+          chain. For two shops in my town I've built and run their management software since 2016. Lately I also build
+          with AI agents, and <a href="/writing/">I write about how that goes</a>.
+        </p>
+      </section>
 
-    <section class="block" aria-labelledby="exp" data-spy="exp">
-      <h2 id="exp"><Key />Work</h2>
-      <ol class="timeline">
-        {
-          experience.map((e) => (
-            <li class:list={[{ 'is-now': !e.end }]}>
-              <p class="when num">{span(e.start, e.end)}</p>
-              <div>
-                <h3>
-                  {e.role}, {e.org}
-                </h3>
-                <p class="muted">{e.unit}</p>
-                {e.points.length > 0 && (
-                  <ul>
-                    {e.points.map((p) => (
-                      <li>{p}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="cv"><a href={profile.cv}>Download the full CV (PDF)</a></p>
-    </section>
+      <section class="block" aria-labelledby="exp" data-spy="exp">
+        <h2 id="exp"><Key />Work</h2>
+        <ol class="timeline">
+          {
+            experience.map((e) => (
+              <li class:list={[{ 'is-now': !e.end }]}>
+                <p class="when num">{span(e.start, e.end)}</p>
+                <div>
+                  <h3>
+                    {e.role}, {e.org}
+                  </h3>
+                  <p class="muted">{e.unit}</p>
+                  {e.points.length > 0 && (
+                    <ul>
+                      {e.points.map((p) => (
+                        <li>{p}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="cv"><a href={profile.cv}>Download the full CV (PDF)</a></p>
+      </section>
 
-    <section class="block" aria-labelledby="edu" data-spy="edu">
-      <h2 id="edu"><Key />Study and research</h2>
-      <ol class="timeline">
-        {
-          education.map((e) => (
-            <li>
-              <p class="when num">{e.years}</p>
-              <div>
-                <h3>{e.degree}</h3>
-                <p class="muted">
-                  {e.school}
-                  {e.grade && `, ${e.grade}`}
-                </p>
+      <section class="block" aria-labelledby="edu" data-spy="edu">
+        <h2 id="edu"><Key />Study and research</h2>
+        <ol class="timeline">
+          {
+            education.map((e) => (
+              <li>
+                <p class="when num">{e.years}</p>
+                <div>
+                  <h3>{e.degree}</h3>
+                  <p class="muted">
+                    {e.school}
+                    {e.grade && `, ${e.grade}`}
+                  </p>
+                  <p>
+                    Thesis: {e.href ? <a href={e.href}>{e.thesis}</a> : e.thesis}
+                    {e.advisors && <span class="muted"> ({e.advisors})</span>}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+          <li>
+            <p class="when num">2016</p>
+            <div>
+              <h3>
+                <a href="http://stringology.org/event/2016/p09.html">The String Matching Algorithms Research Tool</a>
+              </h3>
+              <p class="muted">
+                Prague Stringology Conference 2016, with S. Faro, T. Lecroq, S. Borzì and S. Di Mauro. I built the{' '}
+                <a href="https://github.com/smart-tool/smart-gui">SMART graphical interface</a>.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="block" aria-labelledby="sec" data-spy="sec">
+        <h2 id="sec"><Key />Security track record</h2>
+        <ol class="rows">
+          {
+            security.map((s) => (
+              <li>
+                <p class="when num">{s.year}</p>
                 <p>
-                  Thesis: {e.href ? <a href={e.href}>{e.thesis}</a> : e.thesis}
-                  {e.advisors && <span class="muted"> ({e.advisors})</span>}
+                  {s.what}
+                  <span class="row-links">
+                    {s.links.map((l) => (
+                      <a href={l.href}>{l.label}</a>
+                    ))}
+                  </span>
                 </p>
-              </div>
-            </li>
-          ))
-        }
-        <li>
-          <p class="when num">2016</p>
-          <div>
-            <h3>
-              <a href="http://stringology.org/event/2016/p09.html">The String Matching Algorithms Research Tool</a>
-            </h3>
-            <p class="muted">
-              Prague Stringology Conference 2016, with S. Faro, T. Lecroq, S. Borzì and S. Di Mauro. I built the{' '}
-              <a href="https://github.com/smart-tool/smart-gui">SMART graphical interface</a>.
-            </p>
-          </div>
-        </li>
-      </ol>
-    </section>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
 
-    <section class="block" aria-labelledby="sec" data-spy="sec">
-      <h2 id="sec"><Key />Security track record</h2>
-      <ol class="rows">
-        {
-          security.map((s) => (
-            <li>
-              <p class="when num">{s.year}</p>
-              <p>
-                {s.what}
-                <span class="row-links">
-                  {s.links.map((l) => (
+      <section class="block" aria-labelledby="certs" data-spy="certs">
+        <h2 id="certs"><Key />Certifications</h2>
+        <ol class="rows">
+          {
+            certifications.map((c) => (
+              <li>
+                <p class="when num">{c.date}</p>
+                <p>
+                  {c.name} <span class="muted">{c.issuer}</span>
+                  <span class="cred num muted">
+                    ID {c.id}
+                    {c.href && <a href={c.href}>Verify on {c.via}</a>}
+                  </span>
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="block" aria-labelledby="community" data-spy="community">
+        <h2 id="community"><Key />Teaching and community</h2>
+        <ol class="rows">
+          {
+            community.map((s) => (
+              <li>
+                <p class="when num">{s.year}</p>
+                <p>
+                  {s.what}
+                  <span class="row-links">
+                    {s.links.map((l) => (
+                      <a href={l.href}>{l.label}</a>
+                    ))}
+                  </span>
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="block" aria-labelledby="people" data-spy="people">
+        <h2 id="people"><Key />People I've worked with</h2>
+        <ul class="people">
+          {
+            people.map((p) => (
+              <li>
+                <h3>{p.name}</h3>
+                <p class="muted">{p.who}</p>
+                {p.with && <p>{p.with}</p>}
+                <p class="row-links">
+                  {p.links.map((l) => (
                     <a href={l.href}>{l.label}</a>
                   ))}
-                </span>
-              </p>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
-
-    <section class="block" aria-labelledby="certs" data-spy="certs">
-      <h2 id="certs"><Key />Certifications</h2>
-      <ol class="rows">
-        {
-          certifications.map((c) => (
-            <li>
-              <p class="when num">{c.date}</p>
-              <p>
-                {c.name} <span class="muted">{c.issuer}</span>
-                <span class="cred num muted">
-                  ID {c.id}
-                  {c.href && <a href={c.href}>Verify on {c.via}</a>}
-                </span>
-              </p>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
-
-    <section class="block" aria-labelledby="community" data-spy="community">
-      <h2 id="community"><Key />Teaching and community</h2>
-      <ol class="rows">
-        {
-          community.map((s) => (
-            <li>
-              <p class="when num">{s.year}</p>
-              <p>
-                {s.what}
-                <span class="row-links">
-                  {s.links.map((l) => (
-                    <a href={l.href}>{l.label}</a>
-                  ))}
-                </span>
-              </p>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
-
-    <section class="block" aria-labelledby="people" data-spy="people">
-      <h2 id="people"><Key />People I've worked with</h2>
-      <ul class="people">
-        {
-          people.map((p) => (
-            <li>
-              <h3>{p.name}</h3>
-              <p class="muted">{p.who}</p>
-              {p.with && <p>{p.with}</p>}
-              <p class="row-links">
-                {p.links.map((l) => (
-                  <a href={l.href}>{l.label}</a>
-                ))}
-              </p>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
     </div>
     <ScrollSpy
       items={[
