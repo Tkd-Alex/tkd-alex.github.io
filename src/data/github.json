@@ -1,0 +1,697 @@
+{
+  "fetchedAt": "2026-12-17T10:00:32.371Z",
+  "profile": {
+    "login": "Tkd-Alex",
+    "followers": 130,
+    "publicRepos": 56,
+    "since": "2015-08-31"
+  },
+  "totals": {
+    "stars": 1507,
+    "forks": 894,
+    "commits": 1739,
+    "externalPrsMerged": 32,
+    "dockerPulls": 244170,
+    "pypiLastMonth": 314
+  },
+  "languages": [
+    {
+      "name": "PHP",
+      "bytes": 1344913
+    },
+    {
+      "name": "Python",
+      "bytes": 809925
+    },
+    {
+      "name": "TypeScript",
+      "bytes": 694185
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 417197
+    },
+    {
+      "name": "HTML",
+      "bytes": 374936
+    },
+    {
+      "name": "CSS",
+      "bytes": 223300
+    },
+    {
+      "name": "C++",
+      "bytes": 218707
+    },
+    {
+      "name": "Java",
+      "bytes": 188676
+    },
+    {
+      "name": "C#",
+      "bytes": 171208
+    },
+    {
+      "name": "Go",
+      "bytes": 109666
+    },
+    {
+      "name": "Assembly",
+      "bytes": 34846
+    },
+    {
+      "name": "Processing",
+      "bytes": 16268
+    },
+    {
+      "name": "Shell",
+      "bytes": 9482
+    },
+    {
+      "name": "NSIS",
+      "bytes": 2244
+    },
+    {
+      "name": "Dockerfile",
+      "bytes": 2194
+    },
+    {
+      "name": "ShaderLab",
+      "bytes": 1170
+    },
+    {
+      "name": "Hack",
+      "bytes": 633
+    },
+    {
+      "name": "Batchfile",
+      "bytes": 34
+    }
+  ],
+  "commitsByYear": [
+    {
+      "year": 2016,
+      "commits": 31
+    },
+    {
+      "year": 2017,
+      "commits": 281
+    },
+    {
+      "year": 2018,
+      "commits": 305
+    },
+    {
+      "year": 2019,
+      "commits": 43
+    },
+    {
+      "year": 2020,
+      "commits": 217
+    },
+    {
+      "year": 2021,
+      "commits": 411
+    },
+    {
+      "year": 2022,
+      "commits": 19
+    },
+    {
+      "year": 2023,
+      "commits": 121
+    },
+    {
+      "year": 2024,
+      "commits": 8
+    },
+    {
+      "year": 2026,
+      "commits": 303
+    }
+  ],
+  "externalContributions": [
+    {
+      "repo": "GramAddict/bot",
+      "prs": 8
+    },
+    {
+      "repo": "MathNodes/meile-gui",
+      "prs": 6
+    },
+    {
+      "repo": "ctrl-Felix/mospy",
+      "prs": 2
+    },
+    {
+      "repo": "eco-stake/validator-registry",
+      "prs": 2
+    },
+    {
+      "repo": "MathNodes/sentinel-python-sdk",
+      "prs": 2
+    },
+    {
+      "repo": "cosmostation/chainlist",
+      "prs": 2
+    },
+    {
+      "repo": "anmol098/waka-readme-stats",
+      "prs": 2
+    },
+    {
+      "repo": "ohld/igbot",
+      "prs": 2
+    },
+    {
+      "repo": "sentinel-official/sentinel-js-sdk",
+      "prs": 1
+    },
+    {
+      "repo": "PetrVys/MotionPhoto2",
+      "prs": 1
+    },
+    {
+      "repo": "MathNodes/cosmospy-protobuf",
+      "prs": 1
+    },
+    {
+      "repo": "public-awesome/stargaze-tools",
+      "prs": 1
+    },
+    {
+      "repo": "d8ahazard/Phlex",
+      "prs": 1
+    },
+    {
+      "repo": "UNICT-DMI/Telegram-DMI-Bot",
+      "prs": 1
+    }
+  ],
+  "repos": [
+    {
+      "name": "Twitch-Channel-Points-Miner-v2",
+      "description": "A simple script that will watch a stream for you and earn the channel points.",
+      "url": "https://github.com/Tkd-Alex/Twitch-Channel-Points-Miner-v2",
+      "homepage": null,
+      "language": "Python",
+      "stars": 1278,
+      "forks": 807,
+      "commits": 425,
+      "created": "2021-01-11",
+      "pushed": "2026-07-20",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "Telegram-InstaPy-Scheduling",
+      "description": "A Telegram bot for scheduling InstaPy",
+      "url": "https://github.com/Tkd-Alex/Telegram-InstaPy-Scheduling",
+      "homepage": null,
+      "language": "Python",
+      "stars": 154,
+      "forks": 37,
+      "commits": 76,
+      "created": "2017-09-09",
+      "pushed": "2022-12-08",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "dvpn-node-spawner",
+      "description": "Dashboard for manage and spawn dvpn-node",
+      "url": "https://github.com/Tkd-Alex/dvpn-node-spawner",
+      "homepage": null,
+      "language": "Python",
+      "stars": 13,
+      "forks": 4,
+      "commits": 122,
+      "created": "2023-08-29",
+      "pushed": "2024-01-28",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "Garcon-Restaurant-Manager",
+      "description": "Garçon - Manager application for restaurant",
+      "url": "https://github.com/Tkd-Alex/Garcon-Restaurant-Manager",
+      "homepage": null,
+      "language": "JavaScript",
+      "stars": 12,
+      "forks": 11,
+      "commits": 101,
+      "created": "2017-07-10",
+      "pushed": "2017-09-25",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "AddMeFast-Bot2016",
+      "description": "Bot for AddMeFast updated 2016. It work with the most popular Social Network. ",
+      "url": "https://github.com/Tkd-Alex/AddMeFast-Bot2016",
+      "homepage": null,
+      "language": "JavaScript",
+      "stars": 9,
+      "forks": 12,
+      "commits": 6,
+      "created": "2016-03-09",
+      "pushed": "2017-04-27",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "ChibaTunnel",
+      "description": "The next generation of privacy. Multi-platform, multi-language, and fully decentralized. Connect to a global marketplace of community-hosted nodes with absolute anonymity.",
+      "url": "https://github.com/Tkd-Alex/ChibaTunnel",
+      "homepage": "http://chibatunnel.xyz/",
+      "language": "TypeScript",
+      "stars": 7,
+      "forks": 3,
+      "commits": 172,
+      "created": "2026-04-10",
+      "pushed": "2026-08-08",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "Food-Classification",
+      "description": "A Social Media Management project. Feature collection with BOW. Pics classification with k­-NN.",
+      "url": "https://github.com/Tkd-Alex/Food-Classification",
+      "homepage": null,
+      "language": "Python",
+      "stars": 7,
+      "forks": 4,
+      "commits": 6,
+      "created": "2017-03-13",
+      "pushed": "2018-05-06",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "GDG-Avatar",
+      "description": "This tool allow the user to create simple GDG avatar.",
+      "url": "https://github.com/Tkd-Alex/GDG-Avatar",
+      "homepage": "https://tkd-alex.github.io/GDG-Avatar/",
+      "language": "JavaScript",
+      "stars": 5,
+      "forks": 1,
+      "commits": 10,
+      "created": "2016-12-01",
+      "pushed": "2017-03-30",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "tkd-alex",
+      "description": "This is a special repository, go on my profile and see the magic 🪄",
+      "url": "https://github.com/Tkd-Alex/tkd-alex",
+      "homepage": null,
+      "language": null,
+      "stars": 4,
+      "forks": 2,
+      "commits": 30,
+      "created": "2020-08-13",
+      "pushed": "2026-05-25",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "AngularJS-Bootstrap-Template",
+      "description": " Simple template for AngularJS and Bootstrap",
+      "url": "https://github.com/Tkd-Alex/AngularJS-Bootstrap-Template",
+      "homepage": null,
+      "language": "HTML",
+      "stars": 3,
+      "forks": 0,
+      "commits": 7,
+      "created": "2017-02-01",
+      "pushed": "2017-02-01",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "PHP-DMI-API",
+      "description": "PHP-DMI-API is the api of DMI (CT) website developed in PHP.",
+      "url": "https://github.com/Tkd-Alex/PHP-DMI-API",
+      "homepage": null,
+      "language": "PHP",
+      "stars": 3,
+      "forks": 2,
+      "commits": 21,
+      "created": "2016-11-09",
+      "pushed": "2017-03-23",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "Telegram-WhatWeDo-Bot",
+      "description": "This bot work on telegram bot and help the people to organize her meeting",
+      "url": "https://github.com/Tkd-Alex/Telegram-WhatWeDo-Bot",
+      "homepage": null,
+      "language": "Python",
+      "stars": 3,
+      "forks": 0,
+      "commits": 76,
+      "created": "2018-10-17",
+      "pushed": "2018-12-07",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "IG-WhoUnfollowed",
+      "description": "Who have unfollowed you? Telegram notify you!",
+      "url": "https://github.com/Tkd-Alex/IG-WhoUnfollowed",
+      "homepage": null,
+      "language": "Python",
+      "stars": 2,
+      "forks": 2,
+      "commits": 50,
+      "created": "2018-04-26",
+      "pushed": "2022-12-08",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "Assembly-Exercise-2012",
+      "description": "A collection of assembly exercise developed in 2012 at the high school",
+      "url": "https://github.com/Tkd-Alex/Assembly-Exercise-2012",
+      "homepage": null,
+      "language": "Assembly",
+      "stars": 1,
+      "forks": 0,
+      "commits": 17,
+      "created": "2017-04-22",
+      "pushed": "2017-04-22",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "Conky-Todo-Momentum",
+      "description": "Conky Script to read the Todo of Momentum",
+      "url": "https://github.com/Tkd-Alex/Conky-Todo-Momentum",
+      "homepage": null,
+      "language": "Shell",
+      "stars": 1,
+      "forks": 0,
+      "commits": 11,
+      "created": "2017-02-27",
+      "pushed": "2017-02-28",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "FlickrPhotoSearch",
+      "description": "AngularJS Photo Search for Flickr",
+      "url": "https://github.com/Tkd-Alex/FlickrPhotoSearch",
+      "homepage": "https://tkd-alex.github.io/FlickrPhotoSearch/",
+      "language": "HTML",
+      "stars": 1,
+      "forks": 1,
+      "commits": 16,
+      "created": "2017-02-11",
+      "pushed": "2017-02-28",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "IG-Cookie-Exporter",
+      "description": "Selenium script used for force login in IG and export code",
+      "url": "https://github.com/Tkd-Alex/IG-Cookie-Exporter",
+      "homepage": null,
+      "language": "Python",
+      "stars": 1,
+      "forks": 1,
+      "commits": 4,
+      "created": "2018-04-11",
+      "pushed": "2018-04-11",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "Instagram-Request-Analysis",
+      "description": "Burped Instagram request - Used for implement https://github.com/instagrambot/instabot/pull/1008",
+      "url": "https://github.com/Tkd-Alex/Instagram-Request-Analysis",
+      "homepage": null,
+      "language": null,
+      "stars": 1,
+      "forks": 1,
+      "commits": 7,
+      "created": "2019-08-16",
+      "pushed": "2019-08-18",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "tuya-vacuum-local",
+      "description": null,
+      "url": "https://github.com/Tkd-Alex/tuya-vacuum-local",
+      "homepage": null,
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "commits": 91,
+      "created": "2026-06-05",
+      "pushed": "2026-12-03",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "yi-hack_telegram_bot",
+      "description": "Simple telegram bot able to interact with all Yi Cameras with custom firmware YiHack",
+      "url": "https://github.com/Tkd-Alex/yi-hack_telegram_bot",
+      "homepage": null,
+      "language": "Python",
+      "stars": 1,
+      "forks": 1,
+      "commits": 5,
+      "created": "2024-12-15",
+      "pushed": "2024-12-15",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "VintedScanner-Hardware-Enricher",
+      "description": "Vinted Scanner is a Python script that automates the process of searching for new items on Vinted and sends real-time notifications via email, Slack, or Telegram when new listings matching your search criteria are posted.",
+      "url": "https://github.com/Tkd-Alex/VintedScanner-Hardware-Enricher",
+      "homepage": null,
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "commits": 58,
+      "created": "2026-11-03",
+      "pushed": "2026-11-18",
+      "archived": false,
+      "fork": true
+    },
+    {
+      "name": "Cpp-Exercise-2012",
+      "description": "A collection of C++ exercise developed in 2012 at the high school",
+      "url": "https://github.com/Tkd-Alex/Cpp-Exercise-2012",
+      "homepage": null,
+      "language": "PHP",
+      "stars": 0,
+      "forks": 0,
+      "commits": 45,
+      "created": "2017-04-22",
+      "pushed": "2017-05-01",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "FifteenGame",
+      "description": "FifteenGame is a remake of the famouse \"game of fifteen\" developed in Processing / Java used the IDE of Processing 3.0",
+      "url": "https://github.com/Tkd-Alex/FifteenGame",
+      "homepage": null,
+      "language": "Processing",
+      "stars": 0,
+      "forks": 0,
+      "commits": 15,
+      "created": "2016-02-17",
+      "pushed": "2016-03-09",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "GIT-Find-The-Skills",
+      "description": "Ingegneria dei Sistemi Distribuiti - Find the skill for each contributors in .git repository",
+      "url": "https://github.com/Tkd-Alex/GIT-Find-The-Skills",
+      "homepage": null,
+      "language": "CSS",
+      "stars": 0,
+      "forks": 1,
+      "commits": 20,
+      "created": "2019-05-27",
+      "pushed": "2022-09-01",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "Hero-Saga",
+      "description": "Hero-Saga is a simple 2D Game developed with Unity for Digital Game Development UNICT 2020",
+      "url": "https://github.com/Tkd-Alex/Hero-Saga",
+      "homepage": null,
+      "language": "C#",
+      "stars": 0,
+      "forks": 0,
+      "commits": 65,
+      "created": "2020-04-08",
+      "pushed": "2020-05-19",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "IG-Force-Login",
+      "description": "Selenium script used for create a new session of Instagram",
+      "url": "https://github.com/Tkd-Alex/IG-Force-Login",
+      "homepage": null,
+      "language": "Python",
+      "stars": 0,
+      "forks": 1,
+      "commits": 54,
+      "created": "2018-03-14",
+      "pushed": "2018-09-27",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "Java-Exercise-2013",
+      "description": "A collection of java exercise developed in 2013 at the high school",
+      "url": "https://github.com/Tkd-Alex/Java-Exercise-2013",
+      "homepage": null,
+      "language": "Java",
+      "stars": 0,
+      "forks": 0,
+      "commits": 31,
+      "created": "2017-04-22",
+      "pushed": "2017-04-22",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "miautocertifico.it",
+      "description": null,
+      "url": "https://github.com/Tkd-Alex/miautocertifico.it",
+      "homepage": "https://miautocertifico.it/",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "commits": 43,
+      "created": "2020-03-23",
+      "pushed": "2020-03-27",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "netmap",
+      "description": "A lightweight, self-hosted Python application providing a real-time visual map of your home network, device roaming history, and signal metrics with a local SQLite backend.",
+      "url": "https://github.com/Tkd-Alex/netmap",
+      "homepage": null,
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "commits": 34,
+      "created": "2026-11-04",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "OPS-OnlinePlannerService",
+      "description": "A web application for help the customer to ask a reservation to his favorite commercial business",
+      "url": "https://github.com/Tkd-Alex/OPS-OnlinePlannerService",
+      "homepage": null,
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 1,
+      "commits": 71,
+      "created": "2020-07-26",
+      "pushed": "2022-06-03",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "philips-ac0650-mqtt",
+      "description": "Node.js CLI and library for controlling Philips AC0650 air purifiers via cloud MQTT. No local CoAP — works with cloud-only models.",
+      "url": "https://github.com/Tkd-Alex/philips-ac0650-mqtt",
+      "homepage": null,
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "commits": 5,
+      "created": "2026-05-12",
+      "pushed": "2026-11-16",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "Recipes-Android-API",
+      "description": "A tools for analyze git project and found the \"recipes\" of Android API.",
+      "url": "https://github.com/Tkd-Alex/Recipes-Android-API",
+      "homepage": null,
+      "language": "Java",
+      "stars": 0,
+      "forks": 1,
+      "commits": 6,
+      "created": "2017-12-18",
+      "pushed": "2017-12-20",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "SchoolSocial-2014",
+      "description": "Social media for school  - Developed in 2014",
+      "url": "https://github.com/Tkd-Alex/SchoolSocial-2014",
+      "homepage": "http://schoolsocial2014.altervista.org/",
+      "language": "PHP",
+      "stars": 0,
+      "forks": 0,
+      "commits": 6,
+      "created": "2019-06-01",
+      "pushed": "2019-06-02",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "sentinel-api-backend",
+      "description": null,
+      "url": "https://github.com/Tkd-Alex/sentinel-api-backend",
+      "homepage": null,
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "commits": 0,
+      "created": "2023-12-27",
+      "pushed": "2023-12-08",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "TopShoutout-Tools",
+      "description": "List of tools used for TopShoutout",
+      "url": "https://github.com/Tkd-Alex/TopShoutout-Tools",
+      "homepage": "https://topshoutout.com",
+      "language": "PHP",
+      "stars": 0,
+      "forks": 0,
+      "commits": 86,
+      "created": "2018-02-13",
+      "pushed": "2018-03-21",
+      "archived": false,
+      "fork": false
+    },
+    {
+      "name": "zsh-history-clear",
+      "description": "Clear .zsh_history file. Remove older command and other stuff, increase opening speed of zsh",
+      "url": "https://github.com/Tkd-Alex/zsh-history-clear",
+      "homepage": null,
+      "language": "Python",
+      "stars": 0,
+      "forks": 1,
+      "commits": 5,
+      "created": "2019-04-28",
+      "pushed": "2021-08-27",
+      "archived": false,
+      "fork": false
+    }
+  ]
+}

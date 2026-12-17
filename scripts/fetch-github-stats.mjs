@@ -1,0 +1,152 @@
+// Fetches public GitHub numbers for the site and writes src/data/github.json.
+// Runs in CI before `astro build` (GITHUB_TOKEN is set there) and locally via `npm run stats`.
+// If a fetch fails, the previous github.json is kept so the build never breaks.
+import { readFile, writeFile } from 'node:fs/promises';
+import { execSync } from 'node:child_process';
+
+const USER = 'Tkd-Alex';
+const OUT = new URL('../src/data/github.json', import.meta.url);
+const DOCKER_IMAGE = 'tkdalex/twitch-channel-points-miner-v2';
+const PYPI_PACKAGE = 'twitch-channel-points-miner-v2';
+// Forks that are featured on the site: shown in the project table with my commits,
+// but left out of the language and commit totals because most of their code isn't mine.
+const FEATURED_FORKS = ['VintedScanner-Hardware-Enricher'];
+
+function token() {
+  if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
+  try {
+    return execSync('gh auth token', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  } catch {
+    return '';
+  }
+}
+
+const TOKEN = token();
+const headers = {
+  Accept: 'application/vnd.github+json',
+  'User-Agent': 'alessandromaggio-it-build',
+  ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}),
+};
+
+async function gh(path) {
+  const res = await fetch(`https://api.github.com${path}`, { headers });
+  if (!res.ok) throw new Error(`GitHub ${res.status} on ${path}`);
+  return { status: res.status, body: res.status === 204 ? null : await res.json() };
+}
+
+// /stats/contributors answers 202 while GitHub computes it; retry a few times.
+async function contributorStats(repo) {
+  for (let i = 0; i < 6; i++) {
+    const { status, body } = await gh(`/repos/${USER}/${repo}/stats/contributors`);
+    if (status === 200 && Array.isArray(body)) return body;
+    if (status === 204) return [];
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+  return [];
+}
+
+async function optionalJson(url) {
+  try {
+    const res = await fetch(url, { headers: { 'User-Agent': 'alessandromaggio-it-build' } });
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+async function main() {
+  const previous = JSON.parse(await readFile(OUT, 'utf8').catch(() => '{}'));
+
+  const { body: profile } = await gh(`/users/${USER}`);
+  const { body: allRepos } = await gh(`/users/${USER}/repos?per_page=100&type=owner`);
+  const own = allRepos.filter((r) => !r.fork && r.name !== `${USER.toLowerCase()}.github.io`);
+  const forks = allRepos.filter((r) => r.fork && FEATURED_FORKS.includes(r.name));
+
+  const languages = {};
+  const commitsByYear = {};
+  const repos = [];
+
+  for (const r of [...own, ...forks]) {
+    const isFork = r.fork;
+    if (!isFork) {
+      const { body: langs } = await gh(`/repos/${USER}/${r.name}/languages`);
+      for (const [lang, bytes] of Object.entries(langs)) languages[lang] = (languages[lang] || 0) + bytes;
+    }
+
+    const stats = await contributorStats(r.name);
+    const mine = stats.find((c) => c.author && c.author.login.toLowerCase() === USER.toLowerCase());
+    let commits = 0;
+    for (const w of mine?.weeks ?? []) {
+      if (!w.c) continue;
+      commits += w.c;
+      if (isFork) continue;
+      const year = new Date(w.w * 1000).getUTCFullYear();
+      commitsByYear[year] = (commitsByYear[year] || 0) + w.c;
+    }
+
+    repos.push({
+      name: r.name,
+      description: r.description,
+      url: r.html_url,
+      homepage: r.homepage || null,
+      language: r.language,
+      stars: r.stargazers_count,
+      forks: r.forks_count,
+      commits,
+      created: r.created_at.slice(0, 10),
+      pushed: r.pushed_at.slice(0, 10),
+      archived: r.archived,
+      fork: isFork,
+    });
+  }
+
+  const { body: prs } = await gh(
+    `/search/issues?q=${encodeURIComponent(`author:${USER} type:pr is:merged -user:${USER}`)}&per_page=100`,
+  );
+  const externalRepos = {};
+  for (const pr of prs.items) {
+    const name = pr.repository_url.split('/').slice(-2).join('/');
+    externalRepos[name] = (externalRepos[name] || 0) + 1;
+  }
+
+  const docker = await optionalJson(`https://hub.docker.com/v2/repositories/${DOCKER_IMAGE}/`);
+  const pypi = await optionalJson(`https://pypistats.org/api/packages/${PYPI_PACKAGE}/recent`);
+
+  const data = {
+    fetchedAt: new Date().toISOString(),
+    profile: {
+      login: profile.login,
+      followers: profile.followers,
+      publicRepos: profile.public_repos,
+      since: profile.created_at.slice(0, 10),
+    },
+    totals: {
+      stars: own.reduce((s, r) => s + r.stargazers_count, 0),
+      forks: own.reduce((s, r) => s + r.forks_count, 0),
+      commits: repos.filter((r) => !r.fork).reduce((s, r) => s + r.commits, 0),
+      externalPrsMerged: prs.total_count,
+      dockerPulls: docker?.pull_count ?? previous.totals?.dockerPulls ?? null,
+      pypiLastMonth: pypi?.data?.last_month ?? previous.totals?.pypiLastMonth ?? null,
+    },
+    languages: Object.entries(languages)
+      .map(([name, bytes]) => ({ name, bytes }))
+      .sort((a, b) => b.bytes - a.bytes),
+    commitsByYear: Object.entries(commitsByYear)
+      .map(([year, commits]) => ({ year: Number(year), commits }))
+      .sort((a, b) => a.year - b.year),
+    externalContributions: Object.entries(externalRepos)
+      .map(([repo, prs]) => ({ repo, prs }))
+      .sort((a, b) => b.prs - a.prs),
+    repos: repos.sort((a, b) => b.stars - a.stars),
+  };
+
+  await writeFile(OUT, JSON.stringify(data, null, 2) + '\n');
+  console.log(
+    `github.json: ${repos.length} repos (${forks.length} featured forks), ${data.totals.stars} stars, ${data.totals.commits} commits, ${data.languages.length} languages`,
+  );
+}
+
+main().catch((err) => {
+  console.error(`Stats fetch failed, keeping the previous github.json: ${err.message}`);
+  process.exit(0);
+});
