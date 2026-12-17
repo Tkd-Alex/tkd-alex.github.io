@@ -1,10 +1,11 @@
 ---
 title: Reverse-engineering a robot vacuum to drop the cloud
 description: A Philips HomeRun with a poor Home Assistant integration, a Tuya app in disguise, and a packet listener that turned into my first HACS integration.
-date: 2026-10-20
+date: 2026-06-20
 series: Things I'd never have built without AI
 volume: 1
 repo: https://github.com/Tkd-Alex/tuya-vacuum-local
+linkedin: https://www.linkedin.com/posts/aalessandromaggio_vol1-progetti-fatti-dalleai-che-probabilmente-share-7474038154354868224-EMhu
 ---
 
 I recently bought a flat and set myself one rule for the smart home: as much automation as possible, as little cloud as possible.
@@ -48,6 +49,10 @@ AA 00 LL 52 01 <n>  { <id> 05 00 02 00 <passes-1> <suction> <water> FF 00 FF 01 
 ```
 
 The tail has to be `FF 00 FF 01`, exactly like the app sends it. With `00 00 FF 01` the robot forgets the selection after relocalising and goes straight back to the dock. That one took a while.
+
+The whole path, from the first frame to the integration:
+
+![Diagram: the Tuya app and the robot exchange commands and reports, a tinytuya listener logs every frame, Claude turns the log and my notes into protocol notes and a local CLI, gemini-cli turns those into a Home Assistant integration that talks to the robot locally](/images/writing/tuya-vacuum-local.svg)
 
 ## From a CLI to Home Assistant
 

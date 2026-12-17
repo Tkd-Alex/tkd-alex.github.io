@@ -1,10 +1,12 @@
 ---
 title: "Netmap: patching a home network I wired badly"
 description: Smart-home gadgets bought on impulse, a router in the worst spot of the flat, and a dashboard that finally tells me who is connected to what.
-date: 2026-11-27
+date: 2026-11-16
 series: Things I'd never have built without AI
 volume: 3
 repo: https://github.com/Tkd-Alex/netmap
+linkedin: https://www.linkedin.com/posts/aalessandromaggio_vol3-progetti-fatti-dalleai-che-probabilmente-share-7528180963521040384-wOg1
+cover: /images/writing/netmap-dashboard.webp
 ---
 
 "Your network, at a glance", as ChatGPT named it. "I'll patch it up", as I'd call it.
@@ -39,6 +41,8 @@ So, Netmap: map the network, give every MAC address a label and tags for its typ
 
 ## How it works
 
+![Diagram: the TP-Link router feeds Home Assistant, which Netmap queries through /api/template; the GL.iNet Opal is read over SSH; Netmap stores history in SQLite, serves a dashboard and keeps Uptime Kuma monitors in sync](/images/writing/netmap.svg)
+
 Three pieces of information: the list of devices (MAC and IP), the access point each one is on (BSSID and the AP's MAC) and the signal strength (RSSI). The sources are my two access points.
 
 For the TP-Link the plan was [TP-Link-Archer-C6U](https://github.com/AlexandrErohin/TP-Link-Archer-C6U). Alas, the router allows one logged-in user at a time, and, sick as I am, that slot is already taken by [Home Assistant](https://github.com/AlexandrErohin/home-assistant-tplink-router). So Netmap reads the router through Home Assistant instead, posting a Jinja template to its `/api/template` endpoint that returns every device tracker as JSON, trimmed to the fields it needs:
@@ -68,6 +72,8 @@ Then: poll every few seconds, store everything in SQLite, and build a dashboard 
 The cherry on top is Uptime Kuma. Whenever a device changes IP, Netmap notices and updates its Kuma monitor, using the MAC address as the identifier. It picks the check by device type: a JSON query on `Shelly.GetStatus` with `wifi.rssi > -70` for Shellys, TCP port 1080 for Echo devices, a ping for everything else. It never deletes monitors and only touches the ones it created.
 
 The repository was curated entirely by my AI cousin. I gave it the pile of files, had it rebuild the chronological order, and put together a sort of roadmap from the files and the chats, which by then had turned into commits.
+
+![The Netmap dashboard: connected devices, the topology by access point and the full device table, here with demo data](/images/writing/netmap-dashboard.webp)
 
 ## The end
 

@@ -5,6 +5,7 @@ date: 2026-12-05
 series: Things I'd never have built without AI
 volume: 4
 repo: https://github.com/Tkd-Alex/VintedScanner-Hardware-Enricher
+cover: /images/writing/vinted-valuemap.webp
 ---
 
 About three years ago I started moving to self-hosting. Most of my main services now run at home: Immich, Plex, Nextcloud and so on. The hardware is a small BMAX Mini B4 Plus, bought before hardware became a luxury, running Proxmox with those services, a few side projects ([Netmap](/writing/netmap/), for one) and a VM I often use remotely. Its RDP is exposed through Guacamole, behind a Cloudflare tunnel with 2FA.
@@ -34,6 +35,8 @@ hardware_reference_cpus = ["n100", "i512500t"]  # where I am, where I want to be
 
 The CPU part comes from PassMark ratings, 70% multithread and 30% single-thread, measured against the i7-12700T, so an "i7" label or a newer generation doesn't win by itself. The alert compares the CPU with my current N100 and with the i5-12500T I'm aiming for.
 
+![Diagram: Vinted searches run every hour, the enricher scores each listing with PassMark ratings and sends a Telegram verdict, while listings and part hunts build a market history in SQLite that prices upgrades and feeds the dashboard](/images/writing/vinted-scanner.svg)
+
 The original scanner kept seen listing IDs in a text file. With the enricher the history moved to SQLite, which let me build a record of the market and tell whether a price was fair or inflated.
 
 ## Hunting for upgrades
@@ -42,6 +45,18 @@ Then I added RAM, CPU and SSD hunts. A mini PC may have a poor CPU or little RAM
 
 Another feature from the hunt: donor laptops. Widen the search to broken PCs sold cheap and harvest their parts. A used 1 TB SSD costs around 70 to 90 euros today; a broken PC with the same disk for 80 could be a bargain. Again, indicative prices.
 
-Of course it needed a dashboard, in Vinted's colours, to browse the database history and do the evaluations.
+Of course it needed a dashboard, in Vinted's colours, to browse the database history and do the evaluations. On the day I'm writing this it has seen 618 mini PCs since 3 November, and a 32 GB node costs a median of €290:
+
+![The dashboard overview: 618 mini PCs alerted since 3 November, the median price of a 32 GB node, and today's price per gigabyte of RAM and SSD](/images/writing/vinted-overview.webp)
+
+The value map plots every listing's CPU performance against the cost of a 16 GB build. Up and to the left is better; the orange dot is the one deal nothing else beats on both price and speed:
+
+![Value map: PassMark multithread score against 16 GB build cost, with the N100 and i5-12500T as reference lines](/images/writing/vinted-valuemap.webp)
+
+And because a fair price depends on the model, every platform gets its own price spread, and the scanner tracks how fast each one sells:
+
+![Asking prices by platform, one dot per listing, with the median marked](/images/writing/vinted-platforms.webp)
+
+![How fast each model sells: still for sale, sold and removed, with the median days until gone](/images/writing/vinted-sell.webp)
 
 In the end I did find my mini PC: a Dell OptiPlex 7090. Now I'm hunting for RAM.

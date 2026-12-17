@@ -1,7 +1,7 @@
 ---
 title: Things I'd never have built without AI
 description: Why I started a series about side projects built with free-tier AI agents, and the workflow behind all of them.
-date: 2026-10-20
+date: 2026-06-20
 series: Things I'd never have built without AI
 volume: 0
 ---
