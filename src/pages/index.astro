@@ -217,19 +217,19 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
     margin-bottom: 1.5rem;
   }
 
+  /* Full-width cards stacked one under the other; inside, when on the left, what in the middle, links on the right. */
   .security {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
+    gap: 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
   .security li {
     display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    gap: 0.6rem;
-    padding: 1.5rem 1.6rem;
+    grid-template-columns: 7rem minmax(0, 1fr) 10rem;
+    gap: 0.35rem 1.25rem;
+    padding: 1.4rem 1.6rem;
     background: var(--surface);
     border: 1px solid var(--line-strong);
     border-radius: 14px;
@@ -239,9 +239,12 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    align-self: start;
+    padding-top: 0.15rem;
     font-size: var(--step--1);
   }
   .security .led {
+    flex: none;
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
@@ -251,15 +254,26 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
     background: var(--signal);
     box-shadow: 0 0 0.5rem var(--signal);
   }
+  .security h3 {
+    grid-column: 2;
+    font-size: var(--step-0);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
   .security .text {
+    grid-column: 2;
+    max-width: 44rem;
     color: var(--muted);
     line-height: 1.55;
   }
   .security .links {
+    grid-column: 3;
+    grid-row: 1 / span 2;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    margin-top: 0.4rem;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    padding-top: 0.15rem;
     font-size: var(--step--1);
   }
 
@@ -299,8 +313,19 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
     }
   }
   @media (max-width: 52rem) {
-    .security {
-      grid-template-columns: 1fr;
+    .security li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .security h3,
+    .security .text,
+    .security .links {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    .security .links {
+      flex-direction: row;
+      align-items: center;
+      gap: 1rem;
     }
     .hero {
       grid-template-columns: 1fr;
