@@ -1,0 +1,175 @@
+---
+import '../styles/global.css';
+import KeyMark from '../components/KeyMark.astro';
+import { contacts, nav, profile } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = profile.short } = Astro.props;
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.headline}`;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0c0f0e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/images/og.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@TkdAxel" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header page">
+      <a class="brand" href="/" aria-label={`${profile.name}, home`}>
+        <KeyMark size={34} />
+        <span class="brand-name">{profile.name}</span>
+        <span class="brand-handle muted">{profile.handle}</span>
+      </a>
+      <nav aria-label="Main">
+        <ul>
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer page">
+      <div class="footer-intro">
+        <KeyMark size={28} />
+        <p>
+          {profile.name}, {profile.role}.{' '}
+          <span class="muted">Thunderstorm of code since 2010.</span>
+        </p>
+      </div>
+      <ul class="contacts">
+        {
+          contacts.map((c) => (
+            <li>
+              <span class="muted">{c.label}</span>
+              <a href={c.href} rel={c.href.startsWith('http') ? 'me noopener' : undefined}>
+                {c.text}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -999px;
+  }
+  .skip:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    background: var(--raised);
+    padding: 0.5rem 0.75rem;
+  }
+
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-block: 1.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .brand-handle {
+    font-weight: 400;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 0.25rem 1.5rem;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  nav a {
+    text-decoration: none;
+    color: var(--muted);
+    padding-block: 0.5rem;
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--text);
+  }
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.45em;
+  }
+
+  main {
+    padding-bottom: 6rem;
+  }
+
+  .site-footer {
+    display: grid;
+    gap: 2rem;
+    padding-block: 3rem 4rem;
+    border-top: 1px solid var(--line);
+  }
+  .footer-intro {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .contacts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0.75rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .contacts li {
+    display: grid;
+    font-size: var(--step--1);
+  }
+
+  @media (max-width: 40rem) {
+    .brand-handle {
+      display: none;
+    }
+  }
+</style>
