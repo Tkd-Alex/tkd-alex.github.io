@@ -1,0 +1,286 @@
+---
+import Base from '../layouts/Base.astro';
+import Key from '../components/Key.astro';
+
+// Files come from `npm run brand` (scripts/render-brand.mjs). SVGs have their text outlined.
+const assets = [
+  {
+    name: 'Key',
+    about: 'The mark. A keycap with two legends, ^ and am, and its light on.',
+    preview: '/brand/icon.svg',
+    files: [
+      { label: 'SVG', href: '/brand/icon.svg' },
+      { label: 'PNG 1024', href: '/brand/key-1024.png' },
+    ],
+    square: true,
+  },
+  {
+    name: 'Small key',
+    about: 'The 16 px cut used as the favicon: only the ^ and the light survive at that size.',
+    preview: '/brand/icon-small.svg',
+    files: [{ label: 'SVG', href: '/brand/icon-small.svg' }, { label: 'ICO', href: '/favicon.ico' }],
+    square: true,
+  },
+  {
+    name: 'Profile picture',
+    about: 'The key on the page colour, with room for the circle crop of GitHub, LinkedIn and X.',
+    preview: '/brand/avatar-400.png',
+    files: [
+      { label: 'PNG 1024', href: '/brand/avatar-1024.png' },
+      { label: 'PNG 400', href: '/brand/avatar-400.png' },
+      { label: 'SVG', href: '/brand/avatar.svg' },
+    ],
+    square: true,
+  },
+  {
+    name: 'Wordmark',
+    about: '^am$, the regex that matches “am” from start to end and nothing else. The $ is the only green.',
+    preview: '/brand/wordmark.svg',
+    files: [
+      { label: 'SVG', href: '/brand/wordmark.svg' },
+      { label: 'PNG', href: '/brand/wordmark.png' },
+    ],
+  },
+  {
+    name: 'Lockup',
+    about: 'Key, name and handle, as in the header of this site.',
+    preview: '/brand/lockup.svg',
+    files: [
+      { label: 'SVG', href: '/brand/lockup.svg' },
+      { label: 'PNG', href: '/brand/lockup.png' },
+    ],
+  },
+  {
+    name: 'LinkedIn banner',
+    about: '1584 × 396. The words sit on the right, clear of the profile photo.',
+    preview: '/brand/banner-linkedin.png',
+    files: [
+      { label: 'PNG', href: '/brand/banner-linkedin.png' },
+      { label: 'SVG', href: '/brand/banner-linkedin.svg' },
+    ],
+    wide: true,
+  },
+  {
+    name: 'X header',
+    about: '1500 × 500.',
+    preview: '/brand/banner-x.png',
+    files: [
+      { label: 'PNG', href: '/brand/banner-x.png' },
+      { label: 'SVG', href: '/brand/banner-x.svg' },
+    ],
+    wide: true,
+  },
+  {
+    name: 'GitHub social preview',
+    about: '1280 × 640, for repository link previews.',
+    preview: '/brand/github-social.png',
+    files: [
+      { label: 'PNG', href: '/brand/github-social.png' },
+      { label: 'SVG', href: '/brand/github-social.svg' },
+    ],
+    wide: true,
+  },
+];
+
+const colours = [
+  { name: 'Page', hex: '#0C0F0E' },
+  { name: 'Surface', hex: '#13171A' },
+  { name: 'Keycap', hex: '#1E2428' },
+  { name: 'Key face', hex: '#2A3237' },
+  { name: 'Text', hex: '#F4F4EF' },
+  { name: 'Muted', hex: '#A2AAA5' },
+  { name: 'Signal', hex: '#1ED47A' },
+];
+
+const badge = '[![alessandromaggio.it](https://alessandromaggio.it/brand/badge.svg)](https://alessandromaggio.it/)';
+---
+<Base title="Brand" description="The ^am$ key, wordmark, profile pictures, banners, badge, colours and type, ready to download.">
+  <div class="page">
+    <header class="intro">
+      <h1>Brand</h1>
+      <p class="lede muted">
+        The ^am$ key and everything made from it. In a regex, ^am$ matches “am” from start to end and nothing else:
+        exactly me. The light is green when something is on; it's the only colour.
+      </p>
+    </header>
+
+    <section class="block" aria-labelledby="assets" data-spy="assets">
+      <h2 id="assets"><Key />Files</h2>
+      <ul class="assets">
+        {
+          assets.map((a) => (
+            <li class:list={[{ wide: a.wide, square: a.square }]}>
+              <div class="preview">
+                <img src={a.preview} alt="" loading="lazy" decoding="async" />
+              </div>
+              <h3>{a.name}</h3>
+              <p class="muted">{a.about}</p>
+              <p class="files">
+                {a.files.map((f) => (
+                  <a href={f.href} download>
+                    {f.label}
+                  </a>
+                ))}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="badge" data-spy="badge">
+      <h2 id="badge"><Key />Badge</h2>
+      <p class="muted">For a README. It links back to this site.</p>
+      <p class="badge-row"><img src="/brand/badge.svg" alt="alessandromaggio.it" height="20" /></p>
+      <pre><code>{badge}</code></pre>
+    </section>
+
+    <section class="block" aria-labelledby="colours" data-spy="colours">
+      <h2 id="colours"><Key />Colours</h2>
+      <ul class="swatches">
+        {
+          colours.map((c) => (
+            <li>
+              <span class="chip" style={`background:${c.hex}`} />
+              <span>{c.name}</span>
+              <span class="num muted">{c.hex}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="type" data-spy="type">
+      <h2 id="type"><Key />Type</h2>
+      <div class="type">
+        <p class="sans">Geist, for everything you read.</p>
+        <p class="mono">Geist Mono, for code and the am on the key.</p>
+      </div>
+      <p class="muted">
+        Both by Vercel, under the <a href="https://github.com/vercel/geist-font">SIL Open Font License</a>.
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .intro {
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .lede {
+    margin-top: 1rem;
+    max-width: var(--measure);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+  .block {
+    padding-top: clamp(3.5rem, 8vw, 5.5rem);
+  }
+  .block h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  .assets {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .assets li {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+  }
+  .assets li.wide {
+    grid-column: span 3;
+  }
+  .preview {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0.6rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .square .preview img {
+    width: 45%;
+  }
+  .preview img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .wide .preview {
+    aspect-ratio: auto;
+    padding: 0;
+    overflow: hidden;
+  }
+  .wide .preview img {
+    display: block;
+    width: 100%;
+  }
+  .files {
+    display: flex;
+    gap: 1rem;
+    font-size: var(--step--1);
+  }
+
+  .badge-row {
+    margin: 1rem 0;
+  }
+  pre {
+    overflow-x: auto;
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-size: var(--step--1);
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .swatches li {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .chip {
+    display: block;
+    height: 4.5rem;
+    margin-bottom: 0.4rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+  }
+
+  .type {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .sans {
+    font-size: var(--step-3);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .mono {
+    font-family: 'Geist Mono Variable', ui-monospace, monospace;
+    font-size: var(--step-2);
+  }
+
+  @media (max-width: 52rem) {
+    .assets {
+      grid-template-columns: 1fr;
+    }
+    .assets li.wide {
+      grid-column: auto;
+    }
+  }
+</style>

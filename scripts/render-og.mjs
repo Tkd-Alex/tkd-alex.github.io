@@ -26,6 +26,7 @@ const pages = [
   { name: 'work', title: 'Work', kicker: 'Shop software, open source and ten years of commits' },
   { name: 'writing', title: 'Writing', kicker: 'Side projects, and how they were built' },
   { name: 'about', title: 'About', kicker: 'Background, work, study and security record' },
+  { name: 'brand', title: 'Brand', kicker: 'The ^am$ key, wordmark, banners and colours' },
   { name: 'log', title: 'Log', kicker: 'Everything built, taught, won or cited since 2010' },
 ];
 const dir = join(root, 'src/content/writing');
