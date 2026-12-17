@@ -1,0 +1,186 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HeroKey from '../components/HeroKey.astro';
+import ProjectTable from '../components/ProjectTable.astro';
+import github from '../data/github.json';
+import { profile } from '../data/site';
+
+const posts = (await getCollection('writing')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const fmt = (n: number) => n.toLocaleString('en-US');
+const facts = [
+  { value: fmt(github.totals.dockerPulls ?? 0), label: 'Docker pulls of the Twitch miner' },
+  { value: fmt(github.totals.stars), label: 'stars on my own repos' },
+  { value: fmt(github.totals.externalPrsMerged), label: 'pull requests merged into other projects' },
+];
+const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' });
+---
+<Base>
+  <section class="hero page">
+    <div class="hero-text">
+      <h1>{profile.headline}</h1>
+      <p class="lede">{profile.short}</p>
+      <p class="hero-links">
+        <a href="/work/">See the work</a>
+        <a href="/about/">Read the long version</a>
+        <a href={profile.cv}>Download the CV</a>
+      </p>
+    </div>
+    <HeroKey />
+  </section>
+
+  <section class="facts page" aria-label="In numbers">
+    <dl>
+      {
+        facts.map((f) => (
+          <div>
+            <dt class="muted">{f.label}</dt>
+            <dd class="num">{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="block page">
+    <div class="block-head">
+      <h2>Open source</h2>
+      <a href="/work/">All work, with the client software</a>
+    </div>
+    <ProjectTable limit={4} />
+  </section>
+
+  <section class="block page">
+    <div class="block-head">
+      <h2>Writing</h2>
+      <a href="/writing/">All articles</a>
+    </div>
+    <ul class="posts">
+      {
+        posts.map((p) => (
+          <li>
+            <time class="muted num" datetime={p.data.date.toISOString()}>
+              {dateFmt.format(p.data.date)}
+            </time>
+            <div>
+              <a href={`/writing/${p.id}/`}>{p.data.title}</a>
+              <p class="muted">{p.data.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3rem;
+    padding-block: clamp(3rem, 9vw, 7rem) clamp(2.5rem, 6vw, 4.5rem);
+  }
+  h1 {
+    font-size: var(--step-5);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    max-width: 12ch;
+  }
+  .lede {
+    margin-top: 1.5rem;
+    max-width: 34rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .facts dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 0;
+    padding-block: 1.75rem;
+    border-block: 1px solid var(--line);
+  }
+  .facts div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.25rem;
+  }
+  .facts dd {
+    margin: 0;
+    font-size: var(--step-3);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .facts dt {
+    font-size: var(--step--1);
+    max-width: 16rem;
+  }
+
+  .block {
+    padding-top: clamp(3.5rem, 8vw, 6rem);
+  }
+  .block-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .posts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .posts li {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .posts a {
+    font-weight: 600;
+    font-size: var(--step-1);
+    text-decoration: none;
+  }
+  .posts a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+  }
+  .posts p {
+    margin-top: 0.25rem;
+    max-width: 38rem;
+  }
+  .posts time {
+    padding-top: 0.3rem;
+    font-size: var(--step--1);
+  }
+
+  @media (max-width: 52rem) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .hero :global(.hero-key) {
+      justify-self: start;
+    }
+    .facts dl {
+      grid-template-columns: 1fr;
+    }
+    .posts li {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>
