@@ -8,31 +8,23 @@ const entries = (await getCollection('log'))
 
 const typeNames: Record<string, string> = {
   project: 'Projects',
-  contribution: 'Contributions',
+  opensource: 'Open source',
   work: 'Work',
   competition: 'Competitions',
-  research: 'Research',
-  talk: 'Talks',
-  teaching: 'Teaching',
-  writing: 'Writing',
-  press: 'Press',
-  education: 'Education',
-  certification: 'Certifications',
+  talk: 'Talks & teaching',
+  study: 'Study',
+  press: 'Press & writing',
 };
 const counts = entries.reduce<Record<string, number>>((acc, e) => ((acc[e.type] = (acc[e.type] ?? 0) + 1), acc), {});
 const types = Object.keys(typeNames).filter((t) => counts[t]);
 const singular: Record<string, string> = {
   project: 'project',
-  contribution: 'contribution',
+  opensource: 'open source',
   work: 'work',
   competition: 'competition',
-  research: 'research',
   talk: 'talk',
-  teaching: 'teaching',
-  writing: 'writing',
+  study: 'study',
   press: 'press',
-  education: 'education',
-  certification: 'certification',
 };
 const years = entries.map((e) => Number(e.date.slice(0, 4)));
 ---

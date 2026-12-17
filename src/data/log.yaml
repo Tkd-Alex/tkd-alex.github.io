@@ -1,6 +1,7 @@
 # Everything Alessandro has made, taught, won or been cited for, newest first.
 # Add one entry per item. Fields: id, date (YYYY or YYYY-MM), title, type, summary, links.
-# Types: work, project, contribution, writing, talk, teaching, research, competition, press, education, certification
+# Types: project, opensource, work, competition, talk (talks, teaching, community), study (education, research,
+# certifications), press (articles about me and my own writing)
 
 - id: poste-auditor
   date: 2025-03
@@ -60,7 +61,7 @@
 - id: sentinel-js-sdk-v12
   date: 2026-03
   title: Sentinel JS SDK, hub v12 upgrade
-  type: contribution
+  type: opensource
   summary: Upgraded the JavaScript SDK I wrote for Sentinel to the v12 hub.
   links:
     - { label: Repo, href: "https://github.com/sentinel-official/sentinel-js-sdk" }
@@ -72,24 +73,25 @@
   type: work
   summary: Management system for a stationery and bookshop on Angular 19, Flask and MySQL, replacing a legacy desktop app.
   links:
+    - { label: Cartolibreria Giannetto, href: "https://www.cartolibreriagiannetto.it/" }
     - { label: Customer app on Google Play, href: "https://play.google.com/store/apps/details?id=org.tkdalex.giannetto" }
 
 - id: recorded-future
   date: 2024-12
   title: Recorded Future Certified Analyst
-  type: certification
+  type: study
   summary: Threat intelligence analyst certification.
 
 - id: ibm-google-certs
   date: 2025-01
   title: IBM Penetration Testing, Threat Hunting, and Cryptography; Google Automate Cybersecurity Tasks with Python
-  type: certification
+  type: study
   summary: Two certificates completed in January 2025.
 
 - id: motionphoto2
   date: 2024-10
   title: MotionPhoto2, cross-platform Python port
-  type: contribution
+  type: opensource
   summary: Python implementation of the Motion Photo muxer so it runs on every platform. Merged.
   links:
     - { label: Repo, href: "https://github.com/PetrVys/MotionPhoto2" }
@@ -111,7 +113,7 @@
 - id: meile-gui
   date: 2023
   title: Meile dVPN client, six merged PRs
-  type: contribution
+  type: opensource
   summary: Subscription plans, wallet options, platform-specific DNS handling and the 2.0 main screen for MathNodes' desktop dVPN app.
   links:
     - { label: Repo, href: "https://github.com/MathNodes/meile-gui" }
@@ -119,7 +121,7 @@
 - id: cosmos-tooling
   date: 2023
   title: Cosmos tooling for Sentinel
-  type: contribution
+  type: opensource
   summary: Sentinel support in mospy, cosmospy-protobuf and sentinel-python-sdk; validator entries in chainlist and eco-stake.
   links:
     - { label: mospy, href: "https://github.com/ctrl-Felix/mospy" }
@@ -152,7 +154,7 @@
 - id: stargaze-tools
   date: 2022-07
   title: stargaze-tools, burn a list of tokens
-  type: contribution
+  type: opensource
   summary: Added batch token burning to the Stargaze NFT tooling. Merged.
   links:
     - { label: Repo, href: "https://github.com/public-awesome/stargaze-tools" }
@@ -160,19 +162,19 @@
 - id: research-fellow
   date: 2021-09
   title: Research fellow, University of Catania
-  type: research
+  type: study
   summary: One-year research fellowship on text data analysis, supervised by Prof. Giampaolo Bella.
 
 - id: msc
   date: 2021
   title: MSc in Computer Science, Networks and Security, 110 cum laude
-  type: education
+  type: study
   summary: Thesis on vulnerability assessment and penetration testing of instant messaging apps.
 
 - id: pcto-course
   date: 2021
   title: Mobile development course, ITT "N. Copernico"
-  type: teaching
+  type: talk
   summary: PCTO course for high-school students on how apps are built, how big platforms work and how to publish on the stores.
   links:
     - { label: Lessons on YouTube, href: "https://www.youtube.com/channel/UCeN0Ux1UYqZyVnuxDKH_whQ" }
@@ -188,7 +190,7 @@
 - id: writeup-transforms
   date: 2021
   title: Writeup, Transforms (BlueHens CTF 2021)
-  type: writing
+  type: press
   summary: Automating 100 rounds of data-format conversions with pwntools.
   links:
     - { label: CTFtime, href: "https://ctftime.org/writeup/26766" }
@@ -207,7 +209,7 @@
 - id: gramaddict
   date: 2020-11
   title: GramAddict, eight merged PRs
-  type: contribution
+  type: opensource
   summary: Interaction by location, story watching, bio filters, likes from URLs and session data for the Instagram automation bot.
   links:
     - { label: Repo, href: "https://github.com/GramAddict/bot" }
@@ -235,7 +237,7 @@
 - id: waka-readme
   date: 2020-08
   title: waka-readme-stats, Italian translation
-  type: contribution
+  type: opensource
   summary: Italian locale for the GitHub profile stats action. Merged.
   links:
     - { label: Repo, href: "https://github.com/anmol098/waka-readme-stats" }
@@ -274,7 +276,7 @@
 - id: igbot
   date: 2019-08
   title: instabot, login flow
-  type: contribution
+  type: opensource
   summary: Simulated the real app's login flow and fixed session cookies. Merged.
   links:
     - { label: Repo, href: "https://github.com/ohld/igbot" }
@@ -282,7 +284,7 @@
 - id: bsc
   date: 2018
   title: BSc in Computer Science
-  type: education
+  type: study
   summary: Thesis on a Telegram bot to organise meetings between friends and colleagues.
   links:
     - { label: Bot and thesis, href: "https://github.com/Tkd-Alex/Telegram-WhatWeDo-Bot" }
@@ -290,7 +292,7 @@
 - id: phlex
   date: 2018-08
   title: Phlex, Italian translation
-  type: contribution
+  type: opensource
   summary: Italian translation for the Plex voice assistant. Merged.
   links:
     - { label: Repo, href: "https://github.com/d8ahazard/Phlex" }
@@ -339,16 +341,16 @@
 - id: telegram-dmi-bot
   date: 2017-03
   title: Telegram-DMI-Bot
-  type: contribution
+  type: opensource
   summary: Lessons and exams commands for the bot that helps DMI students in Catania; 41 commits.
   links:
     - { label: Repo, href: "https://github.com/UNICT-DMI/Telegram-DMI-Bot" }
 
-- id: ctf-2017-referee
+- id: ctf-2017-liquidpad
   date: 2017-06
-  title: Internet Security Competition, referee
+  title: Internet Security CTF 2017, winner with team LIQUIDPAD
   type: competition
-  summary: Referee for the course CTF at the NAS Lab, University of Catania.
+  summary: Won the attack-defense CTF of the Internet Security course at the NAS Lab. I kept our team's flag collection and submission running.
   links:
     - { label: Event page, href: "https://pages.dmi.unict.it/giamp/ctf/17edition/#team" }
 
@@ -368,12 +370,14 @@
   date: 2016
   title: myStore Gioielleria
   type: work
-  summary: Web management system for a jewelry store, replacing a legacy Java desktop app. In production since 2016.
+  summary: Web management system for Perdichizzi 1907, a family jewellery business since 1907 with four stores, replacing a legacy Java desktop app. In production since 2016.
+  links:
+    - { label: Perdichizzi 1907, href: "https://www.gioielleriaperdichizzi.it/pages/chi-siamo" }
 
 - id: stringology-2016
   date: 2016-08
   title: The String Matching Algorithms Research Tool
-  type: research
+  type: study
   summary: Paper at the Prague Stringology Conference 2016 with S. Faro, T. Lecroq, S. Borzì and S. Di Mauro.
   links:
     - { label: Proceedings, href: "http://stringology.org/event/2016/p09.html" }
@@ -383,7 +387,7 @@
 - id: smart-gui
   date: 2016
   title: SMART GUI
-  type: contribution
+  type: opensource
   summary: The graphical interface of SMART, the string matching research tool from the paper; 58 commits.
   links:
     - { label: Repo, href: "https://github.com/smart-tool/smart-gui" }
@@ -397,7 +401,7 @@
 - id: gdg-catania
   date: 2016
   title: GDG Catania bots and tools
-  type: contribution
+  type: opensource
   summary: Welcome-BOT, the Zeppelin site and GDG-Avatar for the Catania Google Developer Group.
   links:
     - { label: Welcome-BOT, href: "https://github.com/GDGCatania/Welcome-BOT-GDG" }
@@ -436,7 +440,7 @@
 - id: diploma
   date: 2014
   title: Diploma in Computer Science, ITT "N. Copernico"
-  type: education
+  type: study
   summary: Technical high school in Barcellona Pozzo di Gotto.
 
 - id: msn-skin-maker
@@ -449,3 +453,92 @@
     - { label: AmicoPC, href: "https://www.amicopc.com/software-5/msn-skin-maker-crea-la-tua-skin-personalizzata-per-wlm/" }
     - { label: DeviantArt, href: "https://www.deviantart.com/tkd-alex/art/MSN-Skin-Maker-3-0-154065228" }
     - { label: Installer on archive.org, href: "https://web.archive.org/web/20141225001539/https://dl.dropboxusercontent.com/u/2314785/Msn_Skin_Maker_For_DM/Setup_Msn_Skin_Maker.exe" }
+
+# Added after the CV and press review, December 2026
+
+- id: sogei-ioc-talk
+  date: 2025-11
+  title: Talk at Sogei on the CERT's threat-intelligence pipeline
+  type: talk
+  summary: Presented, at Sogei in Rome, the infrastructure we built in the CERT to manage indicators of compromise with TheHive, Cortex and MISP.
+
+- id: sentinel-x-chibatunnel
+  date: 2026-04
+  title: Sentinel features ChibaTunnel
+  type: press
+  summary: Sentinel presented ChibaTunnel as a desktop dVPN "built by TKD Alex the creator of Sentinel's JS SDK".
+  links:
+    - { label: Post on X, href: "https://x.com/SentinelP2P/status/2046729161755283742" }
+    - { label: Sentinel docs, href: "https://docs.sentinel.co/get-started/apps" }
+
+- id: mathnodes-meile-v2
+  date: 2024-02
+  title: MathNodes credits me for the Meile v2 interface
+  type: press
+  summary: The Meile v2 announcement credits me for rebuilding the Figma designs and co-developing the Sentinel Python SDK.
+  links:
+    - { label: MathNodes, href: "https://mathnodes.com/index.php/2024/02/05/meile-v2-appearing-this-month/" }
+    - { label: Team page, href: "https://mathnodes.com/index.php/mathnodes-team/" }
+
+- id: mathnodes-node-spawner
+  date: 2023-10
+  title: MathNodes introduces Node Spawner
+  type: press
+  summary: MathNodes announced dvpn-node-spawner to the Sentinel community as a simple web interface for hosting dVPN nodes.
+  links:
+    - { label: MathNodes, href: "https://mathnodes.com/index.php/2023/10/15/introducing-node-spawner/" }
+
+- id: twitch-analytica
+  date: 2020-07
+  title: TwitchAnalytica
+  type: project
+  summary: University project on AWS and microservices. Machine learning recognises the game on a live stream and updates the Twitch title and category.
+  links:
+    - { label: Repo, href: "https://github.com/SantinoI/TwitchAnalytica" }
+
+- id: miautocertifico
+  date: 2020-03
+  title: miautocertifico.it
+  type: project
+  summary: Built with Fabrizio Cotugno in the first COVID lockdown, it generated the always-current self-declaration form. Tens of thousands of visits in a few hours, with 4,000 people online at once.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/miautocertifico.it" }
+    - { label: Oggi Milazzo, href: "https://www.oggimilazzo.it/2020/03/28/coronavirus-grazie-ad-un-milazzese-lautocertificazione-sara-sempre-aggiornata-nasce-miautocertifico-it/" }
+
+- id: git-find-the-skills
+  date: 2019-05
+  title: GIT-Find-The-Skills
+  type: project
+  summary: Classifies the contributors of a git repository as backend, frontend or documentation writers from what they commit.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/GIT-Find-The-Skills" }
+
+- id: devfest-2018
+  date: 2018
+  title: Telegram bots workshop, GDG DevFest Catania 2018
+  type: talk
+  summary: The same "power of the Telegram bots" workshop, for the DevFest audience.
+
+- id: rarbg-notify
+  date: 2018-05
+  title: TNT-Notify and RARBG-Notify
+  type: project
+  summary: Telegram bots that ping you when a new episode of your series is out.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/RARBG-Notify" }
+
+- id: codemotion
+  date: 2017
+  title: Codemotion Milan 2016 and Rome 2017, with GDG Italia
+  type: talk
+  summary: At the GDG Italia stand, the community partner of both editions.
+
+- id: hashbag
+  date: 2016-10
+  title: Startup Weekend Catania 2016, winner with #HASHBAG
+  type: competition
+  summary: First place among more than 150 participants with Hashbag, a platform to design custom bags. Team led by Giulia Ferrara; also a special mention from TIM WCAP.
+  links:
+    - { label: LiveUnict, href: "https://catania.liveuniversity.it/2016/10/18/catania-oltre-150-partecipanti-a-startup-weekend-vince-il-team-hashbag/" }
+    - { label: Radio Start Me Up, href: "https://www.radiostartmeup.it/startup-weekend-catania-la-parola-ai-protagonisti/" }
+    - { label: SocialUp, href: "https://www.socialup.it/startup-weekend-catania-piu-semplici-startup/" }
