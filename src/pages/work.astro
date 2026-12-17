@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectTable from '../components/ProjectTable.astro';
+import ProjectCards from '../components/ProjectCards.astro';
 import LanguageChart from '../components/LanguageChart.astro';
 import CommitsChart from '../components/CommitsChart.astro';
 import github from '../data/github.json';
-import { elsewhere, mystore } from '../data/site';
+import { mystore } from '../data/site';
 
 const contributions = github.externalContributions;
 ---
@@ -20,17 +20,7 @@ const contributions = github.externalContributions;
 
     <section class="block" aria-labelledby="oss">
       <h2 id="oss">Open source</h2>
-      <ProjectTable />
-      <ul class="elsewhere">
-        {
-          elsewhere.map((e) => (
-            <li>
-              <a href={e.href}>{e.title}</a>
-              <span class="muted">{e.summary}</span>
-            </li>
-          ))
-        }
-      </ul>
+      <ProjectCards />
     </section>
 
     <section class="block" aria-labelledby="mystore">
@@ -104,20 +94,6 @@ const contributions = github.externalContributions;
   }
   .block h2 {
     margin-bottom: 1.5rem;
-  }
-
-  .elsewhere {
-    margin: 1.5rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .elsewhere li {
-    display: grid;
-    gap: 0.25rem;
-  }
-  .elsewhere a {
-    font-weight: 600;
-    font-size: var(--step-1);
   }
 
   .suite {

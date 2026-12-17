@@ -1,0 +1,244 @@
+---
+// Featured projects as keycaps. Each card sits on a base like a key; it presses down on
+// hover or focus. The LED is lit (green) when the repo was pushed in the last six months:
+// green means "on" everywhere on the site.
+import github from '../data/github.json';
+import { featured } from '../data/site';
+
+interface Props {
+  limit?: number;
+}
+const { limit } = Astro.props;
+
+const byName = new Map(github.repos.map((r) => [r.name, r]));
+const fetched = new Date(github.fetchedAt);
+const sixMonths = 1000 * 60 * 60 * 24 * 183;
+const cards = featured.slice(0, limit).map((p) => {
+  const gh = byName.get(p.repo);
+  const url = gh?.url ?? `https://github.com/${p.owner ?? 'Tkd-Alex'}/${p.repo}`;
+  const active = gh ? fetched.getTime() - new Date(gh.pushed).getTime() < sixMonths : false;
+  return { ...p, gh, url, active };
+});
+const fmt = (n: number) => n.toLocaleString('en-US');
+---
+<ul class="cards">
+  {
+    cards.map((p) => (
+      <li class:list={['card', { wide: p.wide }]}>
+        <article class="cap">
+          <span class:list={['led', { on: p.active }]} title={p.active ? 'Active in the last six months' : 'Quiet lately'} />
+          {p.cover ? (
+            <img class="cover" src={p.cover} alt="" loading="lazy" decoding="async" />
+          ) : (
+            p.code && (
+              <pre class="cover code" aria-hidden="true"><code>{p.code.join('\n')}</code></pre>
+            )
+          )}
+          <div class="body">
+            <h3>
+              <a href={p.url}>{p.title}</a>
+            </h3>
+            <p class="summary">{p.summary}</p>
+            {p.note && <p class="note muted">{p.note}</p>}
+            {p.gh && (
+              <dl class="stats num">
+                <div>
+                  <dt>Stars</dt>
+                  <dd data-count={p.gh.stars}>{fmt(p.gh.stars)}</dd>
+                </div>
+                <div>
+                  <dt>Forks</dt>
+                  <dd data-count={p.gh.forks}>{fmt(p.gh.forks)}</dd>
+                </div>
+                <div>
+                  <dt>My commits</dt>
+                  <dd data-count={p.gh.commits}>{fmt(p.gh.commits)}</dd>
+                </div>
+                {p.gh.language && (
+                  <div>
+                    <dt>Language</dt>
+                    <dd>{p.gh.language}</dd>
+                  </div>
+                )}
+              </dl>
+            )}
+            {(p.links?.length || p.article) && (
+              <p class="links">
+                {p.article && <a href={p.article}>Read the story</a>}
+                {p.links?.map((l) => (
+                  <a href={l.href}>{l.label}</a>
+                ))}
+              </p>
+            )}
+          </div>
+        </article>
+      </li>
+    ))
+  }
+</ul>
+<p class="source muted">GitHub numbers as of {github.fetchedAt.slice(0, 10)}, refreshed every night. A lit light means the project moved in the last six months.</p>
+
+<style>
+  .cards {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 2rem 1.5rem;
+  }
+  @media (min-width: 62rem) {
+    .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .wide {
+      grid-column: span 2;
+    }
+  }
+
+  /* The key: a raised cap on a darker base. Pressing moves the cap down onto the base. */
+  .card {
+    display: flex;
+    padding-bottom: 6px;
+  }
+  .cap {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    box-shadow:
+      0 6px 0 #0a0d0e,
+      0 6px 0 1px var(--line);
+    overflow: hidden;
+    transition:
+      transform 120ms ease-out,
+      box-shadow 120ms ease-out,
+      border-color 160ms ease;
+  }
+  .card:hover .cap,
+  .card:focus-within .cap {
+    transform: translateY(4px);
+    box-shadow:
+      0 2px 0 #0a0d0e,
+      0 2px 0 1px var(--line);
+    border-color: #48535a;
+  }
+
+  .led {
+    position: absolute;
+    z-index: 2;
+    top: 0.9rem;
+    right: 0.9rem;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: #3a4449;
+    box-shadow: 0 0 0 3px rgba(12, 15, 14, 0.6);
+  }
+  .led.on {
+    background: var(--signal);
+    box-shadow:
+      0 0 0 3px rgba(12, 15, 14, 0.6),
+      0 0 12px rgba(30, 212, 122, 0.7);
+  }
+
+  .cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 8;
+    object-fit: cover;
+    object-position: top left;
+    border-bottom: 1px solid var(--line);
+    background: var(--face);
+  }
+  .wide .cover {
+    aspect-ratio: 16 / 6.2;
+  }
+  .code {
+    margin: 0;
+    padding: 1.25rem 1.25rem;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #c9d1cc;
+    background:
+      radial-gradient(120% 90% at 0% 0%, rgba(30, 212, 122, 0.08), transparent 60%),
+      #101416;
+    white-space: pre;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.1rem 1.25rem 1.25rem;
+    flex: 1;
+  }
+  h3 {
+    font-size: var(--step-1);
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  h3 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  /* The whole cap is the link target to GitHub; inner links stay clickable above it. */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .summary,
+  .note {
+    margin: 0;
+  }
+  .note {
+    font-size: var(--step--1);
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0.25rem 0 0;
+  }
+  .stats div {
+    display: grid;
+  }
+  .stats dt {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .stats dd {
+    margin: 0;
+    font-size: var(--step-0);
+    font-weight: 600;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin: auto 0 0;
+    padding-top: 0.4rem;
+    font-size: var(--step--1);
+  }
+  .links a {
+    position: relative;
+    z-index: 2;
+  }
+  .source {
+    margin-top: 1.5rem;
+    font-size: var(--step--1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cap {
+      transition: none;
+    }
+  }
+</style>

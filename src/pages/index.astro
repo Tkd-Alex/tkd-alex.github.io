@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import HeroKey from '../components/HeroKey.astro';
-import ProjectTable from '../components/ProjectTable.astro';
+import ProjectCards from '../components/ProjectCards.astro';
 import github from '../data/github.json';
 import { profile } from '../data/site';
 
@@ -47,7 +47,7 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
       <h2>Open source</h2>
       <a href="/work/">All work, with the client software</a>
     </div>
-    <ProjectTable limit={4} />
+    <ProjectCards limit={3} />
   </section>
 
   <section class="block page">
