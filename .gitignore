@@ -1,0 +1,26 @@
+# AI agent tooling (local only)
+.agents/
+.claude/
+.serena/
+skills-lock.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Build / deps (for a future rebuild)
+node_modules/
+dist/
+.astro/
+_site/
+.env
+.env.*
+
+# Private drafts and originals (GPS in photo metadata)
+_private/
+
+# Local tooling output
+.playwright-mcp/
