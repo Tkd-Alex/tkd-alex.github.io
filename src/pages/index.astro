@@ -12,8 +12,12 @@ import { profile } from '../data/site';
 const posts = (await getCollection('writing')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
 const fmt = (n: number) => n.toLocaleString('en-US');
 const facts = [
-  { value: github.totals.dockerPulls ?? 0, label: 'Docker pulls of the Twitch miner' },
-  { value: github.totals.stars, label: 'stars on my own repos' },
+  { value: github.totals.dockerPulls ?? 0, label: 'Docker image pulls' },
+  {
+    value: (github.totals.pypiDownloads ?? 0) + (github.totals.npmDownloads ?? 0),
+    label: 'package downloads from PyPI and npm',
+  },
+  { value: github.totals.stars, label: 'GitHub stars on my repos' },
   { value: github.totals.commits, label: 'commits to my public repos' },
   { value: github.totals.externalPrsMerged, label: 'pull requests merged into other projects' },
 ];
@@ -120,7 +124,7 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
 
   .facts dl {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 1.5rem;
     margin: 0;
     padding-block: 1.75rem;
@@ -185,6 +189,11 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
     font-size: var(--step--1);
   }
 
+  @media (max-width: 64rem) {
+    .facts dl {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
   @media (max-width: 52rem) {
     .hero {
       grid-template-columns: 1fr;
