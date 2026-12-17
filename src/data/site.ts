@@ -223,3 +223,63 @@ export const certifications: { name: string; issuer: string; date: string; id: s
   { name: 'Cyber Incident Response', issuer: 'Infosec', date: 'Oct 2022', id: 'KS99F4FNU9ZS', href: 'https://www.coursera.org/account/accomplishments/verify/KS99F4FNU9ZS', via: 'Coursera' },
   { name: 'Introduction to programming with Python (3rd ed.)', issuer: 'EduOpen', date: 'Oct 2022', id: 'wV43CSzfHn' },
 ];
+
+// People I've worked with, linked to their own or institutional pages.
+export const people: { name: string; who: string; with: string; links: { label: string; href: string }[] }[] = [
+  {
+    name: 'Giampaolo Bella',
+    who: 'Full Professor of Cyber Security at the University of Catania, PhD from Cambridge, director of the Catania node of the CINI Cybersecurity Lab.',
+    with: 'Advisor of my master\'s thesis and supervisor of my research fellowship.',
+    links: [
+      { label: 'University page', href: 'https://www.dmi.unict.it/giamp/' },
+      { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=yBoGdJUAAAAJ' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/giampaolo-bella-a905315a/' },
+    ],
+  },
+  {
+    name: 'Nando Pappalardo',
+    who: 'Founder and CEO of YITH, the WooCommerce plugin company acquired by Newfold Digital in 2022.',
+    with: 'Co-advisor of my master\'s thesis.',
+    links: [
+      { label: 'WordPress.org', href: 'https://profiles.wordpress.org/nandopappalardo/' },
+      { label: 'YITH acquisition', href: 'https://wptavern.com/newfold-digital-acquires-yith-to-expand-woocommerce-expertise' },
+    ],
+  },
+  {
+    name: 'Emiliano Tramontana',
+    who: 'Full Professor of Computer Science at the University of Catania, teaching Software Engineering since 2004.',
+    with: 'Advisor of my bachelor\'s thesis.',
+    links: [
+      { label: 'University page', href: 'https://web.dmi.unict.it/docenti/emiliano.alessio.tramontana' },
+      { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=MFQB4UwAAAAJ' },
+    ],
+  },
+  {
+    name: 'Stefano Borzì',
+    who: 'Full-stack engineer with a PhD in Computer Science, contract professor at the University of Catania, founder of AzerothCore and UNICT-DEVS.',
+    with: 'Co-author of the Stringology paper, the Database Exercise System and the Telegram bots workshops.',
+    links: [
+      { label: 'Website', href: 'https://stefanoborzi.dev/' },
+      { label: 'LinkedIn', href: 'https://se.linkedin.com/in/stefanoborzi' },
+      { label: 'GitHub', href: 'https://github.com/Helias' },
+    ],
+  },
+  {
+    name: 'Pietro Biondi',
+    who: 'PhD in automotive security at the University of Catania, author of the TOUCAN and CINNAMON protocols for in-vehicle networks.',
+    with: '',
+    links: [
+      { label: 'Website', href: 'https://pietrobiondi.github.io/' },
+      { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=hzxroXwAAAAJ' },
+    ],
+  },
+  {
+    name: 'freQniK',
+    who: 'Founder of MathNodes and core developer of Meile, the dVPN client for the Sentinel network.',
+    with: 'I rebuilt the Meile v2 interface and co-developed the Sentinel Python SDK with the MathNodes team.',
+    links: [
+      { label: 'MathNodes team', href: 'https://mathnodes.com/index.php/mathnodes-team/' },
+      { label: 'GitHub', href: 'https://github.com/freQniK' },
+    ],
+  },
+];
