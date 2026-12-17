@@ -119,7 +119,7 @@ const community = [
                 <p class="when num">{span(e.start, e.end)}</p>
                 <div>
                   <h3>
-                    {e.role}, {e.org}
+                    {e.role}, {'orgHref' in e && e.orgHref ? <a href={e.orgHref}>{e.org}</a> : e.org}
                   </h3>
                   <p class="muted">{e.unit}</p>
                   {e.points.length > 0 && (

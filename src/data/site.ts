@@ -155,6 +155,7 @@ export const experience = [
   {
     role: 'IT Security Auditor',
     org: 'Poste Italiane',
+    orgHref: 'https://www.posteitaliane.it/',
     unit: 'Internal Control',
     start: '2025-03',
     place: 'Rome',
@@ -168,6 +169,7 @@ export const experience = [
   {
     role: 'Cyber Security Analyst',
     org: 'Sogei',
+    orgHref: 'https://www.sogei.it/',
     unit: 'CERT',
     start: '2022-09',
     end: '2025-03',
@@ -182,6 +184,7 @@ export const experience = [
   {
     role: 'Research fellow',
     org: 'University of Catania',
+    orgHref: 'https://www.unict.it/',
     unit: 'Text data analysis, supervised by Prof. Giampaolo Bella',
     start: '2021-09',
     end: '2022-08',
