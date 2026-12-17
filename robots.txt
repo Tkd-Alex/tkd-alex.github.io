@@ -1,3 +1,0 @@
-User-agent: *
-Allow: / 
-Sitemap: http://alessandromaggio.it/sitemap.xml
