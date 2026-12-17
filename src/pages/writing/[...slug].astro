@@ -1,0 +1,85 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('writing')).sort((a, b) => a.data.date.valueOf() - b.data.date.valueOf());
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, prev: posts[i - 1], next: posts[i + 1] },
+  }));
+}
+
+const { post, prev, next } = Astro.props;
+const { Content } = await render(post);
+const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={post.data.title} description={post.data.description}>
+  <article class="page">
+    <header class="head">
+      <p class="meta muted">
+        <time datetime={post.data.date.toISOString()}>{dateFmt.format(post.data.date)}</time>
+        {post.data.volume !== undefined && <span>{post.data.series}, vol. {post.data.volume}</span>}
+      </p>
+      <h1>{post.data.title}</h1>
+      <p class="lede muted">{post.data.description}</p>
+      {
+        (post.data.repo || post.data.linkedin) && (
+          <p class="refs">
+            {post.data.repo && <a href={post.data.repo}>Source on GitHub</a>}
+            {post.data.linkedin && <a href={post.data.linkedin}>Original post on LinkedIn</a>}
+          </p>
+        )
+      }
+    </header>
+    <div class="prose body">
+      <Content />
+    </div>
+    <nav class="pager" aria-label="More articles">
+      {prev && <a href={`/writing/${prev.id}/`}>Previous: {prev.data.title}</a>}
+      {next && <a href={`/writing/${next.id}/`}>Next: {next.data.title}</a>}
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .head {
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+    max-width: 44rem;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    font-size: var(--step--1);
+  }
+  h1 {
+    margin-top: 0.75rem;
+    font-size: var(--step-4);
+    letter-spacing: -0.03em;
+  }
+  .lede {
+    margin-top: 1rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+  .refs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 1.25rem;
+  }
+  .body {
+    margin-top: 3rem;
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+  .pager {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    max-width: var(--measure);
+  }
+</style>

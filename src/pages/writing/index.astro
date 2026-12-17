@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+const posts = (await getCollection('writing')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<Base title="Writing" description="Stories behind the projects: reverse engineering, home networks, dVPN clients and building with AI agents.">
+  <div class="page">
+    <header class="intro">
+      <h1>Writing</h1>
+      <p class="lede muted">
+        The stories behind the projects. The current series is <em>Things I'd never have built without AI</em>: ideas
+        I had no time for, built with free-tier AI agents in the evenings.
+      </p>
+    </header>
+    <ol class="posts">
+      {
+        posts.map((p) => (
+          <li>
+            <time class="muted num" datetime={p.data.date.toISOString()}>
+              {dateFmt.format(p.data.date)}
+            </time>
+            <div>
+              <a href={`/writing/${p.id}/`}>{p.data.title}</a>
+              <p class="muted">{p.data.description}</p>
+              {p.data.volume !== undefined && <p class="series muted">{p.data.series}, vol. {p.data.volume}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Base>
+
+<style>
+  .intro {
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .lede {
+    margin-top: 1rem;
+    max-width: 38rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+  .posts {
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .posts li {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .posts a {
+    font-weight: 600;
+    font-size: var(--step-1);
+    text-decoration: none;
+  }
+  .posts a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--signal);
+  }
+  .posts p {
+    margin-top: 0.3rem;
+    max-width: 38rem;
+  }
+  .series {
+    font-size: var(--step--1);
+  }
+  time {
+    padding-top: 0.3rem;
+    font-size: var(--step--1);
+  }
+  @media (max-width: 40rem) {
+    .posts li {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+  }
+</style>
