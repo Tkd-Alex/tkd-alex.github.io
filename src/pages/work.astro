@@ -23,17 +23,50 @@ const contributions = github.externalContributions;
       <ProjectCards />
     </section>
 
+    <section class="block" aria-labelledby="sentinel">
+      <h2 id="sentinel">On the Sentinel network</h2>
+      <div class="prose">
+        <p>
+          <a href="https://sentinel.co/">Sentinel</a> is a decentralised VPN: anyone can run a node, and users pay it per
+          gigabyte or per hour on chain. I've worked on it since 2023, on every layer:
+        </p>
+        <ul>
+          <li>
+            the official <a href="https://github.com/sentinel-official/sentinel-js-sdk">JavaScript SDK</a>, which I wrote
+            and in 2026 upgraded to the v12 hub; Sentinel calls me
+            <a href="https://x.com/SentinelP2P/status/2046729161755283742">its creator</a>;
+          </li>
+          <li>
+            the <a href="https://github.com/MathNodes/sentinel-python-sdk">Python SDK</a> and the interface of
+            <a href="https://mathnodes.com/index.php/2024/02/05/meile-v2-appearing-this-month/">Meile v2</a>, with the
+            MathNodes team, who list me as a <a href="https://mathnodes.com/index.php/mathnodes-team/">community contributor</a>;
+          </li>
+          <li>
+            <a href="https://github.com/Tkd-Alex/dvpn-node-spawner">Node Spawner</a> for people who host nodes, and
+            <a href="/writing/chibatunnel/">ChibaTunnel</a> for people who use them;
+          </li>
+          <li>a <a href="https://polkachu.com/validator_directory/sentinel">validator</a> that helps secure the chain.</li>
+        </ul>
+      </div>
+    </section>
+
     <section class="block" aria-labelledby="mystore">
       <h2 id="mystore">The myStore suite</h2>
       <div class="prose">
         <p>
-          Since 2016 I've built and run the management software of two shops in my home town. It started as a
-          replacement for a slow legacy Java desktop system and grew into three products that run the tills, the stock,
-          the invoices and the customer apps every day.
+          Since 2016 I've built and run the management software of two family businesses in Barcellona Pozzo di Gotto,
+          my home town, both landmarks there for generations.
+          <a href="https://www.gioielleriaperdichizzi.it/pages/chi-siamo">Perdichizzi 1907</a> opened its first jewellery
+          shop on via Garibaldi in 1907 and now has four stores across Barcellona, Milazzo and Patti, with
+          <a href="https://www.trustpilot.com/review/gioielleriaperdichizzi.it">4.9 stars from about 800 reviews</a>.
+          <a href="https://www.cartolibreriagiannetto.it/">Cartolibreria Giannetto</a> has sold books and stationery since
+          1950, and its customers follow their accounts and school book lists in the
+          <a href="https://play.google.com/store/apps/details?id=org.tkdalex.giannetto">app I built</a>.
         </p>
         <p>
-          Ten years in production without losing data, two full modernisations, and a bookshop migration that matches
-          the old system to the cent during a parallel run.
+          It started as a replacement for a slow legacy Java desktop system and grew into three products that run the
+          tills, the stock, the invoices and the customer apps every day. Ten years in production without losing data, two
+          full modernisations, and a bookshop migration that matches the old system to the cent during a parallel run.
         </p>
       </div>
       <div class="suite">
@@ -41,6 +74,9 @@ const contributions = github.externalContributions;
           mystore.map((m) => (
             <article>
               <h3>{m.name}</h3>
+              <p class="client">
+                for <a href={m.client.href}>{m.client.name}</a>
+              </p>
               <p class="meta muted">
                 Since {m.since}, {m.commits} commits
               </p>
@@ -108,6 +144,10 @@ const contributions = github.externalContributions;
     gap: 0.5rem;
     padding-top: 1rem;
     border-top: 2px solid var(--line-strong);
+  }
+  .suite .client {
+    margin: -0.25rem 0 0;
+    color: var(--muted);
   }
   .suite .meta,
   .suite .stack {
