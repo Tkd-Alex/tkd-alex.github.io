@@ -1,13 +1,14 @@
 ---
 // The one orchestrated moment on the site, from the "the name becomes a key" prototype:
 // the regex /\b[am]/g finds a and m in the name, the rest folds away, the key forms
-// around ^am$ and the light comes on. Plays once per visit; the finished key is the
-// default markup, so no-JS and reduced-motion visitors see the end state.
+// around ^am$ and the light comes on. Plays on every visit to the home page and again
+// whenever the key is pressed. The finished key is the default markup, so no-JS and
+// reduced-motion visitors see the end state.
 const name = 'alessandro maggio';
 const hits = new Set([0, 11]);
 ---
 <div class="hero-key is-final" data-hero-key>
-  <div class="unit">
+  <button type="button" class="unit" data-replay aria-label="Press the ^am$ key to replay the animation">
     <div class="base"></div>
     <div class="cap"><div class="face"></div></div>
     <span class="led"></span>
@@ -18,7 +19,7 @@ const hits = new Set([0, 11]);
         ))
       }
     </p>
-  </div>
+  </button>
   <p class="status" aria-hidden="true"><code data-status>^am$ online</code></p>
   <span class="visually-hidden">The ^am$ key, Alessandro Maggio's mark</span>
 </div>
@@ -27,12 +28,7 @@ const hits = new Set([0, 11]);
   (function () {
     var root = document.currentScript.previousElementSibling;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var seen = false;
-    try {
-      seen = sessionStorage.getItem('am-key') === '1';
-      sessionStorage.setItem('am-key', '1');
-    } catch (e) {}
-    if (reduce || seen) return;
+    if (reduce) return;
 
     var status = root.querySelector('[data-status]');
     var steps = [
@@ -44,13 +40,19 @@ const hits = new Set([0, 11]);
       [3600, 'phase-5', '^am$ online'],
       [3720, 'is-final', '^am$ online'],
     ];
-    root.className = 'hero-key';
-    steps.forEach(function (s) {
-      setTimeout(function () {
-        root.className = 'hero-key ' + s[1];
-        status.textContent = s[2];
-      }, s[0]);
-    });
+    var timers = [];
+    function play() {
+      timers.forEach(clearTimeout);
+      root.className = 'hero-key';
+      timers = steps.map(function (s) {
+        return setTimeout(function () {
+          root.className = 'hero-key ' + s[1];
+          status.textContent = s[2];
+        }, s[0]);
+      });
+    }
+    root.querySelector('[data-replay]').addEventListener('click', play);
+    play();
   })();
 </script>
 
@@ -65,9 +67,26 @@ const hits = new Set([0, 11]);
     position: relative;
     display: grid;
     place-items: center;
-    width: 15rem;
+    width: 11rem;
     height: 11rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
     transition: transform 110ms ease-out;
+  }
+  .unit:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 0.75rem;
+    border-radius: 2.25rem;
+  }
+  .is-final .unit:hover {
+    transform: translateY(0.2rem);
+  }
+  .is-final .unit:active {
+    transform: translateY(0.5rem);
   }
 
   .base,
@@ -119,7 +138,13 @@ const hits = new Set([0, 11]);
     line-height: 1;
     letter-spacing: -0.02em;
     white-space: nowrap;
-    transition: transform 520ms cubic-bezier(0.6, 0, 0.2, 1);
+    transition:
+      transform 520ms cubic-bezier(0.6, 0, 0.2, 1),
+      font-size 520ms cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  /* The full name is set smaller so it fits beside the headline, then grows into the legend */
+  :is(.phase-0, .phase-1, .phase-2) .word {
+    font-size: 1.4rem;
   }
 
   .ch {
