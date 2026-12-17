@@ -1,0 +1,222 @@
+// Hand-written facts about Alessandro. GitHub numbers come from github.json,
+// the full record of links lives in log.yaml.
+
+export const profile = {
+  name: 'Alessandro Maggio',
+  handle: 'Tkd-Alex',
+  headline: 'Security engineer who builds.',
+  role: 'IT Security Auditor at Poste Italiane',
+  location: 'Rome, Italy',
+  short:
+    "I'm Alessandro, an IT Security Auditor at Poste Italiane in Rome. I review APIs, cloud setups and access rights by day. After hours I build things: bots, reverse-engineered smart-home integrations, dVPN clients and business software that has run real shops for ten years.",
+  cv: '/CV-Europass-20250313-woPIL-Maggio-IT.pdf',
+};
+
+export const contacts = [
+  { label: 'GitHub', href: 'https://github.com/Tkd-Alex', text: 'Tkd-Alex' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/aalessandromaggio', text: 'aalessandromaggio' },
+  { label: 'Email', href: 'mailto:aalessandromaggio@gmail.com', text: 'aalessandromaggio@gmail.com' },
+  { label: 'Telegram', href: 'https://t.me/TkdAlex', text: '@TkdAlex' },
+  { label: 'X', href: 'https://x.com/TkdAxel', text: '@TkdAxel' },
+];
+
+export const nav = [
+  { href: '/work/', label: 'Work' },
+  { href: '/writing/', label: 'Writing' },
+  { href: '/about/', label: 'About' },
+  { href: '/log/', label: 'Log' },
+];
+
+// Featured open source, in the order shown. `repo` joins with github.json.
+export const featured = [
+  {
+    repo: 'Twitch-Channel-Points-Miner-v2',
+    title: 'Twitch Channel Points Miner v2',
+    summary:
+      'Watches streams, claims bonuses, follows raids and bets on predictions so the channel points pile up without a browser.',
+    note: 'No longer maintained here; the community carries it on in a fork.',
+    links: [
+      { label: 'Docker Hub', href: 'https://hub.docker.com/r/tkdalex/twitch-channel-points-miner-v2' },
+      { label: 'PyPI', href: 'https://pypi.org/project/Twitch-Channel-Points-Miner-v2/' },
+      { label: 'Community fork', href: 'https://github.com/rdavydov/Twitch-Channel-Points-Miner-v2' },
+    ],
+  },
+  {
+    repo: 'ChibaTunnel',
+    title: 'ChibaTunnel',
+    summary:
+      'A desktop dVPN client for the Sentinel network: browse nodes on chain, pay per GB or hour, connect over WireGuard or V2Ray.',
+    links: [{ label: 'Website', href: 'https://chibatunnel.xyz/' }],
+    article: '/writing/chibatunnel/',
+  },
+  {
+    repo: 'dvpn-node-spawner',
+    title: 'dVPN Node Spawner',
+    summary: 'A dashboard to deploy and manage Sentinel dVPN nodes on your own servers.',
+    links: [{ label: 'MathNodes write-up', href: 'https://mathnodes.com/index.php/2023/10/15/introducing-node-spawner/' }],
+  },
+  {
+    repo: 'tuya-vacuum-local',
+    title: 'tuya-vacuum-local',
+    summary:
+      'A Home Assistant integration for a Tuya-based robot vacuum, built on a reverse-engineered local protocol. No cloud.',
+    article: '/writing/tuya-vacuum-local/',
+  },
+  {
+    repo: 'netmap',
+    title: 'Netmap',
+    summary: 'Maps every device on a home network to its access point and signal strength, and keeps Uptime Kuma in sync.',
+    article: '/writing/netmap/',
+  },
+  {
+    repo: 'VintedScanner-Hardware-Enricher',
+    title: 'VintedScanner Hardware Enricher',
+    summary: 'Scores second-hand mini PCs on Vinted and prices the upgrades that would make a cheap one worth buying.',
+    article: '/writing/vinted-scanner/',
+  },
+];
+
+// Not on GitHub under Tkd-Alex: shown with their own links.
+export const elsewhere = [
+  {
+    title: 'Sentinel JS SDK',
+    summary: "The JavaScript SDK for the Sentinel dVPN chain. Sentinel credits me as its creator.",
+    href: 'https://github.com/sentinel-official/sentinel-js-sdk',
+  },
+];
+
+export const mystore = [
+  {
+    name: 'myStore Gioielleria',
+    since: '2016',
+    stack: 'Laravel 11 on Octane and FrankenPHP, AngularJS, Python services, Docker',
+    covers:
+      'A jewelry store: sales, FatturaPA invoicing, repairs, barcode labels, two-way Shopify sync, about 28 supplier-catalog scrapers and gold-price repricing.',
+    commits: '≈2,500',
+  },
+  {
+    name: 'myStore Cart',
+    since: '2017, rebuilt 2024',
+    stack: 'Ionic 8, Angular 18, Capacitor 6, PWA',
+    covers: 'The shop-floor app: scan a tag, check stock and photos, build the cart for the till.',
+    commits: '≈160',
+  },
+  {
+    name: 'myStore Cartolibreria',
+    since: '2025',
+    stack: 'Angular 19, Flask, MySQL, Docker',
+    covers:
+      'A stationery and bookshop: point of sale, customer and supplier accounts, school textbook adoptions from Ministry of Education open data, and the backend of the customer app on Google Play.',
+    commits: '≈900',
+  },
+];
+
+export type Period = { start: string; end?: string };
+
+export const experience = [
+  {
+    role: 'IT Security Auditor',
+    org: 'Poste Italiane',
+    unit: 'Internal Control',
+    start: '2025-03',
+    place: 'Rome',
+    points: [
+      'Application security, code review and security testing of REST APIs',
+      'Automated compliance checks against AWS, Azure and OpenShift/Kubernetes guidelines',
+      'Automated hardening checks for operating systems, middleware and databases',
+      'Access audits for least privilege and need to know; log analysis for data flows and PII',
+    ],
+  },
+  {
+    role: 'Cyber Security Analyst',
+    org: 'Sogei',
+    unit: 'CERT',
+    start: '2022-09',
+    end: '2025-03',
+    place: 'Rome',
+    points: [
+      'Security event handling',
+      'Configured and extended TheHive, Cortex and MISP; automated the workflows',
+      'Built analyzers for threat intelligence sources (IPInfo, Recorded Future, VirusTotal, TS-Way)',
+      'Integrated TheHive with Microsoft Teams and Exchange; custom reports and dashboards',
+    ],
+  },
+  {
+    role: 'Research fellow',
+    org: 'University of Catania',
+    unit: 'Text data analysis, supervised by Prof. Giampaolo Bella',
+    start: '2021-09',
+    end: '2022-08',
+    place: 'Catania',
+    points: [],
+  },
+  {
+    role: 'Full-stack developer',
+    org: 'Freelance',
+    unit: 'Management software and loyalty apps for local businesses',
+    start: '2014-01',
+    place: 'Sicily and remote',
+    points: ['Led several commercial projects for clients between 2018 and 2021', 'Built and runs the myStore suite since 2016'],
+  },
+  {
+    role: 'Backend developer, internship',
+    org: 'ViralTips Ltd',
+    unit: 'Malta, remote',
+    start: '2019-09',
+    end: '2019-10',
+    place: 'Remote',
+    points: ['Flask REST APIs, PayPal payments, MongoDB and Redis, scraping and automation'],
+  },
+  {
+    role: 'Mobile developer, internship',
+    org: 'Neteurope',
+    unit: 'Offline-first cross-platform app for a management system',
+    start: '2017-08',
+    end: '2017-08',
+    place: 'Italy',
+    points: [],
+  },
+  {
+    role: 'IT technician, internship',
+    org: 'Local computer shops',
+    unit: 'Repairs, networks, websites',
+    start: '2009',
+    end: '2013',
+    place: 'Barcellona Pozzo di Gotto',
+    points: [],
+  },
+];
+
+export const education = [
+  {
+    degree: 'MSc Computer Science, Networks and Security',
+    school: 'University of Catania',
+    years: '2018–2021',
+    grade: '110 cum laude',
+    thesis: 'Vulnerability assessment and penetration testing of instant messaging apps',
+    advisors: 'Prof. Giampaolo Bella; Nando Pappalardo (YITH)',
+  },
+  {
+    degree: 'BSc Computer Science',
+    school: 'University of Catania',
+    years: '2014–2018',
+    grade: '100/110',
+    thesis: 'A Telegram bot to organise meetings between friends and colleagues',
+    advisors: 'Prof. Emiliano Tramontana',
+    href: "https://github.com/Tkd-Alex/Telegram-WhatWeDo-Bot",
+  },
+  {
+    degree: 'Diploma in Computer Science',
+    school: 'ITT "N. Copernico", Barcellona Pozzo di Gotto',
+    years: '2009–2014',
+    thesis: 'SchoolSocial, a social network for sharing notes between teachers and students',
+  },
+];
+
+export const certifications = [
+  { name: 'Penetration Testing, Threat Hunting, and Cryptography', issuer: 'IBM', date: 'Jan 2025' },
+  { name: 'Automate Cybersecurity Tasks with Python', issuer: 'Google', date: 'Jan 2025' },
+  { name: 'Recorded Future Certified Analyst', issuer: 'Recorded Future', date: 'Dec 2024' },
+  { name: 'Cyber Incident Response Specialization, four courses', issuer: 'Coursera', date: '2022–2023' },
+  { name: 'Introduction to programming with Python', issuer: 'EduOpen', date: 'Oct 2022' },
+];
