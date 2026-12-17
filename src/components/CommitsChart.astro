@@ -1,0 +1,105 @@
+---
+// Commits per year to Alessandro's own public repos. The current year is the one green bar.
+import github from '../data/github.json';
+
+const byYear = new Map(github.commitsByYear.map((r) => [r.year, r.commits]));
+const first = Math.min(...byYear.keys());
+const thisYear = new Date(github.fetchedAt).getUTCFullYear();
+const rows = Array.from({ length: thisYear - first + 1 }, (_, i) => {
+  const year = first + i;
+  return { year, commits: byYear.get(year) ?? 0 };
+});
+const peak = rows.reduce((a, b) => (b.commits > a.commits ? b : a));
+const total = rows.reduce((s, r) => s + r.commits, 0);
+const now = rows.at(-1)!;
+
+const W = 640;
+const H = 200;
+const pad = { l: 8, r: 8, t: 24, b: 28 };
+const band = (W - pad.l - pad.r) / rows.length;
+const barW = Math.min(36, band * 0.62);
+const y = (v: number) => pad.t + (1 - v / peak.commits) * (H - pad.t - pad.b);
+---
+<figure class="chart">
+  <figcaption>
+    <span class="chart-title">
+      {now.commits} commits so far in {now.year}; the peak was {peak.year} with {peak.commits}
+    </span>
+    <span class="muted">{total.toLocaleString('en-US')} commits to public repos since {first}; private client work not included</span>
+  </figcaption>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Commits per year from ${first} to ${thisYear}`}>
+    <line x1={pad.l} x2={W - pad.r} y1={H - pad.b} y2={H - pad.b} class="axis" />
+    {
+      rows.map((r, i) => {
+        const x = pad.l + i * band + (band - barW) / 2;
+        const top = y(r.commits);
+        const current = r.year === now.year;
+        return (
+          <g>
+            <rect
+              x={x}
+              y={top}
+              width={barW}
+              height={H - pad.b - top}
+              rx="2"
+              class={current ? 'bar is-now' : 'bar'}
+            >
+              <title>{`${r.year}: ${r.commits} commits`}</title>
+            </rect>
+            {(r.commits === peak.commits || current) && (
+              <text x={x + barW / 2} y={top - 7} text-anchor="middle" class="value">
+                {r.commits}
+              </text>
+            )}
+            <text x={x + barW / 2} y={H - 8} text-anchor="middle" class="year">
+              {`'${String(r.year).slice(2)}`}
+            </text>
+          </g>
+        );
+      })
+    }
+  </svg>
+</figure>
+
+<style>
+  .chart {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  figcaption {
+    display: grid;
+    gap: 0.15rem;
+    font-size: var(--step--1);
+  }
+  .chart-title {
+    font-weight: 600;
+    font-size: var(--step-0);
+  }
+  svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .axis {
+    stroke: var(--line-strong);
+  }
+  .bar {
+    fill: var(--muted);
+    opacity: 0.6;
+  }
+  .bar.is-now {
+    fill: var(--signal);
+    opacity: 1;
+  }
+  .value {
+    fill: var(--text);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .year {
+    fill: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+</style>
