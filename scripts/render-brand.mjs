@@ -1,4 +1,5 @@
-// Renders the ^am$ brand kit: favicons and app icons in public/, the downloadable kit in public/brand/.
+// Renders the ^am$ brand kit: favicons, app icons and the README badge in public/ (served by the site),
+// everything else (avatar, wordmark, lockup, banners) in brand/, kept in the repo but not published.
 // Text is converted to outlines with the Geist fonts, so the SVGs look the same without the fonts
 // installed. PNGs come from rsvg-convert, the .ico from ImageMagick. Run with `npm run brand`;
 // the files are committed, so CI needs none of these tools.
@@ -9,7 +10,7 @@ import opentype from 'opentype.js';
 
 const root = new URL('..', import.meta.url).pathname;
 const pub = join(root, 'public');
-const kit = join(pub, 'brand');
+const kit = join(root, 'brand');
 mkdirSync(kit, { recursive: true });
 
 const font = (dir, file) => {
@@ -145,7 +146,7 @@ save('github-social.svg', banner(1280, 640, 1.2), [['github-social.png', 1280, 6
   const label = text(monoRegular, 'alessandromaggio.it', 30, 14.5, 11, c.text);
   const w = Math.ceil(30 + label.width + 8);
   save(
-    'badge.svg',
+    '/badge.svg',
     svg(
       w,
       20,
