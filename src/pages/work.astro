@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Key from '../components/Key.astro';
 import ProjectCards from '../components/ProjectCards.astro';
 import CommitKeys from '../components/CommitKeys.astro';
 import LanguageChart from '../components/LanguageChart.astro';
@@ -19,8 +20,8 @@ const contributions = github.externalContributions;
       </p>
     </header>
 
-    <section class="block" aria-labelledby="mystore">
-      <h2 id="mystore">The myStore suite</h2>
+    <section class="block" aria-labelledby="mystore" data-spy="mystore">
+      <h2 id="mystore"><Key />The myStore suite</h2>
       <div class="prose">
         <p>
           Since 2016 I've built and run the management software of two family businesses in Barcellona Pozzo di Gotto,
@@ -57,13 +58,13 @@ const contributions = github.externalContributions;
       </div>
     </section>
 
-    <section class="block" aria-labelledby="oss">
-      <h2 id="oss">Open source</h2>
+    <section class="block" aria-labelledby="oss" data-spy="oss">
+      <h2 id="oss"><Key />Open source</h2>
       <ProjectCards />
     </section>
 
-    <section class="block" aria-labelledby="numbers">
-      <h2 id="numbers">From the GitHub history</h2>
+    <section class="block" aria-labelledby="numbers" data-spy="numbers">
+      <h2 id="numbers"><Key />From the GitHub history</h2>
       <CommitKeys />
       <div class="charts">
         <LanguageChart />
@@ -71,8 +72,8 @@ const contributions = github.externalContributions;
       </div>
     </section>
 
-    <section class="block" aria-labelledby="contrib">
-      <h2 id="contrib">Pull requests merged elsewhere</h2>
+    <section class="block" aria-labelledby="contrib" data-spy="contrib">
+      <h2 id="contrib"><Key />Pull requests merged elsewhere</h2>
       <p class="lede muted">
         {github.totals.externalPrsMerged} merged pull requests in {contributions.length} projects I don't own.
       </p>
@@ -88,8 +89,8 @@ const contributions = github.externalContributions;
       </ul>
     </section>
 
-    <section class="block" aria-labelledby="sentinel">
-      <h2 id="sentinel">On the Sentinel network</h2>
+    <section class="block" aria-labelledby="sentinel" data-spy="sentinel">
+      <h2 id="sentinel"><Key />On the Sentinel network</h2>
       <div class="prose">
         <p>
           <a href="https://sentinel.co/">Sentinel</a> is a decentralised VPN: anyone can run a node, and users pay it per
