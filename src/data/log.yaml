@@ -1,0 +1,451 @@
+# Everything Alessandro has made, taught, won or been cited for, newest first.
+# Add one entry per item. Fields: id, date (YYYY or YYYY-MM), title, type, summary, links.
+# Types: work, project, contribution, writing, talk, teaching, research, competition, press, education, certification
+
+- id: poste-auditor
+  date: 2025-03
+  title: IT Security Auditor at Poste Italiane
+  type: work
+  summary: Application security, API testing and automated compliance and hardening checks in the Internal Control team.
+  links:
+    - { label: LinkedIn, href: "https://www.linkedin.com/in/aalessandromaggio" }
+
+- id: netmap
+  date: 2026
+  title: Netmap
+  type: project
+  summary: A self-hosted map of every device on my home network, its access point and signal strength, synced with Uptime Kuma.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/netmap" }
+    - { label: Article, href: "/writing/netmap/" }
+
+- id: tuya-vacuum-local
+  date: 2026
+  title: tuya-vacuum-local
+  type: project
+  summary: Home Assistant integration for a Tuya-based robot vacuum, from a reverse-engineered local protocol.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/tuya-vacuum-local" }
+    - { label: Article, href: "/writing/tuya-vacuum-local/" }
+
+- id: vinted-enricher
+  date: 2026
+  title: VintedScanner Hardware Enricher
+  type: project
+  summary: A fork of VintedScanner that scores second-hand mini PCs and prices the upgrades.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/VintedScanner-Hardware-Enricher" }
+    - { label: Article, href: "/writing/vinted-scanner/" }
+
+- id: philips-ac0650-mqtt
+  date: 2026
+  title: philips-ac0650-mqtt
+  type: project
+  summary: Node.js CLI and library to control Philips AC0650 air purifiers over MQTT.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/philips-ac0650-mqtt" }
+
+- id: chibatunnel
+  date: 2026
+  title: ChibaTunnel
+  type: project
+  summary: Cross-platform dVPN client for the Sentinel network, featured by Sentinel and listed in its app docs.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/ChibaTunnel" }
+    - { label: Website, href: "https://chibatunnel.xyz/" }
+    - { label: Sentinel on X, href: "https://x.com/SentinelP2P/status/2046729161755283742" }
+    - { label: Sentinel docs, href: "https://docs.sentinel.co/get-started/apps" }
+    - { label: Article, href: "/writing/chibatunnel/" }
+
+- id: sentinel-js-sdk-v12
+  date: 2026-03
+  title: Sentinel JS SDK, hub v12 upgrade
+  type: contribution
+  summary: Upgraded the JavaScript SDK I wrote for Sentinel to the v12 hub.
+  links:
+    - { label: Repo, href: "https://github.com/sentinel-official/sentinel-js-sdk" }
+    - { label: Releases, href: "https://github.com/sentinel-official/sentinel-js-sdk/releases" }
+
+- id: mystore-cartolibreria
+  date: 2025
+  title: myStore Cartolibreria
+  type: work
+  summary: Management system for a stationery and bookshop on Angular 19, Flask and MySQL, replacing a legacy desktop app.
+  links:
+    - { label: Customer app on Google Play, href: "https://play.google.com/store/apps/details?id=org.tkdalex.giannetto" }
+
+- id: recorded-future
+  date: 2024-12
+  title: Recorded Future Certified Analyst
+  type: certification
+  summary: Threat intelligence analyst certification.
+
+- id: ibm-google-certs
+  date: 2025-01
+  title: IBM Penetration Testing, Threat Hunting, and Cryptography; Google Automate Cybersecurity Tasks with Python
+  type: certification
+  summary: Two certificates completed in January 2025.
+
+- id: motionphoto2
+  date: 2024-10
+  title: MotionPhoto2, cross-platform Python port
+  type: contribution
+  summary: Python implementation of the Motion Photo muxer so it runs on every platform. Merged.
+  links:
+    - { label: Repo, href: "https://github.com/PetrVys/MotionPhoto2" }
+
+- id: mystore-cart-rebuild
+  date: 2024
+  title: myStore Cart, rebuilt
+  type: work
+  summary: The shop-floor app rebuilt from scratch on Ionic 8, Angular 18 and Capacitor 6, with a PWA and a browser barcode scanner.
+
+- id: yi-hack-bot
+  date: 2024
+  title: yi-hack Telegram bot
+  type: project
+  summary: Telegram bot to control Yi cameras running the YiHack firmware.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/yi-hack_telegram_bot" }
+
+- id: meile-gui
+  date: 2023
+  title: Meile dVPN client, six merged PRs
+  type: contribution
+  summary: Subscription plans, wallet options, platform-specific DNS handling and the 2.0 main screen for MathNodes' desktop dVPN app.
+  links:
+    - { label: Repo, href: "https://github.com/MathNodes/meile-gui" }
+
+- id: cosmos-tooling
+  date: 2023
+  title: Cosmos tooling for Sentinel
+  type: contribution
+  summary: Sentinel support in mospy, cosmospy-protobuf and sentinel-python-sdk; validator entries in chainlist and eco-stake.
+  links:
+    - { label: mospy, href: "https://github.com/ctrl-Felix/mospy" }
+    - { label: sentinel-python-sdk, href: "https://github.com/MathNodes/sentinel-python-sdk" }
+    - { label: Validator on Polkachu, href: "https://polkachu.com/validator_entities/1DD7932F40BF7ADA" }
+
+- id: dvpn-node-spawner
+  date: 2023-10
+  title: dVPN Node Spawner
+  type: project
+  summary: Dashboard to deploy and manage Sentinel dVPN nodes, introduced by MathNodes.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/dvpn-node-spawner" }
+    - { label: MathNodes post, href: "https://mathnodes.com/index.php/2023/10/15/introducing-node-spawner/" }
+
+- id: sentinel-js-sdk
+  date: 2023
+  title: Sentinel JS SDK
+  type: project
+  summary: The JavaScript SDK for the Sentinel dVPN chain, commissioned by the community. Sentinel credits me as its creator.
+  links:
+    - { label: Repo, href: "https://github.com/sentinel-official/sentinel-js-sdk" }
+
+- id: sogei-cert
+  date: 2022-09
+  title: Cyber Security Analyst at Sogei CERT
+  type: work
+  summary: Incident handling, TheHive, Cortex and MISP automation, threat intelligence analyzers.
+
+- id: stargaze-tools
+  date: 2022-07
+  title: stargaze-tools, burn a list of tokens
+  type: contribution
+  summary: Added batch token burning to the Stargaze NFT tooling. Merged.
+  links:
+    - { label: Repo, href: "https://github.com/public-awesome/stargaze-tools" }
+
+- id: research-fellow
+  date: 2021-09
+  title: Research fellow, University of Catania
+  type: research
+  summary: One-year research fellowship on text data analysis, supervised by Prof. Giampaolo Bella.
+
+- id: msc
+  date: 2021
+  title: MSc in Computer Science, Networks and Security, 110 cum laude
+  type: education
+  summary: Thesis on vulnerability assessment and penetration testing of instant messaging apps.
+
+- id: pcto-course
+  date: 2021
+  title: Mobile development course, ITT "N. Copernico"
+  type: teaching
+  summary: PCTO course for high-school students on how apps are built, how big platforms work and how to publish on the stores.
+  links:
+    - { label: Lessons on YouTube, href: "https://www.youtube.com/channel/UCeN0Ux1UYqZyVnuxDKH_whQ" }
+
+- id: ctf-solo-2021
+  date: 2021
+  title: Solo CTFs as Tkd-Alex
+  type: competition
+  summary: 54th at Securinets Quals, 58th at vishwaCTF, 61st at BlueHens, 28th at SPRUSH Quals.
+  links:
+    - { label: CTFtime, href: "https://ctftime.org/team/147156" }
+
+- id: writeup-transforms
+  date: 2021
+  title: Writeup, Transforms (BlueHens CTF 2021)
+  type: writing
+  summary: Automating 100 rounds of data-format conversions with pwntools.
+  links:
+    - { label: CTFtime, href: "https://ctftime.org/writeup/26766" }
+
+- id: twitch-miner
+  date: 2021
+  title: Twitch Channel Points Miner v2
+  type: project
+  summary: Collects Twitch channel points without a browser. 1,200+ stars, 240,000+ Docker pulls, carried on by a community fork.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/Twitch-Channel-Points-Miner-v2" }
+    - { label: Docker Hub, href: "https://hub.docker.com/r/tkdalex/twitch-channel-points-miner-v2" }
+    - { label: PyPI, href: "https://pypi.org/project/Twitch-Channel-Points-Miner-v2/" }
+    - { label: Unraid app, href: "https://ca.unraid.net/apps/twitchminer-1wvwn8903n48fh" }
+
+- id: gramaddict
+  date: 2020-11
+  title: GramAddict, eight merged PRs
+  type: contribution
+  summary: Interaction by location, story watching, bio filters, likes from URLs and session data for the Instagram automation bot.
+  links:
+    - { label: Repo, href: "https://github.com/GramAddict/bot" }
+
+- id: sphackusi
+  date: 2020
+  title: SPhackUsi, University of Catania CTF team
+  type: competition
+  summary: Team member in international CTFs (m0leCon, ENOWARS, saarCTF, FAUST).
+  links:
+    - { label: CTFtime team, href: "https://ctftime.org/team/114097" }
+    - { label: Profile, href: "https://ctftime.org/user/77823" }
+
+- id: cyberchallenge-2020
+  date: 2020-06
+  title: CyberChallenge.IT 2020
+  type: competition
+  summary: First place (tied) at the Catania local final, national first blood on WS_1.02 magicUpload, 11th of 28 at the national final.
+  links:
+    - { label: CataniaToday, href: "https://www.cataniatoday.it/social/cyberchallenge-it-2020-11esimo-posto-per-l-universita-di-catania.html" }
+    - { label: LiveUnict, href: "https://catania.liveuniversity.it/2020/07/24/unict-premio-archimede-cyberchallenge-vincitori-2020/" }
+    - { label: QdS, href: "https://qds.it/unict-premiati-i-migliori-studenti-di-matematica-e-informatica/" }
+    - { label: Flag submitter, href: "https://github.com/hackerers-unictf/cc2020-submitter" }
+
+- id: waka-readme
+  date: 2020-08
+  title: waka-readme-stats, Italian translation
+  type: contribution
+  summary: Italian locale for the GitHub profile stats action. Merged.
+  links:
+    - { label: Repo, href: "https://github.com/anmol098/waka-readme-stats" }
+
+- id: hero-saga
+  date: 2020
+  title: Hero-Saga
+  type: project
+  summary: A 2D game in Unity for the Digital Game Development course.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/Hero-Saga" }
+
+- id: ops
+  date: 2020
+  title: OPS, Online Planner Service
+  type: project
+  summary: Web app for booking appointments with local businesses.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/OPS-OnlinePlannerService" }
+
+- id: unictf-2019
+  date: 2019
+  title: uniCTF 2019, organiser and scorebot
+  type: competition
+  summary: Organised the attack-defense CTF for the Internet Security course with Mashed Pixel and built its scorebot.
+  links:
+    - { label: Event page, href: "https://pages.dmi.unict.it/giamp/ctf/19edition/#team" }
+    - { label: Repo, href: "https://github.com/hackerers-unictf/unictf-2019" }
+
+- id: viraltips
+  date: 2019-09
+  title: Backend internship at ViralTips
+  type: work
+  summary: Flask APIs, PayPal payments, MongoDB and Redis, scraping and automation for a Malta-based social media company.
+
+- id: igbot
+  date: 2019-08
+  title: instabot, login flow
+  type: contribution
+  summary: Simulated the real app's login flow and fixed session cookies. Merged.
+  links:
+    - { label: Repo, href: "https://github.com/ohld/igbot" }
+
+- id: bsc
+  date: 2018
+  title: BSc in Computer Science
+  type: education
+  summary: Thesis on a Telegram bot to organise meetings between friends and colleagues.
+  links:
+    - { label: Bot and thesis, href: "https://github.com/Tkd-Alex/Telegram-WhatWeDo-Bot" }
+
+- id: phlex
+  date: 2018-08
+  title: Phlex, Italian translation
+  type: contribution
+  summary: Italian translation for the Plex voice assistant. Merged.
+  links:
+    - { label: Repo, href: "https://github.com/d8ahazard/Phlex" }
+
+- id: ig-whounfollowed
+  date: 2018
+  title: IG-WhoUnfollowed
+  type: project
+  summary: Telegram notifications when someone unfollows you on Instagram.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/IG-WhoUnfollowed" }
+
+- id: io-extended-2017
+  date: 2017
+  title: Telegram bots workshop, Google I/O Extended Catania
+  type: talk
+  summary: Workshop with Stefano Borzì; I helped attendees debug and ship their first bot.
+  links:
+    - { label: Video, href: "https://www.youtube.com/watch?v=_T_bvtKm3a8" }
+    - { label: Slides, href: "https://prezi.com/p/w7lydlstjvwg/the-power-of-the-telegram-bots/" }
+
+- id: telegram-instapy
+  date: 2017
+  title: Telegram-InstaPy-Scheduling
+  type: project
+  summary: Telegram bot to schedule InstaPy runs. 150+ stars.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/Telegram-InstaPy-Scheduling" }
+
+- id: garcon
+  date: 2017
+  title: Garçon Restaurant Manager
+  type: project
+  summary: Restaurant management app on React Native, Node.js and MongoDB.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/Garcon-Restaurant-Manager" }
+
+- id: food-classification
+  date: 2017
+  title: Food-Classification
+  type: project
+  summary: Social media image classification with bag-of-words features and k-NN.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/Food-Classification" }
+
+- id: telegram-dmi-bot
+  date: 2017-03
+  title: Telegram-DMI-Bot
+  type: contribution
+  summary: Lessons and exams commands for the bot that helps DMI students in Catania; 41 commits.
+  links:
+    - { label: Repo, href: "https://github.com/UNICT-DMI/Telegram-DMI-Bot" }
+
+- id: ctf-2017-referee
+  date: 2017-06
+  title: Internet Security Competition, referee
+  type: competition
+  summary: Referee for the course CTF at the NAS Lab, University of Catania.
+  links:
+    - { label: Event page, href: "https://pages.dmi.unict.it/giamp/ctf/17edition/#team" }
+
+- id: neteurope
+  date: 2017-08
+  title: Mobile development internship at Neteurope
+  type: work
+  summary: Offline-first cross-platform app for a management system.
+
+- id: mystore-cart
+  date: 2017
+  title: myStore Cart
+  type: work
+  summary: First version of the shop-floor app, on Ionic 3 and Cordova.
+
+- id: mystore-gioielleria
+  date: 2016
+  title: myStore Gioielleria
+  type: work
+  summary: Web management system for a jewelry store, replacing a legacy Java desktop app. In production since 2016.
+
+- id: stringology-2016
+  date: 2016-08
+  title: The String Matching Algorithms Research Tool
+  type: research
+  summary: Paper at the Prague Stringology Conference 2016 with S. Faro, T. Lecroq, S. Borzì and S. Di Mauro.
+  links:
+    - { label: Proceedings, href: "http://stringology.org/event/2016/p09.html" }
+    - { label: dblp, href: "https://dblp.org/pid/186/0430.html" }
+    - { label: Semantic Scholar, href: "https://www.semanticscholar.org/paper/The-String-Matching-Algorithms-Research-Tool-Faro-Lecroq/c5024069860e38582d496e51dc37ba1b44506f5c" }
+
+- id: smart-gui
+  date: 2016
+  title: SMART GUI
+  type: contribution
+  summary: The graphical interface of SMART, the string matching research tool from the paper; 58 commits.
+  links:
+    - { label: Repo, href: "https://github.com/smart-tool/smart-gui" }
+
+- id: database-exercise-system
+  date: 2016
+  title: Database Exercise System
+  type: project
+  summary: Web app, with Stefano Borzì, for DMI students to practise relational algebra and SQL.
+
+- id: gdg-catania
+  date: 2016
+  title: GDG Catania bots and tools
+  type: contribution
+  summary: Welcome-BOT, the Zeppelin site and GDG-Avatar for the Catania Google Developer Group.
+  links:
+    - { label: Welcome-BOT, href: "https://github.com/GDGCatania/Welcome-BOT-GDG" }
+    - { label: GDG-Avatar, href: "https://github.com/Tkd-Alex/GDG-Avatar" }
+
+- id: addmefast-bot
+  date: 2016
+  title: AddMeFast-Bot 2016
+  type: project
+  summary: Automation bot for AddMeFast across the main social networks.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/AddMeFast-Bot2016" }
+
+- id: php-dmi-api
+  date: 2016
+  title: PHP-DMI-API
+  type: project
+  summary: An API over the DMI department website, used by student bots.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/PHP-DMI-API" }
+
+- id: schoolsocial
+  date: 2014
+  title: SchoolSocial
+  type: project
+  summary: My high-school final project, a social network for sharing notes between teachers and students.
+  links:
+    - { label: Repo, href: "https://github.com/Tkd-Alex/SchoolSocial-2014" }
+
+- id: freelance
+  date: 2014
+  title: Freelance full-stack developer
+  type: work
+  summary: Management software and loyalty apps for businesses in my town, then commercial projects for clients.
+
+- id: diploma
+  date: 2014
+  title: Diploma in Computer Science, ITT "N. Copernico"
+  type: education
+  summary: Technical high school in Barcellona Pozzo di Gotto.
+
+- id: msn-skin-maker
+  date: 2010
+  title: MSN Skin Maker
+  type: project
+  summary: My first release, a Windows tool for custom Windows Live Messenger skins, up to version 3.0.
+  links:
+    - { label: Release thread, href: "https://sciax2.it/forum/threads/msn-skin-maker.200352/" }
+    - { label: AmicoPC, href: "https://www.amicopc.com/software-5/msn-skin-maker-crea-la-tua-skin-personalizzata-per-wlm/" }
+    - { label: DeviantArt, href: "https://www.deviantart.com/tkd-alex/art/MSN-Skin-Maker-3-0-154065228" }
+    - { label: Installer on archive.org, href: "https://web.archive.org/web/20141225001539/https://dl.dropboxusercontent.com/u/2314785/Msn_Skin_Maker_For_DM/Setup_Msn_Skin_Maker.exe" }
