@@ -1,0 +1,216 @@
+---
+// The one orchestrated moment on the site, from the "the name becomes a key" prototype:
+// the regex /\b[am]/g finds a and m in the name, the rest folds away, the key forms
+// around ^am$ and the light comes on. Plays once per visit; the finished key is the
+// default markup, so no-JS and reduced-motion visitors see the end state.
+const name = 'alessandro maggio';
+const hits = new Set([0, 11]);
+---
+<div class="hero-key is-final" data-hero-key>
+  <div class="unit">
+    <div class="base"></div>
+    <div class="cap"><div class="face"></div></div>
+    <span class="led"></span>
+    <p class="word" aria-hidden="true">
+      <span class="anc caret"><svg viewBox="0 0 30 22"><polyline points="2,20 15,3 28,20"></polyline></svg></span>{
+        name.split('').map((ch, i) => (
+          <span class:list={['ch', hits.has(i) ? 'is-hit' : 'is-rest']}>{ch === ' ' ? '\u00a0' : ch}</span>
+        ))
+      }
+    </p>
+  </div>
+  <p class="status" aria-hidden="true"><code data-status>^am$ online</code></p>
+  <span class="visually-hidden">The ^am$ key, Alessandro Maggio's mark</span>
+</div>
+
+<script is:inline>
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = false;
+    try {
+      seen = sessionStorage.getItem('am-key') === '1';
+      sessionStorage.setItem('am-key', '1');
+    } catch (e) {}
+    if (reduce || seen) return;
+
+    var status = root.querySelector('[data-status]');
+    var steps = [
+      [0, 'phase-0', 'alessandro maggio'],
+      [700, 'phase-1', '/\\b[am]/g   2 matches'],
+      [1650, 'phase-2', 'a m'],
+      [2350, 'phase-3', '^am$'],
+      [3050, 'phase-4', '^am$ online'],
+      [3600, 'phase-5', '^am$ online'],
+      [3720, 'is-final', '^am$ online'],
+    ];
+    root.className = 'hero-key';
+    steps.forEach(function (s) {
+      setTimeout(function () {
+        root.className = 'hero-key ' + s[1];
+        status.textContent = s[2];
+      }, s[0]);
+    });
+  })();
+</script>
+
+<style>
+  .hero-key {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+  }
+
+  .unit {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 15rem;
+    height: 11rem;
+    transition: transform 110ms ease-out;
+  }
+
+  .base,
+  .cap {
+    position: absolute;
+    border-radius: 2.25rem;
+    opacity: 0;
+    transform: scale(0.82);
+    transition:
+      opacity 420ms ease,
+      transform 620ms cubic-bezier(0.2, 1.25, 0.4, 1);
+  }
+  .base {
+    inset: 0.5rem 0 -0.5rem 0;
+    background: #101416;
+    border: 1.5px solid #262e32;
+  }
+  .cap {
+    inset: 0;
+    background: var(--raised);
+    border: 1.5px solid var(--line-strong);
+  }
+  .face {
+    position: absolute;
+    inset: 0.875rem 0.875rem 1.75rem;
+    border-radius: 1.6rem;
+    background: var(--face);
+  }
+
+  .led {
+    position: absolute;
+    top: 1.4rem;
+    right: 1.75rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--signal);
+    transform: scale(0);
+    transition: transform 380ms cubic-bezier(0.2, 1.6, 0.4, 1);
+    box-shadow: 0 0 14px rgba(30, 212, 122, 0.55);
+  }
+
+  .word {
+    position: relative;
+    z-index: 1;
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 2.6rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition: transform 520ms cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  .ch {
+    display: inline-block;
+    overflow: hidden;
+    max-width: 0.62em;
+    vertical-align: bottom;
+    transition:
+      max-width 560ms cubic-bezier(0.6, 0, 0.2, 1),
+      opacity 260ms ease,
+      background-color 220ms,
+      color 220ms;
+  }
+
+  .anc {
+    display: inline-block;
+    overflow: hidden;
+    max-width: 0;
+    opacity: 0;
+    vertical-align: 0.5em;
+    transition:
+      max-width 460ms cubic-bezier(0.6, 0, 0.2, 1),
+      opacity 360ms ease 100ms;
+  }
+  .caret svg {
+    width: 0.62em;
+    height: 0.45em;
+    display: block;
+  }
+  .caret polyline {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 3.2;
+    stroke-linejoin: miter;
+  }
+
+  .status {
+    font-size: var(--step--1);
+    color: var(--muted);
+    min-height: 1.6em;
+  }
+  .status code {
+    font-size: 1em;
+  }
+
+  /* Phase 1: the regex finds a and m */
+  .phase-1 .is-hit,
+  .phase-2 .is-hit {
+    background: var(--signal);
+    color: var(--bg);
+  }
+  .phase-1 .is-hit {
+    animation: blink 280ms steps(1, end) 3;
+  }
+  @keyframes blink {
+    50% {
+      background: transparent;
+      color: var(--text);
+    }
+  }
+
+  /* Phase 2 onwards: the rest of the name folds away */
+  :is(.phase-2, .phase-3, .phase-4, .phase-5, .is-final) .is-rest {
+    max-width: 0;
+    opacity: 0;
+  }
+
+  /* Phase 3 onwards: the key forms, ^ appears */
+  :is(.phase-3, .phase-4, .phase-5, .is-final) :is(.base, .cap) {
+    opacity: 1;
+    transform: scale(1);
+  }
+  :is(.phase-3, .phase-4, .phase-5, .is-final) .anc {
+    max-width: 0.8em;
+    opacity: 1;
+  }
+  :is(.phase-3, .phase-4, .phase-5, .is-final) .word {
+    transform: translateY(-0.5rem);
+  }
+
+  /* Phase 4 onwards: the light comes on; phase 5 presses the key */
+  :is(.phase-4, .phase-5, .is-final) .led {
+    transform: scale(1);
+  }
+  .phase-5 .unit {
+    transform: translateY(0.5rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-key * {
+      transition: none !important;
+    }
+  }
+</style>

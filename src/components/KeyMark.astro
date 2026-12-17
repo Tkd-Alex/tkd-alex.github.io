@@ -1,0 +1,22 @@
+---
+// The ^am$ key from the logo work: a keycap with the ^ legend, "am" and the green "online" light.
+interface Props {
+  size?: number;
+  label?: string;
+}
+const { size = 36, label } = Astro.props;
+---
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 160 160"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  <rect x="0.75" y="0.75" width="158.5" height="158.5" rx="33" fill="#1E2428" stroke="#343D42" stroke-width="1.5"></rect>
+  <rect x="14" y="10" width="132" height="124" rx="24" fill="#2A3237"></rect>
+  <polyline points="30,50.4 45,30 60,50.4" fill="none" stroke="#F4F4EF" stroke-width="9" stroke-linejoin="miter"></polyline>
+  <text x="24" y="116" font-family="'Geist Mono Variable', ui-monospace, monospace" font-weight="700" font-size="68" fill="#F4F4EF">am</text>
+  <circle cx="122" cy="32" r="12" fill="#1ED47A"></circle>
+</svg>
