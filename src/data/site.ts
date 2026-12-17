@@ -123,14 +123,16 @@ export const featured: Featured[] = [
 export const mystore = [
   {
     name: 'myStore Gioielleria',
+    client: { name: 'Perdichizzi 1907', href: 'https://www.gioielleriaperdichizzi.it/pages/chi-siamo' },
     since: '2016',
     stack: 'Laravel 11 on Octane and FrankenPHP, AngularJS, Python services, Docker',
     covers:
-      'A jewelry store: sales, invoicing, repairs, barcode labels, two-way Shopify sync, about 28 supplier-catalog scrapers and gold-price repricing.',
+      'Four jewellery stores: sales, invoicing, repairs, barcode labels, two-way Shopify sync, about 28 supplier-catalog scrapers and gold-price repricing.',
     commits: '≈2,500',
   },
   {
     name: 'myStore Cart',
+    client: { name: 'Perdichizzi 1907', href: 'https://www.gioielleriaperdichizzi.it/pages/chi-siamo' },
     since: '2017, rebuilt 2024',
     stack: 'Ionic 8, Angular 18, Capacitor 6, PWA',
     covers: 'The shop-floor app: scan a tag, check stock and photos, build the cart for the till.',
@@ -138,6 +140,7 @@ export const mystore = [
   },
   {
     name: 'myStore Cartolibreria',
+    client: { name: 'Cartolibreria Giannetto', href: 'https://www.cartolibreriagiannetto.it/' },
     since: '2025',
     stack: 'Angular 19, Flask, MySQL, Docker',
     covers:
