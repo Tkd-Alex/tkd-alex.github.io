@@ -197,7 +197,11 @@ export const experience = [
     unit: 'Management software and loyalty apps for local businesses',
     start: '2014-01',
     place: 'Sicily and remote',
-    points: ['Led several commercial projects for clients between 2018 and 2021', 'Built and runs the myStore suite since 2016'],
+    points: [
+      'Led several commercial projects for clients between 2018 and 2021',
+      'Built and runs the myStore suite since 2016',
+      '2021–2022: co-founded and wrote Panda Scripts and Eclipse AIO, checkout automation sold to a Discord community, with an Akamai bot-protection bypass and browser-matching TLS fingerprints',
+    ],
   },
   {
     role: 'Backend developer, internship',
