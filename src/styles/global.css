@@ -218,3 +218,68 @@ img {
   padding: 1.25rem;
   margin-inline: auto;
 }
+
+/* Section keys: a small keycap from the logo before each section title. Its light turns
+   green while that section is the one being read (set by the spy script in Base). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+[data-spy],
+h2[id] {
+  scroll-margin-top: 2rem;
+}
+/* Pages with an "on this page" rail: content on the left, the rail in the free space on the right. */
+.with-spy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12rem;
+  gap: 0 clamp(2rem, 5vw, 4.5rem);
+}
+@media (max-width: 64rem) {
+  .with-spy {
+    display: block;
+  }
+  .with-spy > .spy {
+    display: none;
+  }
+}
+.key {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.5em;
+  vertical-align: -0.08em;
+  border-radius: 0.22em;
+  background: var(--face);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 0.09em 0 var(--raised);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.key::after {
+  content: '';
+  position: absolute;
+  top: 0.16em;
+  right: 0.16em;
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: var(--line-strong);
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.is-current > .key,
+.is-current .key {
+  transform: translateY(0.06em);
+  box-shadow: 0 0.03em 0 var(--raised);
+}
+.is-current > .key::after,
+.is-current .key::after {
+  background: var(--signal);
+  box-shadow: 0 0 0.35em var(--signal);
+}
