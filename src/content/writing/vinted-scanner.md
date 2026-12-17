@@ -45,9 +45,9 @@ Then I added RAM, CPU and SSD hunts. A mini PC may have a poor CPU or little RAM
 
 Another feature from the hunt: donor laptops. Widen the search to broken PCs sold cheap and harvest their parts. A used 1 TB SSD costs around 70 to 90 euros today; a broken PC with the same disk for 80 could be a bargain. Again, indicative prices.
 
-Of course it needed a dashboard, in Vinted's colours, to browse the database history and do the evaluations. On the day I'm writing this it has seen 618 mini PCs since 3 November, and a 32 GB node costs a median of €290:
+Of course it needed a dashboard, in Vinted's colours, to browse the database history and do the evaluations. On the day I'm writing this it has seen 619 mini PCs since 3 November, and a 32 GB node costs a median of €290:
 
-![The dashboard overview: 618 mini PCs alerted since 3 November, the median price of a 32 GB node, and today's price per gigabyte of RAM and SSD](/images/writing/vinted-overview.webp)
+![The dashboard overview: 619 mini PCs alerted since 3 November, the median price of a 32 GB node, and today's price per gigabyte of RAM and SSD](/images/writing/vinted-overview.webp)
 
 The value map plots every listing's CPU performance against the cost of a 16 GB build. Up and to the left is better; the orange dot is the one deal nothing else beats on both price and speed:
 
