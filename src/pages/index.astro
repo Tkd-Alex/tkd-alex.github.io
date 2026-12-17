@@ -8,7 +8,7 @@ import CommitKeys from '../components/CommitKeys.astro';
 import LanguageChart from '../components/LanguageChart.astro';
 import CommitsChart from '../components/CommitsChart.astro';
 import github from '../data/github.json';
-import { profile } from '../data/site';
+import { certifications, profile } from '../data/site';
 
 const posts = (await getCollection('writing')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
 const fmt = (n: number) => n.toLocaleString('en-US');
@@ -21,6 +21,37 @@ const facts = [
   { value: github.totals.stars, label: 'GitHub stars on my repos' },
   { value: github.totals.commits, label: 'commits to my public repos' },
   { value: github.totals.externalPrsMerged, label: 'pull requests merged into other projects' },
+];
+// Security first: it's the job. Company names stay on About and in the log.
+const security = [
+  {
+    when: 'Now',
+    on: true,
+    title: 'Application security and compliance',
+    text: 'I test REST APIs and review code, and automate the checks: cloud compliance on AWS, Azure and Kubernetes, hardening of servers, middleware and databases, access audits for least privilege.',
+    links: [{ label: 'Work history', href: '/about/#exp' }],
+  },
+  {
+    when: '2022–2025',
+    title: 'Incident response and threat intelligence in a CERT',
+    text: 'Security event handling and the pipeline for indicators of compromise: TheHive, Cortex and MISP, extended with my own analyzers for Recorded Future, VirusTotal and other sources. I presented it in a public talk in November 2025.',
+    links: [{ label: 'In the log', href: '/log/#y2025' }],
+  },
+  {
+    when: 'Since 2017',
+    title: 'Capture the flag',
+    text: 'Won the 2017 Internet Security CTF with team LIQUIDPAD, organised uniCTF 2019 and wrote its scorebot, and took first place (tied) at the CyberChallenge.IT 2020 Catania final, with a first blood at the national one.',
+    links: [
+      { label: 'CTFtime', href: 'https://ctftime.org/team/147156' },
+      { label: 'uniCTF scorebot', href: 'https://github.com/hackerers-unictf/unictf-2019' },
+    ],
+  },
+  {
+    when: 'Study',
+    title: 'Penetration testing, on paper too',
+    text: `A master's thesis on vulnerability assessment and penetration testing of instant messaging apps, and ${certifications.length} certifications in incident response, threat intelligence and penetration testing from IBM, Google, Recorded Future and Infosec.`,
+    links: [{ label: 'Certifications', href: '/about/#certs' }],
+  },
 ];
 const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' });
 ---
@@ -49,6 +80,32 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
         ))
       }
     </dl>
+  </section>
+
+  <section class="block page" data-spy="security">
+    <div class="block-head">
+      <h2><Key />Security</h2>
+      <a href="/about/#sec">The full security record</a>
+    </div>
+    <ul class="security">
+      {
+        security.map((s) => (
+          <li>
+            <p class="when muted">
+              <span class:list={['led', { on: s.on }]} aria-hidden="true" />
+              {s.when}
+            </p>
+            <h3>{s.title}</h3>
+            <p class="text">{s.text}</p>
+            <p class="links">
+              {s.links.map((l) => (
+                <a href={l.href}>{l.label}</a>
+              ))}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
   <section class="block page" data-spy="oss">
@@ -160,6 +217,52 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
     margin-bottom: 1.5rem;
   }
 
+  .security {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .security li {
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0.6rem;
+    padding: 1.5rem 1.6rem;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    box-shadow: 0 4px 0 var(--raised);
+  }
+  .security .when {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--step--1);
+  }
+  .security .led {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+  .security .led.on {
+    background: var(--signal);
+    box-shadow: 0 0 0.5rem var(--signal);
+  }
+  .security .text {
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .security .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.4rem;
+    font-size: var(--step--1);
+  }
+
   .posts {
     margin: 0;
     padding: 0;
@@ -196,6 +299,9 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
     }
   }
   @media (max-width: 52rem) {
+    .security {
+      grid-template-columns: 1fr;
+    }
     .hero {
       grid-template-columns: 1fr;
     }
