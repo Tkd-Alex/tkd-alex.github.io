@@ -213,10 +213,13 @@ export const education = [
   },
 ];
 
-export const certifications = [
-  { name: 'Penetration Testing, Threat Hunting, and Cryptography', issuer: 'IBM', date: 'Jan 2025' },
-  { name: 'Automate Cybersecurity Tasks with Python', issuer: 'Google', date: 'Jan 2025' },
-  { name: 'Recorded Future Certified Analyst', issuer: 'Recorded Future', date: 'Dec 2024' },
-  { name: 'Cyber Incident Response Specialization, four courses', issuer: 'Coursera', date: '2022–2023' },
-  { name: 'Introduction to programming with Python', issuer: 'EduOpen', date: 'Oct 2022' },
+export const certifications: { name: string; issuer: string; date: string; id: string; href?: string; via?: string }[] = [
+  { name: 'Penetration Testing, Threat Hunting, and Cryptography', issuer: 'IBM', date: 'Jan 2025', id: 'H6VPKBSB29OL', href: 'https://www.coursera.org/account/accomplishments/verify/H6VPKBSB29OL', via: 'Coursera' },
+  { name: 'Automate Cybersecurity Tasks with Python', issuer: 'Google', date: 'Jan 2025', id: 'OWLAK537EVKI', href: 'https://www.coursera.org/account/accomplishments/certificate/OWLAK537EVKI', via: 'Coursera' },
+  { name: 'Recorded Future Certified Analyst', issuer: 'Recorded Future', date: 'Dec 2024', id: 'RFCA-002349' },
+  { name: 'Cyber Incident Response Specialization', issuer: 'Infosec', date: 'Jan 2023', id: 'VJ6LPSXHMNZK', href: 'https://www.coursera.org/account/accomplishments/specialization/VJ6LPSXHMNZK', via: 'Coursera' },
+  { name: 'Technical Deep Dive with Incident Response Tools', issuer: 'Infosec', date: 'Jan 2023', id: '2XF4CQ7MJ22Z', href: 'https://www.coursera.org/account/accomplishments/verify/2XF4CQ7MJ22Z', via: 'Coursera' },
+  { name: 'Stages of Incident Response', issuer: 'Infosec', date: 'Dec 2022', id: 'LMXBTY63GJQB', href: 'https://www.coursera.org/account/accomplishments/verify/LMXBTY63GJQB', via: 'Coursera' },
+  { name: 'Cyber Incident Response', issuer: 'Infosec', date: 'Oct 2022', id: 'KS99F4FNU9ZS', href: 'https://www.coursera.org/account/accomplishments/verify/KS99F4FNU9ZS', via: 'Coursera' },
+  { name: 'Introduction to programming with Python (3rd ed.)', issuer: 'EduOpen', date: 'Oct 2022', id: 'wV43CSzfHn' },
 ];

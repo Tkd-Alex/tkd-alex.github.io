@@ -196,6 +196,10 @@ const community = [
               <p class="when num">{c.date}</p>
               <p>
                 {c.name} <span class="muted">{c.issuer}</span>
+                <span class="cred num muted">
+                  ID {c.id}
+                  {c.href && <a href={c.href}>Verify on {c.via}</a>}
+                </span>
               </p>
             </li>
           ))
@@ -332,5 +336,12 @@ const community = [
       width: 5.5rem;
       height: 5.5rem;
     }
+  }
+  .cred {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--s-3, 0.75rem);
+    font-size: var(--step--1);
+    margin-top: 0.15rem;
   }
 </style>
