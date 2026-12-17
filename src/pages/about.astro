@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { certifications, education, experience, profile } from '../data/site';
+import { certifications, education, experience, people, profile } from '../data/site';
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const when = (s: string) => (s.length === 4 ? s : `${months[Number(s.slice(5, 7)) - 1]} ${s.slice(0, 4)}`);
@@ -38,7 +38,7 @@ const security = [
   },
   {
     year: '2017',
-    what: 'Referee of the Internet Security course CTF at the NAS Lab',
+    what: 'Won the Internet Security course CTF at the NAS Lab with team LIQUIDPAD, keeping our flag submission running',
     links: [{ label: 'Event', href: 'https://pages.dmi.unict.it/giamp/ctf/17edition/#team' }],
   },
 ];
@@ -227,10 +227,51 @@ const community = [
         }
       </ol>
     </section>
+
+    <section class="block" aria-labelledby="people">
+      <h2 id="people">People I've worked with</h2>
+      <ul class="people">
+        {
+          people.map((p) => (
+            <li>
+              <h3>{p.name}</h3>
+              <p class="muted">{p.who}</p>
+              {p.with && <p>{p.with}</p>}
+              <p class="row-links">
+                {p.links.map((l) => (
+                  <a href={l.href}>{l.label}</a>
+                ))}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
   </div>
 </Base>
 
 <style>
+  .people {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem 2.5rem;
+  }
+  .people li {
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+  .people h3 {
+    font-size: var(--step-0);
+    margin: 0 0 0.35rem;
+  }
+  .people p {
+    margin: 0 0 0.4rem;
+    font-size: var(--step--1);
+  }
+
   .intro {
     display: flex;
     align-items: center;
