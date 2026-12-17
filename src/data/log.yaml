@@ -155,7 +155,7 @@
   date: 2022
   title: Eclipse AIO, co-founder and sole developer
   type: work
-  summary: A multithreaded checkout CLI in Python and Go for European retailers (Solebox, Snipes, Zalando and more), sold by licence to a Discord community. I wrote all of it, including the Akamai bot-protection bypass and HTTP/2 and TLS fingerprints matching real browsers, on forks of fhttp and uTLS.
+  summary: Freelance, 2021–2022. A multithreaded checkout CLI in Python and Go for European retailers (Solebox, Snipes, Zalando and more), sold by licence to a Discord community. I wrote all of it, including the Akamai bot-protection bypass and HTTP/2 and TLS fingerprints matching real browsers, on forks of fhttp and uTLS.
   links:
     - { label: fhttp fork, href: "https://github.com/Tkd-Alex/fhttp" }
     - { label: uTLS fork, href: "https://github.com/Tkd-Alex/utls" }
@@ -164,7 +164,7 @@
   date: 2021-03
   title: Panda Scripts, co-founder and sole developer
   type: work
-  summary: A Chrome extension that automated checkouts on European retailers with JavaScript and direct HTTP requests. About 7,400 followers on X; version 1.3.0 in March 2022 counted 40+ checkouts of a single Supreme x Nike SB release.
+  summary: Freelance, 2021–2022. A Chrome extension that automated checkouts on European retailers with JavaScript and direct HTTP requests. About 7,400 followers on X; version 1.3.0 in March 2022 counted 40+ checkouts of a single Supreme x Nike SB release.
   links:
     - { label: X, href: "https://x.com/PandaScripts" }
 
