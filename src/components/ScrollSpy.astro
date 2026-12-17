@@ -1,0 +1,62 @@
+---
+// "On this page" rail: one key per section, the one being read lights up. Sections are
+// elements with data-spy="<id>" and that id; the spy script in Base keeps .is-current in sync.
+import Key from './Key.astro';
+
+interface Props {
+  items: { id: string; label: string }[];
+  label?: string;
+}
+const { items, label = 'On this page' } = Astro.props;
+---
+<nav class="spy" aria-label={label}>
+  <ol>
+    {
+      items.map((i) => (
+        <li>
+          <a href={`#${i.id}`} data-spy-link={i.id}>
+            <Key />
+            {i.label}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  .spy {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+    padding-top: 0.5rem;
+  }
+  ol {
+    margin: 0;
+    padding: 0 0 0 1rem;
+    list-style: none;
+    border-left: 1px solid var(--line);
+  }
+  a {
+    display: flex;
+    align-items: center;
+    padding-block: 0.35rem;
+    font-size: var(--step--1);
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  a :global(.key) {
+    font-size: 1.2rem;
+    margin-right: 0.6rem;
+  }
+  a:hover,
+  a.is-current {
+    color: var(--text);
+  }
+  a[hidden] {
+    display: none;
+  }
+</style>

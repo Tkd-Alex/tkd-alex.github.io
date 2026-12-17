@@ -166,6 +166,44 @@ const graph = posting
         });
       }
     </script>
+
+    <script>
+      // Scroll spy: elements marked [data-spy="<key>"] are the sections of the page. The one being
+      // read (the last to cross a line a third of the way down, or the last one at the bottom of
+      // the page) gets .is-current, as does its link in the rail, so its key lights up.
+      // Several elements can share a key: on the log every entry carries its year.
+      const sections = [...document.querySelectorAll<HTMLElement>('[data-spy]')];
+      if (sections.length) {
+        let current: string | undefined;
+        const update = () => {
+          const visible = sections.filter((s) => s.offsetParent !== null);
+          const line = innerHeight / 3;
+          let key = visible.filter((s) => s.getBoundingClientRect().top <= line).at(-1)?.dataset.spy;
+          if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) key = visible.at(-1)?.dataset.spy;
+          if (key === current) return;
+          current = key;
+          for (const el of document.querySelectorAll<HTMLElement>('[data-spy], [data-spy-link]')) {
+            el.classList.toggle('is-current', (el.dataset.spy ?? el.dataset.spyLink) === key);
+          }
+        };
+        let queued = false;
+        const queue = () => {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(() => {
+            queued = false;
+            update();
+          });
+        };
+        addEventListener('scroll', queue, { passive: true });
+        addEventListener('resize', queue);
+        document.addEventListener('spy:refresh', () => {
+          current = undefined;
+          update();
+        });
+        update();
+      }
+    </script>
   </body>
 </html>
 
