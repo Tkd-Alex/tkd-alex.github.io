@@ -1,0 +1,335 @@
+---
+import Base from '../layouts/Base.astro';
+import { certifications, education, experience, profile } from '../data/site';
+
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const when = (s: string) => (s.length === 4 ? s : `${months[Number(s.slice(5, 7)) - 1]} ${s.slice(0, 4)}`);
+const span = (start: string, end?: string) => (end ? (start === end ? when(start) : `${when(start)} – ${when(end)}`) : `${when(start)} – now`);
+
+const security = [
+  {
+    year: '2021',
+    what: 'Solo CTFs as Tkd-Alex: 54th at Securinets Quals, 58th at vishwaCTF, 61st at BlueHens, 28th at SPRUSH Quals',
+    links: [
+      { label: 'CTFtime', href: 'https://ctftime.org/team/147156' },
+      { label: 'Writeup', href: 'https://ctftime.org/writeup/26766' },
+    ],
+  },
+  {
+    year: '2020–2021',
+    what: 'Member of SPhackUsi, the University of Catania CTF team',
+    links: [{ label: 'CTFtime', href: 'https://ctftime.org/team/114097' }],
+  },
+  {
+    year: '2020',
+    what: 'CyberChallenge.IT: first place (tied) at the Catania final, national first blood on WS_1.02 magicUpload, 11th of 28 at the national final',
+    links: [
+      { label: 'CataniaToday', href: 'https://www.cataniatoday.it/social/cyberchallenge-it-2020-11esimo-posto-per-l-universita-di-catania.html' },
+      { label: 'LiveUnict', href: 'https://catania.liveuniversity.it/2020/07/24/unict-premio-archimede-cyberchallenge-vincitori-2020/' },
+    ],
+  },
+  {
+    year: '2019',
+    what: 'Organised uniCTF, the attack-defense CTF of the Internet Security course, and built its scorebot',
+    links: [
+      { label: 'Event', href: 'https://pages.dmi.unict.it/giamp/ctf/19edition/#team' },
+      { label: 'Repo', href: 'https://github.com/hackerers-unictf/unictf-2019' },
+    ],
+  },
+  {
+    year: '2017',
+    what: 'Referee of the Internet Security course CTF at the NAS Lab',
+    links: [{ label: 'Event', href: 'https://pages.dmi.unict.it/giamp/ctf/17edition/#team' }],
+  },
+];
+
+const community = [
+  {
+    year: '2021',
+    what: 'Taught a mobile development course for high-school students at ITT "N. Copernico"',
+    links: [{ label: 'Lessons', href: 'https://www.youtube.com/channel/UCeN0Ux1UYqZyVnuxDKH_whQ' }],
+  },
+  {
+    year: '2017',
+    what: 'Telegram bots workshop at Google I/O Extended Catania, with Stefano Borzì',
+    links: [
+      { label: 'Video', href: 'https://www.youtube.com/watch?v=_T_bvtKm3a8' },
+      { label: 'Slides', href: 'https://prezi.com/p/w7lydlstjvwg/the-power-of-the-telegram-bots/' },
+    ],
+  },
+  {
+    year: '2016–2018',
+    what: 'Bots and tools for GDG Catania and the DMI student community',
+    links: [
+      { label: 'Telegram-DMI-Bot', href: 'https://github.com/UNICT-DMI/Telegram-DMI-Bot' },
+      { label: 'Welcome-BOT', href: 'https://github.com/GDGCatania/Welcome-BOT-GDG' },
+    ],
+  },
+];
+---
+<Base title="About" description="Alessandro Maggio, IT Security Auditor at Poste Italiane: background, work, study, security track record and certifications.">
+  <div class="page">
+    <header class="intro">
+      <img src="/images/alessandro.webp" alt="Alessandro Maggio" width="160" height="160" />
+      <div>
+        <h1>About</h1>
+        <p class="muted">{profile.role}, {profile.location}.</p>
+      </div>
+    </header>
+
+    <section class="prose story">
+      <p>
+        I started writing code at 14, in Sicily. My first real release was MSN Skin Maker in 2010, a Windows tool for
+        custom Messenger skins that ended up on Italian download sites. I've built things ever since, mostly to make a
+        computer do the boring part for me. My old site called me a bot addict, and that hasn't changed.
+      </p>
+      <p>
+        At the University of Catania I studied computer science, then networks and security. I published a paper on a
+        string-matching research tool at the Prague Stringology Conference, wrote my bachelor's thesis on a Telegram bot,
+        and my master's thesis on penetration testing instant-messaging apps. CyberChallenge.IT turned security from a
+        course into a habit.
+      </p>
+      <p>
+        Since then I've worked on the defensive side: research on text analysis at the university, incident response
+        and threat-intelligence automation in Sogei's CERT, and now application security and compliance automation at
+        Poste Italiane.
+      </p>
+      <p>
+        Outside work I keep shipping. My Twitch channel-points miner passed 240,000 Docker pulls and lives on in a
+        community fork. I wrote Sentinel's JavaScript SDK and the ChibaTunnel dVPN client, and I run a validator on the
+        chain. For two shops in my town I've built and run their management software since 2016. Lately I also build
+        with AI agents, and <a href="/writing/">I write about how that goes</a>.
+      </p>
+    </section>
+
+    <section class="block" aria-labelledby="exp">
+      <h2 id="exp">Work</h2>
+      <ol class="timeline">
+        {
+          experience.map((e) => (
+            <li class:list={[{ 'is-now': !e.end }]}>
+              <p class="when num">{span(e.start, e.end)}</p>
+              <div>
+                <h3>
+                  {e.role}, {e.org}
+                </h3>
+                <p class="muted">{e.unit}</p>
+                {e.points.length > 0 && (
+                  <ul>
+                    {e.points.map((p) => (
+                      <li>{p}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="cv"><a href={profile.cv}>Download the full CV (PDF)</a></p>
+    </section>
+
+    <section class="block" aria-labelledby="edu">
+      <h2 id="edu">Study and research</h2>
+      <ol class="timeline">
+        {
+          education.map((e) => (
+            <li>
+              <p class="when num">{e.years}</p>
+              <div>
+                <h3>{e.degree}</h3>
+                <p class="muted">
+                  {e.school}
+                  {e.grade && `, ${e.grade}`}
+                </p>
+                <p>
+                  Thesis: {e.href ? <a href={e.href}>{e.thesis}</a> : e.thesis}
+                  {e.advisors && <span class="muted"> ({e.advisors})</span>}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+        <li>
+          <p class="when num">2016</p>
+          <div>
+            <h3>
+              <a href="http://stringology.org/event/2016/p09.html">The String Matching Algorithms Research Tool</a>
+            </h3>
+            <p class="muted">
+              Prague Stringology Conference 2016, with S. Faro, T. Lecroq, S. Borzì and S. Di Mauro. I built the{' '}
+              <a href="https://github.com/smart-tool/smart-gui">SMART graphical interface</a>.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="sec">
+      <h2 id="sec">Security track record</h2>
+      <ol class="rows">
+        {
+          security.map((s) => (
+            <li>
+              <p class="when num">{s.year}</p>
+              <p>
+                {s.what}
+                <span class="row-links">
+                  {s.links.map((l) => (
+                    <a href={l.href}>{l.label}</a>
+                  ))}
+                </span>
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="certs">
+      <h2 id="certs">Certifications</h2>
+      <ol class="rows">
+        {
+          certifications.map((c) => (
+            <li>
+              <p class="when num">{c.date}</p>
+              <p>
+                {c.name} <span class="muted">{c.issuer}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="community">
+      <h2 id="community">Teaching and community</h2>
+      <ol class="rows">
+        {
+          community.map((s) => (
+            <li>
+              <p class="when num">{s.year}</p>
+              <p>
+                {s.what}
+                <span class="row-links">
+                  {s.links.map((l) => (
+                    <a href={l.href}>{l.label}</a>
+                  ))}
+                </span>
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .intro {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .intro img {
+    width: 7.5rem;
+    height: 7.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--line-strong);
+  }
+  .intro p {
+    margin-top: 0.35rem;
+  }
+
+  .story {
+    margin-top: 2.5rem;
+    font-size: var(--step-1);
+    line-height: 1.55;
+    max-width: 40rem;
+  }
+
+  .block {
+    padding-top: clamp(3.5rem, 8vw, 5rem);
+  }
+  .block > h2 {
+    margin-bottom: 1.25rem;
+  }
+
+  .timeline,
+  .rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .timeline > li,
+  .rows > li {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .rows > li {
+    padding-block: 0.8rem;
+  }
+  .when {
+    color: var(--muted);
+    font-size: var(--step--1);
+    padding-top: 0.2rem;
+  }
+  .timeline h3 {
+    font-size: var(--step-0);
+    font-weight: 600;
+  }
+  .timeline ul {
+    margin: 0.5rem 0 0;
+    padding-left: 1.1rem;
+    font-size: var(--step--1);
+  }
+  .timeline ul li + li {
+    margin-top: 0.2rem;
+  }
+  .timeline p + p {
+    margin-top: 0.25rem;
+  }
+
+  /* The role I'm in now carries the one green mark */
+  .is-now .when {
+    color: var(--text);
+  }
+  .is-now .when::before {
+    content: '';
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.5rem;
+    border-radius: 50%;
+    background: var(--signal);
+    vertical-align: 0.1em;
+  }
+
+  .row-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    margin-left: 0.6rem;
+    font-size: var(--step--1);
+  }
+  .cv {
+    margin-top: 1.25rem;
+  }
+
+  @media (max-width: 40rem) {
+    .timeline > li,
+    .rows > li {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+    .intro img {
+      width: 5.5rem;
+      height: 5.5rem;
+    }
+  }
+</style>
