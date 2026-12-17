@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import ScrollSpy from '../components/ScrollSpy.astro';
 
 const entries = (await getCollection('log'))
   .map((e) => ({ id: e.id, ...e.data }))
@@ -27,48 +28,54 @@ const singular: Record<string, string> = {
   press: 'press',
 };
 const years = entries.map((e) => Number(e.date.slice(0, 4)));
+// One rail key per year; the first entry of each year is its anchor.
+const yearList = [...new Set(years)];
+const firstOfYear = new Set(yearList.map((y) => entries.find((e) => e.date.startsWith(String(y)))!.id));
 ---
 <Base title="Log" description="Everything Alessandro Maggio has built, taught, won or been cited for since 2010, with links.">
-  <div class="page">
-    <header class="intro">
-      <h1>Log</h1>
-      <p class="lede muted">
-        Everything I've built, taught, competed in or been cited for, from {Math.min(...years)} to today. {entries.length} entries, newest first.
-      </p>
-    </header>
+  <div class="page with-spy">
+    <div>
+      <header class="intro">
+        <h1>Log</h1>
+        <p class="lede muted">
+          Everything I've built, taught, competed in or been cited for, from {Math.min(...years)} to today. {entries.length} entries, newest first.
+        </p>
+      </header>
 
-    <div class="filters" role="group" aria-label="Filter by type" hidden data-filters>
-      <button type="button" aria-pressed="true" data-type="all">All <span class="num">{entries.length}</span></button>
-      {
-        types.map((t) => (
-          <button type="button" aria-pressed="false" data-type={t}>
-            {typeNames[t]} <span class="num">{counts[t]}</span>
-          </button>
-        ))
-      }
+      <div class="filters" role="group" aria-label="Filter by type" hidden data-filters>
+        <button type="button" aria-pressed="true" data-type="all">All <span class="num">{entries.length}</span></button>
+        {
+          types.map((t) => (
+            <button type="button" aria-pressed="false" data-type={t}>
+              {typeNames[t]} <span class="num">{counts[t]}</span>
+            </button>
+          ))
+        }
+      </div>
+
+      <ol class="log" data-log>
+        {
+          entries.map((e) => (
+            <li data-type={e.type} data-spy={`y${e.date.slice(0, 4)}`} id={firstOfYear.has(e.id) ? `y${e.date.slice(0, 4)}` : undefined}>
+              <p class="date num">{e.date.slice(0, 4)}</p>
+              <div>
+                <h2>{e.title}</h2>
+                <p class="summary">{e.summary}</p>
+                {e.links.length > 0 && (
+                  <p class="links">
+                    {e.links.map((l) => (
+                      <a href={l.href}>{l.label}</a>
+                    ))}
+                  </p>
+                )}
+              </div>
+              <p class="type muted">{singular[e.type]}</p>
+            </li>
+          ))
+        }
+      </ol>
     </div>
-
-    <ol class="log" data-log>
-      {
-        entries.map((e) => (
-          <li data-type={e.type}>
-            <p class="date num">{e.date.slice(0, 4)}</p>
-            <div>
-              <h2>{e.title}</h2>
-              <p class="summary">{e.summary}</p>
-              {e.links.length > 0 && (
-                <p class="links">
-                  {e.links.map((l) => (
-                    <a href={l.href}>{l.label}</a>
-                  ))}
-                </p>
-              )}
-            </div>
-            <p class="type muted">{singular[e.type]}</p>
-          </li>
-        ))
-      }
-    </ol>
+    <ScrollSpy label="Years" items={yearList.map((y) => ({ id: `y${y}`, label: String(y) }))} />
   </div>
 </Base>
 
@@ -85,8 +92,23 @@ const years = entries.map((e) => Number(e.date.slice(0, 4)));
       items.forEach((li) => {
         li.hidden = type !== 'all' && li.dataset.type !== type;
       });
+      // Years with nothing left after filtering drop out of the rail.
+      document.querySelectorAll<HTMLElement>('[data-spy-link]').forEach((a) => {
+        a.hidden = ![...items].some((li) => !li.hidden && li.dataset.spy === a.dataset.spyLink);
+      });
+      document.dispatchEvent(new Event('spy:refresh'));
     });
   }
+  // A year's anchor is its first entry, which a filter may hide: jump to the first one shown instead.
+  document.querySelectorAll<HTMLAnchorElement>('[data-spy-link]').forEach((a) => {
+    a.addEventListener('click', (event) => {
+      const first = [...items].find((li) => !li.hidden && li.dataset.spy === a.dataset.spyLink);
+      if (!first) return;
+      event.preventDefault();
+      first.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      history.replaceState(null, '', `#${a.dataset.spyLink}`);
+    });
+  });
 </script>
 
 <style>
