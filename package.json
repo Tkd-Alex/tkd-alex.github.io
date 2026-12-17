@@ -8,12 +8,17 @@
     "preview": "astro preview",
     "stats": "node scripts/fetch-github-stats.mjs",
     "diagrams": "node scripts/render-diagrams.mjs",
-    "og": "node scripts/render-og.mjs"
+    "og": "node scripts/render-og.mjs",
+    "brand": "node scripts/render-brand.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
     "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "geist": "^1.10.0",
+    "opentype.js": "^2.0.2"
   }
 }
