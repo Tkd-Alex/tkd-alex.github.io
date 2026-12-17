@@ -35,6 +35,14 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long'
     <div class="prose body">
       <Content />
     </div>
+    {
+      post.data.linkedin && (
+        <aside class="discuss">
+          <p>Questions, ideas, or a project of your own like this one? The conversation is on LinkedIn.</p>
+          <a href={post.data.linkedin}>Comment on the post</a>
+        </aside>
+      )
+    }
     <nav class="pager" aria-label="More articles">
       {prev && <a href={`/writing/${prev.id}/`}>Previous: {prev.data.title}</a>}
       {next && <a href={`/writing/${next.id}/`}>Next: {next.data.title}</a>}
@@ -43,6 +51,19 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long'
 </Base>
 
 <style>
+  .discuss {
+    max-width: var(--measure);
+    margin: 3rem 0 0;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--line-strong);
+    border-left: 3px solid var(--signal);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+  .discuss p {
+    margin: 0 0 0.5rem;
+  }
+
   .head {
     padding-top: clamp(2.5rem, 6vw, 4.5rem);
     max-width: 44rem;

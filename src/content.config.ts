@@ -25,6 +25,7 @@ const writing = defineCollection({
     volume: z.number().optional(),
     repo: z.string().url().optional(),
     linkedin: z.string().url().optional(),
+    cover: z.string().optional(),
   }),
 });
 
