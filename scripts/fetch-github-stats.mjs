@@ -8,6 +8,7 @@ const USER = 'Tkd-Alex';
 const OUT = new URL('../src/data/github.json', import.meta.url);
 const DOCKER_IMAGE = 'tkdalex/twitch-channel-points-miner-v2';
 const PYPI_PACKAGE = 'twitch-channel-points-miner-v2';
+const NPM_PACKAGES = ['@sentinel-official/sentinel-js-sdk'];
 // Forks that are featured on the site: shown in the project table with my commits,
 // but left out of the language and commit totals because most of their code isn't mine.
 const FEATURED_FORKS = ['VintedScanner-Hardware-Enricher'];
@@ -39,6 +40,37 @@ async function gh(path) {
   const res = await fetch(`https://api.github.com${path}`, { headers });
   if (!res.ok) throw new Error(`GitHub ${res.status} on ${path}`);
   return { status: res.status, body: res.status === 204 ? null : await res.json() };
+}
+
+// All-time PyPI downloads: pypistats keeps only 180 days, pepy.tech counts everything.
+// Its badge is public and needs no key; the number is the last text in the SVG.
+async function pypiTotal(name) {
+  try {
+    const res = await fetch(`https://static.pepy.tech/personalized-badge/${name}?units=none&period=total`);
+    if (!res.ok) return null;
+    const texts = [...(await res.text()).matchAll(/<text[^>]*>([\d,]+)<\/text>/g)];
+    return texts.length ? Number(texts.at(-1)[1].replace(/,/g, '')) : null;
+  } catch {
+    return null;
+  }
+}
+
+// All-time npm downloads, asked for in 18-month ranges (the API's limit) from the first publish.
+async function npmTotal(name) {
+  const meta = await optionalJson(`https://registry.npmjs.org/${name}`);
+  if (!meta?.time?.created) return null;
+  const day = (d) => d.toISOString().slice(0, 10);
+  let total = 0;
+  for (let from = new Date(meta.time.created); from < new Date(); ) {
+    const to = new Date(from);
+    to.setUTCDate(to.getUTCDate() + 540);
+    const range = await optionalJson(`https://api.npmjs.org/downloads/range/${day(from)}:${day(to)}/${name}`);
+    if (!range) return null;
+    total += range.downloads.reduce((s, d) => s + d.downloads, 0);
+    from = new Date(to);
+    from.setUTCDate(from.getUTCDate() + 1);
+  }
+  return total;
 }
 
 // /stats/contributors answers 202 while GitHub computes it; retry a few times.
@@ -124,6 +156,11 @@ async function main() {
 
   const docker = await optionalJson(`https://hub.docker.com/v2/repositories/${DOCKER_IMAGE}/`);
   const pypi = await optionalJson(`https://pypistats.org/api/packages/${PYPI_PACKAGE}/recent`);
+  const pypiAll = await pypiTotal(PYPI_PACKAGE);
+  const npmAll = (await Promise.all(NPM_PACKAGES.map(npmTotal))).reduce(
+    (s, n) => (s === null || n === null ? null : s + n),
+    0,
+  );
 
   const data = {
     fetchedAt: new Date().toISOString(),
@@ -140,6 +177,8 @@ async function main() {
       externalPrsMerged: prs.total_count,
       dockerPulls: docker?.pull_count ?? previous.totals?.dockerPulls ?? null,
       pypiLastMonth: pypi?.data?.last_month ?? previous.totals?.pypiLastMonth ?? null,
+      pypiDownloads: pypiAll ?? previous.totals?.pypiDownloads ?? null,
+      npmDownloads: npmAll ?? previous.totals?.npmDownloads ?? null,
     },
     languages: Object.entries(languages)
       .map(([name, bytes]) => ({ name, bytes }))
