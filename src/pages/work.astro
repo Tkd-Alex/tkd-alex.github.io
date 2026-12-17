@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCards from '../components/ProjectCards.astro';
+import CommitKeys from '../components/CommitKeys.astro';
 import LanguageChart from '../components/LanguageChart.astro';
 import CommitsChart from '../components/CommitsChart.astro';
 import github from '../data/github.json';
@@ -8,47 +9,15 @@ import { mystore } from '../data/site';
 
 const contributions = github.externalContributions;
 ---
-<Base title="Work" description="Open source projects, the myStore suite for local shops, and the numbers from GitHub.">
+<Base title="Work" description="The myStore suite for local shops, open source projects, and the numbers from GitHub.">
   <div class="page">
     <header class="intro">
       <h1>Work</h1>
       <p class="lede muted">
-        Open source I started, software I build for local shops, and what the GitHub history says about both. The full
+        Software I build for local shops, open source I started, and what the GitHub history says about both. The full
         list, back to 2010, is in the <a href="/log/">log</a>.
       </p>
     </header>
-
-    <section class="block" aria-labelledby="oss">
-      <h2 id="oss">Open source</h2>
-      <ProjectCards />
-    </section>
-
-    <section class="block" aria-labelledby="sentinel">
-      <h2 id="sentinel">On the Sentinel network</h2>
-      <div class="prose">
-        <p>
-          <a href="https://sentinel.co/">Sentinel</a> is a decentralised VPN: anyone can run a node, and users pay it per
-          gigabyte or per hour on chain. I've worked on it since 2023, on every layer:
-        </p>
-        <ul>
-          <li>
-            the official <a href="https://github.com/sentinel-official/sentinel-js-sdk">JavaScript SDK</a>, which I wrote
-            and in 2026 upgraded to the v12 hub; Sentinel calls me
-            <a href="https://x.com/SentinelP2P/status/2046729161755283742">its creator</a>;
-          </li>
-          <li>
-            the <a href="https://github.com/MathNodes/sentinel-python-sdk">Python SDK</a> and the interface of
-            <a href="https://mathnodes.com/index.php/2024/02/05/meile-v2-appearing-this-month/">Meile v2</a>, with the
-            MathNodes team, who list me as a <a href="https://mathnodes.com/index.php/mathnodes-team/">community contributor</a>;
-          </li>
-          <li>
-            <a href="https://github.com/Tkd-Alex/dvpn-node-spawner">Node Spawner</a> for people who host nodes, and
-            <a href="/writing/chibatunnel/">ChibaTunnel</a> for people who use them;
-          </li>
-          <li>a <a href="https://polkachu.com/validator_directory/sentinel">validator</a> that helps secure the chain.</li>
-        </ul>
-      </div>
-    </section>
 
     <section class="block" aria-labelledby="mystore">
       <h2 id="mystore">The myStore suite</h2>
@@ -88,8 +57,14 @@ const contributions = github.externalContributions;
       </div>
     </section>
 
+    <section class="block" aria-labelledby="oss">
+      <h2 id="oss">Open source</h2>
+      <ProjectCards />
+    </section>
+
     <section class="block" aria-labelledby="numbers">
       <h2 id="numbers">From the GitHub history</h2>
+      <CommitKeys />
       <div class="charts">
         <LanguageChart />
         <CommitsChart />
@@ -111,6 +86,33 @@ const contributions = github.externalContributions;
           ))
         }
       </ul>
+    </section>
+
+    <section class="block" aria-labelledby="sentinel">
+      <h2 id="sentinel">On the Sentinel network</h2>
+      <div class="prose">
+        <p>
+          <a href="https://sentinel.co/">Sentinel</a> is a decentralised VPN: anyone can run a node, and users pay it per
+          gigabyte or per hour on chain. I've worked on it since 2023, on every layer:
+        </p>
+        <ul>
+          <li>
+            the official <a href="https://github.com/sentinel-official/sentinel-js-sdk">JavaScript SDK</a>, which I wrote
+            and in 2026 upgraded to the v12 hub; Sentinel calls me
+            <a href="https://x.com/SentinelP2P/status/2046729161755283742">its creator</a>;
+          </li>
+          <li>
+            the <a href="https://github.com/MathNodes/sentinel-python-sdk">Python SDK</a> and the interface of
+            <a href="https://mathnodes.com/index.php/2024/02/05/meile-v2-appearing-this-month/">Meile v2</a>, with the
+            MathNodes team, who list me as a <a href="https://mathnodes.com/index.php/mathnodes-team/">community contributor</a>;
+          </li>
+          <li>
+            <a href="https://github.com/Tkd-Alex/dvpn-node-spawner">Node Spawner</a> for people who host nodes, and
+            <a href="/writing/chibatunnel/">ChibaTunnel</a> for people who use them;
+          </li>
+          <li>a <a href="https://polkachu.com/validator_directory/sentinel">validator</a> that helps secure the chain.</li>
+        </ul>
+      </div>
     </section>
   </div>
 </Base>
@@ -155,6 +157,7 @@ const contributions = github.externalContributions;
   }
 
   .charts {
+    margin-top: 3rem;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
     gap: 3rem 4rem;
