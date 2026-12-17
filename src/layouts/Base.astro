@@ -79,6 +79,42 @@ const canonical = new URL(path, Astro.site);
         }
       </ul>
     </footer>
+
+    <script>
+      // Scroll reveals: elements marked [data-reveal] or [data-keys] start "armed" (dimmed or
+      // collapsed by their own CSS) and switch on once when they enter the viewport.
+      // Numbers marked [data-countup] count up from zero at the same moment.
+      // Nothing is armed without JS or with reduced motion, so the content is always visible.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const countUp = (el: HTMLElement) => {
+          const end = Number(el.dataset.countup);
+          const fmt = new Intl.NumberFormat('en-US');
+          const t0 = performance.now();
+          const step = (t: number) => {
+            const p = Math.min(1, (t - t0) / 1400);
+            el.textContent = fmt.format(Math.round(end * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        };
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              const el = e.target as HTMLElement;
+              el.classList.add('is-on');
+              el.querySelectorAll<HTMLElement>('[data-countup]').forEach(countUp);
+              io.unobserve(el);
+            }
+          },
+          { threshold: 0.3 },
+        );
+        document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+          el.classList.add('is-armed');
+          io.observe(el);
+        });
+      }
+    </script>
   </body>
 </html>
 
