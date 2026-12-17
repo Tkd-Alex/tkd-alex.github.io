@@ -5,10 +5,10 @@ export const profile = {
   name: 'Alessandro Maggio',
   handle: 'Tkd-Alex',
   headline: 'Security engineer who builds.',
-  role: 'IT Security Auditor at Poste Italiane',
-  location: 'Rome, Italy',
+  role: 'IT Security Auditor',
+  location: 'Rome',
   short:
-    "I'm Alessandro, an IT Security Auditor at Poste Italiane in Rome. I review APIs, cloud setups and access rights by day. After hours I build things: bots, reverse-engineered smart-home integrations, dVPN clients and business software that has run real shops for ten years.",
+    "I'm Alessandro, an IT Security Auditor based in Rome. I review APIs, cloud setups and access rights by day. After hours I build things: bots, reverse-engineered smart-home integrations and business solutions that have run real shops for ten years.",
   cv: '/CV-Europass-20250313-woPIL-Maggio-IT.pdf',
 };
 
@@ -91,7 +91,7 @@ export const mystore = [
     since: '2016',
     stack: 'Laravel 11 on Octane and FrankenPHP, AngularJS, Python services, Docker',
     covers:
-      'A jewelry store: sales, FatturaPA invoicing, repairs, barcode labels, two-way Shopify sync, about 28 supplier-catalog scrapers and gold-price repricing.',
+      'A jewelry store: sales, invoicing, repairs, barcode labels, two-way Shopify sync, about 28 supplier-catalog scrapers and gold-price repricing.',
     commits: '≈2,500',
   },
   {
