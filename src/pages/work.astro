@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectTable from '../components/ProjectTable.astro';
+import LanguageChart from '../components/LanguageChart.astro';
+import CommitsChart from '../components/CommitsChart.astro';
+import github from '../data/github.json';
+import { elsewhere, mystore } from '../data/site';
+
+const contributions = github.externalContributions;
+---
+<Base title="Work" description="Open source projects, the myStore suite for local shops, and the numbers from GitHub.">
+  <div class="page">
+    <header class="intro">
+      <h1>Work</h1>
+      <p class="lede muted">
+        Open source I started, software I build for local shops, and what the GitHub history says about both. The full
+        list, back to 2010, is in the <a href="/log/">log</a>.
+      </p>
+    </header>
+
+    <section class="block" aria-labelledby="oss">
+      <h2 id="oss">Open source</h2>
+      <ProjectTable />
+      <ul class="elsewhere">
+        {
+          elsewhere.map((e) => (
+            <li>
+              <a href={e.href}>{e.title}</a>
+              <span class="muted">{e.summary}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="mystore">
+      <h2 id="mystore">The myStore suite</h2>
+      <div class="prose">
+        <p>
+          Since 2016 I've built and run the management software of two shops in my home town. It started as a
+          replacement for a slow legacy Java desktop system and grew into three products that run the tills, the stock,
+          the invoices and the customer apps every day.
+        </p>
+        <p>
+          Ten years in production without losing data, two full modernisations, and a bookshop migration that matches
+          the old system to the cent during a parallel run. The customer app moved to the new backend with a DNS switch
+          and no store update. The code is private; the work is mine.
+        </p>
+      </div>
+      <div class="suite">
+        {
+          mystore.map((m) => (
+            <article>
+              <h3>{m.name}</h3>
+              <p class="meta muted">
+                Since {m.since}, {m.commits} commits
+              </p>
+              <p>{m.covers}</p>
+              <p class="stack muted">{m.stack}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="numbers">
+      <h2 id="numbers">From the GitHub history</h2>
+      <div class="charts">
+        <LanguageChart />
+        <CommitsChart />
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="contrib">
+      <h2 id="contrib">Pull requests merged elsewhere</h2>
+      <p class="lede muted">
+        {github.totals.externalPrsMerged} merged pull requests in {contributions.length} projects I don't own.
+      </p>
+      <ul class="contrib">
+        {
+          contributions.map((c) => (
+            <li>
+              <a href={`https://github.com/${c.repo}/pulls?q=is%3Apr+author%3ATkd-Alex`}>{c.repo}</a>
+              <span class="num muted">{c.prs}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .intro {
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .lede {
+    margin-top: 1rem;
+    max-width: 38rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+  .block {
+    padding-top: clamp(3.5rem, 8vw, 5.5rem);
+  }
+  .block h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  .elsewhere {
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .elsewhere li {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .elsewhere a {
+    font-weight: 600;
+    font-size: var(--step-1);
+  }
+
+  .suite {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+  .suite article {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--line-strong);
+  }
+  .suite .meta,
+  .suite .stack {
+    font-size: var(--step--1);
+  }
+
+  .charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 3rem 4rem;
+    align-items: start;
+  }
+
+  .contrib {
+    columns: 2 18rem;
+    column-gap: 3rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .contrib li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.45rem;
+    border-bottom: 1px solid var(--line);
+    break-inside: avoid;
+  }
+</style>
