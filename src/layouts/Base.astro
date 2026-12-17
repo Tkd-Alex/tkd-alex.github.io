@@ -1,17 +1,57 @@
 ---
 import '../styles/global.css';
 import KeyMark from '../components/KeyMark.astro';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { contacts, nav, profile } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
+  // Set on articles: turns the page into an article for search engines and link previews.
+  article?: { published: Date; section?: string };
 }
 
-const { title, description = profile.short } = Astro.props;
+const { title, description = profile.short, article } = Astro.props;
 const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.headline}`;
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
+
+// Preview image rendered by `npm run og`: /work/ -> og/work.png, /writing/x/ -> og/writing-x.png.
+const ogName = path.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'default';
+const ogFile = existsSync(join(process.cwd(), `public/og/${ogName}.png`)) ? ogName : 'default';
+const ogImage = new URL(`/og/${ogFile}.png`, Astro.site);
+
+// Profiles that are mine, for rel="me" and the structured data. Email isn't a profile.
+const sameAs = contacts.filter((c) => c.href.startsWith('https://')).map((c) => c.href);
+const person = {
+  '@type': 'Person',
+  '@id': new URL('/#person', Astro.site).href,
+  name: profile.name,
+  alternateName: profile.handle,
+  jobTitle: profile.role,
+  url: new URL('/', Astro.site).href,
+  image: new URL('/images/alessandro.webp', Astro.site).href,
+  homeLocation: { '@type': 'Place', name: `${profile.location}, Italy` },
+  sameAs,
+};
+const posting = article && {
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  url: canonical.href,
+  mainEntityOfPage: canonical.href,
+  image: ogImage.href,
+  datePublished: article.published.toISOString(),
+  inLanguage: 'en',
+  author: { '@id': person['@id'] },
+};
+// Articles carry the post and its author; the home and About pages carry the person.
+const graph = posting
+  ? { '@context': 'https://schema.org', '@graph': [person, posting] }
+  : path === '/' || path === '/about/'
+    ? { '@context': 'https://schema.org', ...person }
+    : null;
 ---
 <!doctype html>
 <html lang="en">
@@ -23,13 +63,24 @@ const canonical = new URL(path, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0c0f0e" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/images/og.png', Astro.site)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title ?? profile.headline} />
+    {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+    {article && <meta property="article:author" content={new URL('/about/', Astro.site)} />}
+    <meta name="author" content={profile.name} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@TkdAxel" />
+    <meta name="twitter:creator" content="@TkdAxel" />
+    {sameAs.map((href) => <link rel="me" href={href} />)}
+    {graph && <script type="application/ld+json" set:html={JSON.stringify(graph)} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
