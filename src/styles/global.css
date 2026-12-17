@@ -203,3 +203,18 @@ img {
     animation: none !important;
   }
 }
+
+/* Article images and diagrams */
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 2rem 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.prose img[src$='.svg'] {
+  padding: 1.25rem;
+  margin-inline: auto;
+}
