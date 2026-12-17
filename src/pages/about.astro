@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Key from '../components/Key.astro';
+import ScrollSpy from '../components/ScrollSpy.astro';
 import { certifications, education, experience, people, profile } from '../data/site';
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -68,7 +70,8 @@ const community = [
 ];
 ---
 <Base title="About" description="Alessandro Maggio, IT Security Auditor at Poste Italiane: background, work, study, security track record and certifications.">
-  <div class="page">
+  <div class="page with-spy">
+    <div>
     <header class="intro">
       <img src="/images/alessandro.webp" alt="Alessandro Maggio" width="160" height="160" />
       <div>
@@ -77,7 +80,7 @@ const community = [
       </div>
     </header>
 
-    <section class="prose story">
+    <section class="prose story" id="story" data-spy="story">
       <p>
         I started writing code at 14, in Sicily. My first real release was MSN Skin Maker in 2010, a Windows tool for
         custom Messenger skins, shared on Italian forums and download sites and updated up to version 3.0. I've built
@@ -103,8 +106,8 @@ const community = [
       </p>
     </section>
 
-    <section class="block" aria-labelledby="exp">
-      <h2 id="exp">Work</h2>
+    <section class="block" aria-labelledby="exp" data-spy="exp">
+      <h2 id="exp"><Key />Work</h2>
       <ol class="timeline">
         {
           experience.map((e) => (
@@ -130,8 +133,8 @@ const community = [
       <p class="cv"><a href={profile.cv}>Download the full CV (PDF)</a></p>
     </section>
 
-    <section class="block" aria-labelledby="edu">
-      <h2 id="edu">Study and research</h2>
+    <section class="block" aria-labelledby="edu" data-spy="edu">
+      <h2 id="edu"><Key />Study and research</h2>
       <ol class="timeline">
         {
           education.map((e) => (
@@ -166,8 +169,8 @@ const community = [
       </ol>
     </section>
 
-    <section class="block" aria-labelledby="sec">
-      <h2 id="sec">Security track record</h2>
+    <section class="block" aria-labelledby="sec" data-spy="sec">
+      <h2 id="sec"><Key />Security track record</h2>
       <ol class="rows">
         {
           security.map((s) => (
@@ -187,8 +190,8 @@ const community = [
       </ol>
     </section>
 
-    <section class="block" aria-labelledby="certs">
-      <h2 id="certs">Certifications</h2>
+    <section class="block" aria-labelledby="certs" data-spy="certs">
+      <h2 id="certs"><Key />Certifications</h2>
       <ol class="rows">
         {
           certifications.map((c) => (
@@ -207,8 +210,8 @@ const community = [
       </ol>
     </section>
 
-    <section class="block" aria-labelledby="community">
-      <h2 id="community">Teaching and community</h2>
+    <section class="block" aria-labelledby="community" data-spy="community">
+      <h2 id="community"><Key />Teaching and community</h2>
       <ol class="rows">
         {
           community.map((s) => (
@@ -228,8 +231,8 @@ const community = [
       </ol>
     </section>
 
-    <section class="block" aria-labelledby="people">
-      <h2 id="people">People I've worked with</h2>
+    <section class="block" aria-labelledby="people" data-spy="people">
+      <h2 id="people"><Key />People I've worked with</h2>
       <ul class="people">
         {
           people.map((p) => (
@@ -247,6 +250,18 @@ const community = [
         }
       </ul>
     </section>
+    </div>
+    <ScrollSpy
+      items={[
+        { id: 'story', label: 'Background' },
+        { id: 'exp', label: 'Work' },
+        { id: 'edu', label: 'Study and research' },
+        { id: 'sec', label: 'Security track record' },
+        { id: 'certs', label: 'Certifications' },
+        { id: 'community', label: 'Teaching' },
+        { id: 'people', label: 'People' },
+      ]}
+    />
   </div>
 </Base>
 
