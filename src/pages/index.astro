@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Key from '../components/Key.astro';
 import HeroKey from '../components/HeroKey.astro';
 import ProjectCards from '../components/ProjectCards.astro';
 import CommitKeys from '../components/CommitKeys.astro';
@@ -50,17 +51,17 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
     </dl>
   </section>
 
-  <section class="block page">
+  <section class="block page" data-spy="oss">
     <div class="block-head">
-      <h2>Open source</h2>
+      <h2><Key />Open source</h2>
       <a href="/work/">All work, with the client software</a>
     </div>
     <ProjectCards limit={5} />
   </section>
 
-  <section class="block page">
+  <section class="block page" data-spy="commits">
     <div class="block-head">
-      <h2>Ten years of commits</h2>
+      <h2><Key />Ten years of commits</h2>
       <a href="/work/#numbers">More from the GitHub history</a>
     </div>
     <CommitKeys />
@@ -70,9 +71,9 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
     </div>
   </section>
 
-  <section class="block page">
+  <section class="block page" data-spy="writing">
     <div class="block-head">
-      <h2>Writing</h2>
+      <h2><Key />Writing</h2>
       <a href="/writing/">All articles</a>
     </div>
     <ul class="posts">
