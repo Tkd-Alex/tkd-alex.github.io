@@ -14,7 +14,7 @@ const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
 const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
-<Base title={post.data.title} description={post.data.description}>
+<Base title={post.data.title} description={post.data.description} article={{ published: post.data.date }}>
   <article class="page">
     <header class="head">
       <p class="meta muted">
