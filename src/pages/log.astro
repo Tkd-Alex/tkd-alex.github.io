@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import ScrollSpy from '../components/ScrollSpy.astro';
+import Key from '../components/Key.astro';
 
 const entries = (await getCollection('log'))
   .map((e) => ({ id: e.id, ...e.data }))
@@ -28,60 +28,69 @@ const singular: Record<string, string> = {
   press: 'press',
 };
 const years = entries.map((e) => Number(e.date.slice(0, 4)));
-// One rail key per year; the first entry of each year is its anchor.
-const yearList = [...new Set(years)];
-const firstOfYear = new Set(yearList.map((y) => entries.find((e) => e.date.startsWith(String(y)))!.id));
+// Entries grouped by year; each year's label sticks while its entries scroll past.
+const groups = [...new Set(years)].map((year) => ({
+  year,
+  entries: entries.filter((e) => e.date.startsWith(String(year))),
+}));
 ---
 <Base title="Log" description="Everything Alessandro Maggio has built, taught, won or been cited for since 2010, with links.">
-  <div class="page with-spy">
-    <div>
-      <header class="intro">
-        <h1>Log</h1>
-        <p class="lede muted">
-          Everything I've built, taught, competed in or been cited for, from {Math.min(...years)} to today. {entries.length} entries, newest first.
-        </p>
-      </header>
+  <div class="page">
+    <header class="intro">
+      <h1>Log</h1>
+      <p class="lede muted">
+        Everything I've built, taught, competed in or been cited for, from {Math.min(...years)} to today. {entries.length} entries, newest first.
+      </p>
+    </header>
 
-      <div class="filters" role="group" aria-label="Filter by type" hidden data-filters>
-        <button type="button" aria-pressed="true" data-type="all">All <span class="num">{entries.length}</span></button>
-        {
-          types.map((t) => (
-            <button type="button" aria-pressed="false" data-type={t}>
-              {typeNames[t]} <span class="num">{counts[t]}</span>
-            </button>
-          ))
-        }
-      </div>
-
-      <ol class="log" data-log>
-        {
-          entries.map((e) => (
-            <li data-type={e.type} data-spy={`y${e.date.slice(0, 4)}`} id={firstOfYear.has(e.id) ? `y${e.date.slice(0, 4)}` : undefined}>
-              <p class="date num">{e.date.slice(0, 4)}</p>
-              <div>
-                <h2>{e.title}</h2>
-                <p class="summary">{e.summary}</p>
-                {e.links.length > 0 && (
-                  <p class="links">
-                    {e.links.map((l) => (
-                      <a href={l.href}>{l.label}</a>
-                    ))}
-                  </p>
-                )}
-              </div>
-              <p class="type muted">{singular[e.type]}</p>
-            </li>
-          ))
-        }
-      </ol>
+    <div class="filters" role="group" aria-label="Filter by type" hidden data-filters>
+      <button type="button" aria-pressed="true" data-type="all">All <span class="num">{entries.length}</span></button>
+      {
+        types.map((t) => (
+          <button type="button" aria-pressed="false" data-type={t}>
+            {typeNames[t]} <span class="num">{counts[t]}</span>
+          </button>
+        ))
+      }
     </div>
-    <ScrollSpy label="Years" items={yearList.map((y) => ({ id: `y${y}`, label: String(y) }))} />
+
+    <div class="years" data-log>
+      {
+        groups.map((g) => (
+          <section class="year" id={`y${g.year}`} data-spy={`y${g.year}`} aria-labelledby={`h${g.year}`}>
+            <h2 class="year-label num" id={`h${g.year}`}>
+              <Key />
+              {g.year}
+            </h2>
+            <ol class="log">
+              {g.entries.map((e) => (
+                <li data-type={e.type}>
+                  <div>
+                    <h3>{e.title}</h3>
+                    <p class="summary">{e.summary}</p>
+                    {e.links.length > 0 && (
+                      <p class="links">
+                        {e.links.map((l) => (
+                          <a href={l.href}>{l.label}</a>
+                        ))}
+                      </p>
+                    )}
+                  </div>
+                  <p class="type muted">{singular[e.type]}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))
+      }
+    </div>
   </div>
 </Base>
 
 <script>
   const filters = document.querySelector<HTMLElement>('[data-filters]');
-  const items = document.querySelectorAll<HTMLElement>('[data-log] > li');
+  const items = document.querySelectorAll<HTMLElement>('[data-log] li');
+  const years = document.querySelectorAll<HTMLElement>('[data-log] .year');
   if (filters) {
     filters.hidden = false;
     filters.addEventListener('click', (event) => {
@@ -92,23 +101,13 @@ const firstOfYear = new Set(yearList.map((y) => entries.find((e) => e.date.start
       items.forEach((li) => {
         li.hidden = type !== 'all' && li.dataset.type !== type;
       });
-      // Years with nothing left after filtering drop out of the rail.
-      document.querySelectorAll<HTMLElement>('[data-spy-link]').forEach((a) => {
-        a.hidden = ![...items].some((li) => !li.hidden && li.dataset.spy === a.dataset.spyLink);
+      // A year with nothing left after filtering disappears, label included.
+      years.forEach((y) => {
+        y.hidden = !y.querySelector('li:not([hidden])');
       });
       document.dispatchEvent(new Event('spy:refresh'));
     });
   }
-  // A year's anchor is its first entry, which a filter may hide: jump to the first one shown instead.
-  document.querySelectorAll<HTMLAnchorElement>('[data-spy-link]').forEach((a) => {
-    a.addEventListener('click', (event) => {
-      const first = [...items].find((li) => !li.hidden && li.dataset.spy === a.dataset.spyLink);
-      if (!first) return;
-      event.preventDefault();
-      first.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      history.replaceState(null, '', `#${a.dataset.spyLink}`);
-    });
-  });
 </script>
 
 <style>
@@ -155,14 +154,42 @@ const firstOfYear = new Set(yearList.map((y) => entries.find((e) => e.date.start
     opacity: 0.7;
   }
 
+  .years {
+    margin-top: 2rem;
+  }
+  .year {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 1.25rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .year[hidden] {
+    display: none;
+  }
+  /* The year stays in view while its entries scroll past; its key lights up while it's current. */
+  .year-label {
+    position: sticky;
+    top: 1.25rem;
+    align-self: start;
+    display: flex;
+    align-items: center;
+    padding-top: 1rem;
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--muted);
+    transition: color 0.25s ease;
+  }
+  .year.is-current .year-label {
+    color: var(--text);
+  }
   .log {
-    margin: 2rem 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
   .log > li {
     display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr) 8rem;
+    grid-template-columns: minmax(0, 1fr) 8rem;
     gap: 1.25rem;
     padding-block: 1rem;
     border-bottom: 1px solid var(--line);
@@ -170,11 +197,10 @@ const firstOfYear = new Set(yearList.map((y) => entries.find((e) => e.date.start
   .log > li[hidden] {
     display: none;
   }
-  .date {
-    color: var(--muted);
-    padding-top: 0.15rem;
+  .log > li:first-child {
+    border-top: 0;
   }
-  .log h2 {
+  .log h3 {
     font-size: var(--step-0);
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -198,8 +224,18 @@ const firstOfYear = new Set(yearList.map((y) => entries.find((e) => e.date.start
   }
 
   @media (max-width: 40rem) {
+    .year {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .year-label {
+      top: 0;
+      z-index: 1;
+      padding-block: 0.75rem;
+      background: var(--bg);
+    }
     .log > li {
-      grid-template-columns: 3.5rem minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
     }
     .type {
       display: none;
