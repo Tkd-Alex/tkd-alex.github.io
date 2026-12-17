@@ -28,7 +28,22 @@ export const nav = [
 ];
 
 // Featured open source, in the order shown. `repo` joins with github.json.
-export const featured = [
+// Featured projects, in display order. `cover` is a screenshot; projects without one get
+// `code`, a few real lines from the project shown as a terminal. `wide` spans two columns.
+export type Featured = {
+  repo: string;
+  owner?: string;
+  title: string;
+  summary: string;
+  note?: string;
+  links?: { label: string; href: string }[];
+  article?: string;
+  cover?: string;
+  code?: string[];
+  wide?: boolean;
+};
+
+export const featured: Featured[] = [
   {
     repo: 'Twitch-Channel-Points-Miner-v2',
     title: 'Twitch Channel Points Miner v2',
@@ -40,20 +55,17 @@ export const featured = [
       { label: 'PyPI', href: 'https://pypi.org/project/Twitch-Channel-Points-Miner-v2/' },
       { label: 'Community fork', href: 'https://github.com/rdavydov/Twitch-Channel-Points-Miner-v2' },
     ],
+    cover: '/images/projects/twitch-miner.webp',
+    wide: true,
   },
   {
     repo: 'ChibaTunnel',
     title: 'ChibaTunnel',
     summary:
-      'A desktop dVPN client for the Sentinel network: browse nodes on chain, pay per GB or hour, connect over WireGuard or V2Ray.',
+      'A desktop dVPN client for the Sentinel network: browse nodes on a globe, pay per GB or hour, connect over six protocols.',
     links: [{ label: 'Website', href: 'https://chibatunnel.xyz/' }],
     article: '/writing/chibatunnel/',
-  },
-  {
-    repo: 'dvpn-node-spawner',
-    title: 'dVPN Node Spawner',
-    summary: 'A dashboard to deploy and manage Sentinel dVPN nodes on your own servers.',
-    links: [{ label: 'MathNodes write-up', href: 'https://mathnodes.com/index.php/2023/10/15/introducing-node-spawner/' }],
+    cover: '/images/projects/chibatunnel.webp',
   },
   {
     repo: 'tuya-vacuum-local',
@@ -61,27 +73,50 @@ export const featured = [
     summary:
       'A Home Assistant integration for a Tuya-based robot vacuum, built on a reverse-engineered local protocol. No cloud.',
     article: '/writing/tuya-vacuum-local/',
+    code: [
+      '# 0x52: select rooms, start cleaning',
+      'AA 00 LL 52 01 <n>',
+      '  <id> 05 00 02 00 <passes>',
+      '  <suction> <water> FF 00 FF 01',
+      '# 0x53: the robot reports back',
+    ],
   },
   {
     repo: 'netmap',
     title: 'Netmap',
     summary: 'Maps every device on a home network to its access point and signal strength, and keeps Uptime Kuma in sync.',
     article: '/writing/netmap/',
+    cover: '/images/projects/netmap.webp',
+  },
+  {
+    repo: 'dvpn-node-spawner',
+    title: 'dVPN Node Spawner',
+    summary: 'A dashboard to deploy and manage Sentinel dVPN nodes on your own servers over SSH.',
+    links: [{ label: 'MathNodes write-up', href: 'https://mathnodes.com/index.php/2023/10/15/introducing-node-spawner/' }],
+    cover: '/images/projects/dvpn-node-spawner.webp',
   },
   {
     repo: 'VintedScanner-Hardware-Enricher',
     title: 'VintedScanner Hardware Enricher',
     summary: 'Scores second-hand mini PCs on Vinted and prices the upgrades that would make a cheap one worth buying.',
     article: '/writing/vinted-scanner/',
+    cover: '/images/projects/vinted-scanner.webp',
+    wide: true,
   },
-];
-
-// Not on GitHub under Tkd-Alex: shown with their own links.
-export const elsewhere = [
   {
+    repo: 'sentinel-js-sdk',
+    owner: 'sentinel-official',
     title: 'Sentinel JS SDK',
-    summary: "The JavaScript SDK for the Sentinel dVPN chain. Sentinel credits me as its creator.",
-    href: 'https://github.com/sentinel-official/sentinel-js-sdk',
+    summary: "The official JavaScript SDK of the Sentinel dVPN chain. I wrote it, and upgraded it to the v12 hub in 2026.",
+    links: [{ label: 'npm', href: 'https://www.npmjs.com/package/@sentinel-official/sentinel-js-sdk' }],
+    code: [
+      '$ npm i @sentinel-official/sentinel-js-sdk',
+      '',
+      'import { SentinelClient }',
+      '  from "@sentinel-official/sentinel-js-sdk";',
+      'const client =',
+      '  await SentinelClient.connect(rpc);',
+    ],
   },
 ];
 
