@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-17T10:00:32.371Z",
+  "fetchedAt": "2026-12-17T10:39:19.836Z",
   "profile": {
     "login": "Tkd-Alex",
     "followers": 130,
@@ -11,17 +11,13 @@
     "forks": 894,
     "commits": 1739,
     "externalPrsMerged": 32,
-    "dockerPulls": 244170,
+    "dockerPulls": 244172,
     "pypiLastMonth": 314
   },
   "languages": [
     {
-      "name": "PHP",
-      "bytes": 1344913
-    },
-    {
       "name": "Python",
-      "bytes": 809925
+      "bytes": 785116
     },
     {
       "name": "TypeScript",
@@ -29,19 +25,19 @@
     },
     {
       "name": "JavaScript",
-      "bytes": 417197
+      "bytes": 376124
+    },
+    {
+      "name": "PHP",
+      "bytes": 266283
     },
     {
       "name": "HTML",
-      "bytes": 374936
+      "bytes": 257949
     },
     {
       "name": "CSS",
       "bytes": 223300
-    },
-    {
-      "name": "C++",
-      "bytes": 218707
     },
     {
       "name": "Java",
@@ -82,6 +78,10 @@
     {
       "name": "Hack",
       "bytes": 633
+    },
+    {
+      "name": "C++",
+      "bytes": 603
     },
     {
       "name": "Batchfile",

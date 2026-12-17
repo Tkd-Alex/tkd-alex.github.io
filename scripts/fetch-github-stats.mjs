@@ -11,6 +11,10 @@ const PYPI_PACKAGE = 'twitch-channel-points-miner-v2';
 // Forks that are featured on the site: shown in the project table with my commits,
 // but left out of the language and commit totals because most of their code isn't mine.
 const FEATURED_FORKS = ['VintedScanner-Hardware-Enricher'];
+// Repos whose GitHub language numbers are misleading, left out of the language chart only:
+// TopShoutout-Tools vendors a whole WordPress install (themes and plugins I didn't write),
+// Cpp-Exercise-2012 is C++ that GitHub detects as PHP.
+const LANGUAGE_EXCLUDE = ['TopShoutout-Tools', 'Cpp-Exercise-2012'];
 
 function token() {
   if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
@@ -68,7 +72,7 @@ async function main() {
 
   for (const r of [...own, ...forks]) {
     const isFork = r.fork;
-    if (!isFork) {
+    if (!isFork && !LANGUAGE_EXCLUDE.includes(r.name)) {
       const { body: langs } = await gh(`/repos/${USER}/${r.name}/languages`);
       for (const [lang, bytes] of Object.entries(langs)) languages[lang] = (languages[lang] || 0) + bytes;
     }
