@@ -14,6 +14,9 @@ const FEATURED_FORKS = ['VintedScanner-Hardware-Enricher'];
 // Repos whose GitHub language numbers are misleading, left out of the language chart only:
 // TopShoutout-Tools vendors a whole WordPress install (themes and plugins I didn't write),
 // Cpp-Exercise-2012 is C++ that GitHub detects as PHP.
+// Repos owned by others where I'm the main author: shown as projects with my commits,
+// left out of every total.
+const FEATURED_EXTERNAL = ['sentinel-official/sentinel-js-sdk'];
 const LANGUAGE_EXCLUDE = ['TopShoutout-Tools', 'Cpp-Exercise-2012'];
 
 function token() {
@@ -39,9 +42,9 @@ async function gh(path) {
 }
 
 // /stats/contributors answers 202 while GitHub computes it; retry a few times.
-async function contributorStats(repo) {
+async function contributorStats(fullName) {
   for (let i = 0; i < 6; i++) {
-    const { status, body } = await gh(`/repos/${USER}/${repo}/stats/contributors`);
+    const { status, body } = await gh(`/repos/${fullName}/stats/contributors`);
     if (status === 200 && Array.isArray(body)) return body;
     if (status === 204) return [];
     await new Promise((r) => setTimeout(r, 2000));
@@ -65,19 +68,22 @@ async function main() {
   const { body: allRepos } = await gh(`/users/${USER}/repos?per_page=100&type=owner`);
   const own = allRepos.filter((r) => !r.fork && r.name !== `${USER.toLowerCase()}.github.io`);
   const forks = allRepos.filter((r) => r.fork && FEATURED_FORKS.includes(r.name));
+  const external = [];
+  for (const full of FEATURED_EXTERNAL) external.push({ ...(await gh(`/repos/${full}`)).body, external: true });
 
   const languages = {};
   const commitsByYear = {};
+  const commitsByWeek = {};
   const repos = [];
 
-  for (const r of [...own, ...forks]) {
-    const isFork = r.fork;
+  for (const r of [...own, ...forks, ...external]) {
+    const isFork = r.fork || Boolean(r.external);
     if (!isFork && !LANGUAGE_EXCLUDE.includes(r.name)) {
       const { body: langs } = await gh(`/repos/${USER}/${r.name}/languages`);
       for (const [lang, bytes] of Object.entries(langs)) languages[lang] = (languages[lang] || 0) + bytes;
     }
 
-    const stats = await contributorStats(r.name);
+    const stats = await contributorStats(r.full_name);
     const mine = stats.find((c) => c.author && c.author.login.toLowerCase() === USER.toLowerCase());
     let commits = 0;
     for (const w of mine?.weeks ?? []) {
@@ -86,10 +92,13 @@ async function main() {
       if (isFork) continue;
       const year = new Date(w.w * 1000).getUTCFullYear();
       commitsByYear[year] = (commitsByYear[year] || 0) + w.c;
+      const week = new Date(w.w * 1000).toISOString().slice(0, 10);
+      commitsByWeek[week] = (commitsByWeek[week] || 0) + w.c;
     }
 
     repos.push({
       name: r.name,
+      owner: r.owner.login,
       description: r.description,
       url: r.html_url,
       homepage: r.homepage || null,
@@ -138,6 +147,10 @@ async function main() {
     commitsByYear: Object.entries(commitsByYear)
       .map(([year, commits]) => ({ year: Number(year), commits }))
       .sort((a, b) => a.year - b.year),
+    // Sunday-starting weeks with at least one commit, oldest first.
+    commitsByWeek: Object.entries(commitsByWeek)
+      .map(([week, commits]) => ({ week, commits }))
+      .sort((a, b) => a.week.localeCompare(b.week)),
     externalContributions: Object.entries(externalRepos)
       .map(([repo, prs]) => ({ repo, prs }))
       .sort((a, b) => b.prs - a.prs),
