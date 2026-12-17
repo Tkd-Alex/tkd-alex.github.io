@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-17T11:13:10.047Z",
+  "fetchedAt": "2026-12-17T13:30:30.283Z",
   "profile": {
     "login": "Tkd-Alex",
     "followers": 130,
@@ -8,11 +8,13 @@
   },
   "totals": {
     "stars": 1507,
-    "forks": 894,
+    "forks": 893,
     "commits": 1739,
     "externalPrsMerged": 32,
-    "dockerPulls": 244173,
-    "pypiLastMonth": 314
+    "dockerPulls": 244175,
+    "pypiLastMonth": 314,
+    "pypiDownloads": 99046,
+    "npmDownloads": 3409
   },
   "languages": [
     {
@@ -827,7 +829,7 @@
       "homepage": null,
       "language": "Python",
       "stars": 1278,
-      "forks": 807,
+      "forks": 806,
       "commits": 425,
       "created": "2021-01-11",
       "pushed": "2026-07-20",
