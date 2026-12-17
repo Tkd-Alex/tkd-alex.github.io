@@ -3,15 +3,19 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import HeroKey from '../components/HeroKey.astro';
 import ProjectCards from '../components/ProjectCards.astro';
+import CommitKeys from '../components/CommitKeys.astro';
+import LanguageChart from '../components/LanguageChart.astro';
+import CommitsChart from '../components/CommitsChart.astro';
 import github from '../data/github.json';
 import { profile } from '../data/site';
 
 const posts = (await getCollection('writing')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
 const fmt = (n: number) => n.toLocaleString('en-US');
 const facts = [
-  { value: fmt(github.totals.dockerPulls ?? 0), label: 'Docker pulls of the Twitch miner' },
-  { value: fmt(github.totals.stars), label: 'stars on my own repos' },
-  { value: fmt(github.totals.externalPrsMerged), label: 'pull requests merged into other projects' },
+  { value: github.totals.dockerPulls ?? 0, label: 'Docker pulls of the Twitch miner' },
+  { value: github.totals.stars, label: 'stars on my own repos' },
+  { value: github.totals.commits, label: 'commits to my public repos' },
+  { value: github.totals.externalPrsMerged, label: 'pull requests merged into other projects' },
 ];
 const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeric' });
 ---
@@ -29,13 +33,13 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
     <HeroKey />
   </section>
 
-  <section class="facts page" aria-label="In numbers">
+  <section class="facts page" aria-label="In numbers" data-reveal>
     <dl>
       {
         facts.map((f) => (
           <div>
             <dt class="muted">{f.label}</dt>
-            <dd class="num">{f.value}</dd>
+            <dd class="num" data-countup={f.value}>{fmt(f.value)}</dd>
           </div>
         ))
       }
@@ -47,7 +51,19 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
       <h2>Open source</h2>
       <a href="/work/">All work, with the client software</a>
     </div>
-    <ProjectCards limit={3} />
+    <ProjectCards limit={5} />
+  </section>
+
+  <section class="block page">
+    <div class="block-head">
+      <h2>Ten years of commits</h2>
+      <a href="/work/#numbers">More from the GitHub history</a>
+    </div>
+    <CommitKeys />
+    <div class="charts">
+      <LanguageChart />
+      <CommitsChart />
+    </div>
   </section>
 
   <section class="block page">
@@ -104,7 +120,7 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
 
   .facts dl {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.5rem;
     margin: 0;
     padding-block: 1.75rem;
@@ -176,11 +192,18 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
       justify-self: start;
     }
     .facts dl {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .posts li {
       grid-template-columns: 1fr;
       gap: 0.25rem;
     }
+  }
+  .charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    gap: 3rem 4rem;
+    align-items: start;
+    margin-top: 3.5rem;
   }
 </style>
