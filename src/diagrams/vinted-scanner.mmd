@@ -1,0 +1,9 @@
+flowchart LR
+  V[Vinted searches<br/>every 60 min] --> S[VintedScanner]
+  S --> E[Hardware Enricher<br/>CPU, RAM, SSD, price]
+  E -->|PassMark ratings| SC[Score 0-100]
+  SC --> T[Telegram alert<br/>with the verdict]
+  E --> DB[(SQLite market history)]
+  P[RAM, CPU and SSD hunts] --> DB
+  DB --> B[Upgrade and<br/>build cost]
+  DB --> D[Dashboard]

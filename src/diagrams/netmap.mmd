@@ -1,0 +1,7 @@
+flowchart LR
+  AX[TP-Link Archer AX55] --> HA[Home Assistant<br/>device trackers]
+  HA -->|"POST /api/template"| N[Netmap]
+  OP[GL.iNet Opal<br/>OpenWrt] -->|"SSH: iwinfo, ubus, ip neigh"| N
+  N --> DB[(SQLite history)]
+  N --> D[Dashboard]
+  N -->|"create / update monitors by MAC"| K[Uptime Kuma]

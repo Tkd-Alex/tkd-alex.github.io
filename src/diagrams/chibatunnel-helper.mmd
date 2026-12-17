@@ -1,0 +1,5 @@
+flowchart LR
+  E["Electron app<br/>(user)"] -->|"JSON over TCP<br/>127.0.0.1:47391"| H["chibatunnel-helper<br/>(SYSTEM / root)"]
+  H -->|spawn| T[tun2socks]
+  H -->|wg-quick / tunnel service| W[WireGuard]
+  H -->|netsh / iptables / pf| K[Kill switch rules]

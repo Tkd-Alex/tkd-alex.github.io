@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph PPU[Pay per use]
+    A1[Choose a node] --> B1[Start a session<br/>with an escrow deposit]
+  end
+  subgraph PLAN[Subscription plan]
+    A2[Choose a plan] --> B2[Subscribe]
+    B2 --> C2[Pick a node from the pool]
+    C2 --> D2[Start a session<br/>from the allocation]
+  end
+  B1 --> E[Handshake with the node]
+  D2 --> E
+  E --> F[Generate the config]
+  F --> G{Protocol}
+  G -->|WireGuard| H[wg-up through the helper]
+  G -->|V2Ray| I[v2ray + tun2socks]
+  H --> J([Tunnel up])
+  I --> J

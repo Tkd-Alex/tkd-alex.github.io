@@ -1,0 +1,9 @@
+flowchart LR
+  APP[Tuya app] -->|commands| R[Robot vacuum]
+  R -->|reports| APP
+  L[tinytuya listener] -. logs every frame .-> LOG[(Frame log<br/>+ my notes)]
+  LOG --> C[Claude]
+  C --> P[Protocol notes<br/>+ local CLI]
+  P --> G[gemini-cli]
+  G --> HA[Home Assistant<br/>HACS integration]
+  HA -->|local frames only| R

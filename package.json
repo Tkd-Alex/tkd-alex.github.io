@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "stats": "node scripts/fetch-github-stats.mjs"
+    "stats": "node scripts/fetch-github-stats.mjs",
+    "diagrams": "node scripts/render-diagrams.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
