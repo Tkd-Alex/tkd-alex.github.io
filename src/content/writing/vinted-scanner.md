@@ -1,10 +1,11 @@
 ---
 title: Teaching a Vinted scanner to judge mini PCs
 description: Hunting a second Proxmox node on Vinted, and a fork of VintedScanner that scores every listing, tracks the market and prices the upgrades.
-date: 2026-12-05
+date: 2026-12-18
 series: Things I'd never have built without AI
 volume: 4
 repo: https://github.com/Tkd-Alex/VintedScanner-Hardware-Enricher
+linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7539619186462068736/
 cover: /images/writing/vinted-valuemap.webp
 ---
 
