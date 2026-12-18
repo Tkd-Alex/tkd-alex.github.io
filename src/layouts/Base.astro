@@ -207,6 +207,37 @@ const graph = posting
         update();
       }
     </script>
+    <dialog class="lightbox" data-lightbox aria-label="Image">
+      <img alt="" />
+      <form method="dialog"><button class="lightbox-close" aria-label="Close">Close</button></form>
+    </dialog>
+
+    <script>
+      // Article images open full screen on click (or Enter); a click anywhere or Esc closes them.
+      const box = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+      const big = box?.querySelector('img');
+      if (box && big && typeof box.showModal === 'function') {
+        for (const img of document.querySelectorAll<HTMLImageElement>('.prose img')) {
+          img.classList.add('zoomable');
+          img.tabIndex = 0;
+          img.setAttribute('role', 'button');
+          img.setAttribute('aria-label', `Open full screen: ${img.alt}`);
+          const open = () => {
+            big.src = img.currentSrc || img.src;
+            big.alt = img.alt;
+            box.showModal();
+          };
+          img.addEventListener('click', open);
+          img.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              open();
+            }
+          });
+        }
+        box.addEventListener('click', () => box.close());
+      }
+    </script>
   </body>
 </html>
 
