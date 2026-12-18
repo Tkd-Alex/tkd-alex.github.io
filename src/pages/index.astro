@@ -327,6 +327,23 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
     font-size: var(--step--1);
   }
 
+  /* Phones: a smaller headline and lede so the numbers come sooner. */
+  @media (max-width: 40rem) {
+    .hero {
+      gap: 2rem;
+      padding-block: 2rem 2.5rem;
+    }
+    h1 {
+      font-size: 2.25rem;
+    }
+    .lede {
+      margin-top: 1rem;
+      font-size: var(--step-0);
+    }
+    .hero-links {
+      margin-top: 1.25rem;
+    }
+  }
   @media (max-width: 64rem) {
     .facts dl {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -351,7 +368,7 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', { month: 'short', year: 'numeri
       grid-template-columns: 1fr;
     }
     .hero :global(.hero-key) {
-      justify-self: start;
+      justify-self: center;
     }
     .facts dl {
       grid-template-columns: repeat(2, minmax(0, 1fr));
