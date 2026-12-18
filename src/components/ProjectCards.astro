@@ -157,6 +157,12 @@ const fmt = (n: number) => n.toLocaleString('en-US');
   .wide .cover {
     aspect-ratio: 16 / 6.2;
   }
+  /* On phones the previews are too small to read and make the list very long: text only. */
+  @media (max-width: 40rem) {
+    .cover {
+      display: none;
+    }
+  }
   .code {
     margin: 0;
     padding: 1.25rem 1.25rem;
