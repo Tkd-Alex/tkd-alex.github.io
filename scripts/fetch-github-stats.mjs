@@ -93,10 +93,46 @@ async function optionalJson(url) {
   }
 }
 
+// Contributions per day from the GitHub calendar, one year per query (the API's limit).
+// With "Private contributions" on in the profile settings, the calendar counts private
+// repos too, as bare numbers: no repo names, nothing else leaks. It's the same data
+// anyone sees on the profile page, so the default Actions token is enough.
+async function contributionDays(since) {
+  const days = [];
+  for (let year = Number(since.slice(0, 4)); year <= new Date().getUTCFullYear(); year++) {
+    const res = await fetch('https://api.github.com/graphql', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        query: `query($login: String!, $from: DateTime!, $to: DateTime!) {
+          user(login: $login) { contributionsCollection(from: $from, to: $to) {
+            contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }`,
+        variables: { login: USER, from: `${year}-01-01T00:00:00Z`, to: `${year}-12-31T23:59:59Z` },
+      }),
+    });
+    const body = res.ok ? await res.json() : null;
+    const weeks = body?.data?.user?.contributionsCollection?.contributionCalendar?.weeks;
+    if (!weeks) throw new Error(`GitHub GraphQL ${res.status} on the ${year} calendar`);
+    for (const w of weeks) for (const d of w.contributionDays) if (d.date.startsWith(String(year))) days.push(d);
+  }
+  return days;
+}
+
 async function main() {
   const previous = JSON.parse(await readFile(OUT, 'utf8').catch(() => '{}'));
 
   const { body: profile } = await gh(`/users/${USER}`);
+  const days = await contributionDays(profile.created_at);
+  const contributionsByWeek = {};
+  const contributionsByYear = {};
+  for (const d of days) {
+    if (!d.contributionCount) continue;
+    const t = new Date(`${d.date}T00:00:00Z`);
+    const sunday = new Date(t.getTime() - t.getUTCDay() * 86_400_000).toISOString().slice(0, 10);
+    contributionsByWeek[sunday] = (contributionsByWeek[sunday] || 0) + d.contributionCount;
+    const y = t.getUTCFullYear();
+    contributionsByYear[y] = (contributionsByYear[y] || 0) + d.contributionCount;
+  }
   const { body: allRepos } = await gh(`/users/${USER}/repos?per_page=100&type=owner`);
   const own = allRepos.filter((r) => !r.fork && r.name !== `${USER.toLowerCase()}.github.io`);
   const forks = allRepos.filter((r) => r.fork && FEATURED_FORKS.includes(r.name));
@@ -179,7 +215,16 @@ async function main() {
       pypiLastMonth: pypi?.data?.last_month ?? previous.totals?.pypiLastMonth ?? null,
       pypiDownloads: pypiAll ?? previous.totals?.pypiDownloads ?? null,
       npmDownloads: npmAll ?? previous.totals?.npmDownloads ?? null,
+      contributions: days.reduce((sum, d) => sum + d.contributionCount, 0),
     },
+    // All GitHub contributions (commits, pull requests, issues, reviews), private repos
+    // included as counts only. Sunday-starting weeks with at least one, oldest first.
+    contributionsByWeek: Object.entries(contributionsByWeek)
+      .map(([week, count]) => ({ week, count }))
+      .sort((a, b) => a.week.localeCompare(b.week)),
+    contributionsByYear: Object.entries(contributionsByYear)
+      .map(([year, count]) => ({ year: Number(year), count }))
+      .sort((a, b) => a.year - b.year),
     languages: Object.entries(languages)
       .map(([name, bytes]) => ({ name, bytes }))
       .sort((a, b) => b.bytes - a.bytes),
@@ -198,7 +243,7 @@ async function main() {
 
   await writeFile(OUT, JSON.stringify(data, null, 2) + '\n');
   console.log(
-    `github.json: ${repos.length} repos (${forks.length} featured forks), ${data.totals.stars} stars, ${data.totals.commits} commits, ${data.languages.length} languages`,
+    `github.json: ${repos.length} repos (${forks.length} featured forks), ${data.totals.stars} stars, ${data.totals.commits} commits, ${data.totals.contributions} contributions, ${data.languages.length} languages`,
   );
 }
 
