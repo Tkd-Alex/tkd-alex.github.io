@@ -1,9 +1,10 @@
 ---
-// Commits per year to Alessandro's own public repos. The current year is the one green bar.
+// GitHub contributions per year, private repos included as counts. The current year is the one green bar.
 import github from '../data/github.json';
 
-const byYear = new Map(github.commitsByYear.map((r) => [r.year, r.commits]));
-const first = Math.min(...byYear.keys());
+const byYear = new Map(github.contributionsByYear.map((r) => [r.year, r.count]));
+// Start at the first year with a real body of work, as the weekly grid does.
+const first = github.contributionsByYear.find((r) => r.count >= 10)?.year ?? Math.min(...byYear.keys());
 const thisYear = new Date(github.fetchedAt).getUTCFullYear();
 const rows = Array.from({ length: thisYear - first + 1 }, (_, i) => {
   const year = first + i;
@@ -23,11 +24,11 @@ const y = (v: number) => pad.t + (1 - v / peak.commits) * (H - pad.t - pad.b);
 <figure class="chart" data-reveal>
   <figcaption>
     <span class="chart-title">
-      {now.commits} commits so far in {now.year}; the peak was {peak.year} with {peak.commits}
+      {now.commits.toLocaleString('en-US')} contributions so far in {now.year}; the peak was {peak.year} with {peak.commits.toLocaleString('en-US')}
     </span>
-    <span class="muted">{total.toLocaleString('en-US')} commits to public repos since {first}; private client work not included</span>
+    <span class="muted">{total.toLocaleString('en-US')} GitHub contributions since {first}, private repos included</span>
   </figcaption>
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Commits per year from ${first} to ${thisYear}`}>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`GitHub contributions per year from ${first} to ${thisYear}`}>
     <line x1={pad.l} x2={W - pad.r} y1={H - pad.b} y2={H - pad.b} class="axis" />
     {
       rows.map((r, i) => {
@@ -45,7 +46,7 @@ const y = (v: number) => pad.t + (1 - v / peak.commits) * (H - pad.t - pad.b);
               class={current ? 'bar is-now' : 'bar'}
               style={`--i:${i}`}
             >
-              <title>{`${r.year}: ${r.commits} commits`}</title>
+              <title>{`${r.year}: ${r.commits} contributions`}</title>
             </rect>
             {(r.commits === peak.commits || current) && (
               <text x={x + barW / 2} y={top - 7} text-anchor="middle" class="value">
