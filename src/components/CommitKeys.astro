@@ -1,12 +1,14 @@
 ---
-// Every week since my first public commit, as a row of keys per year. A key lights up
-// green in proportion to the commits I pushed that week, across my own public repos.
+// Every week since my first GitHub contribution, as a row of keys per year. A key lights up
+// green in proportion to that week's contributions: commits, pull requests, issues and
+// reviews, private repos included (GitHub gives those as counts only).
 // When the grid scrolls into view the keys switch on left to right, like a typing wave
 // (see the reveal script in Base.astro); without JS or with reduced motion they are simply lit.
 import github from '../data/github.json';
 
-const byWeek = new Map(github.commitsByWeek.map((w) => [w.week, w.commits]));
-const firstYear = github.commitsByYear[0]?.year ?? 2016;
+const byWeek = new Map(github.contributionsByWeek.map((w) => [w.week, w.count]));
+// The first year with a real body of work; a lone early contribution doesn't start the grid.
+const firstYear = github.contributionsByYear.find((y) => y.count >= 10)?.year ?? 2016;
 const thisYear = new Date(github.fetchedAt).getUTCFullYear();
 const years = Array.from({ length: thisYear - firstYear + 1 }, (_, i) => firstYear + i);
 
@@ -22,12 +24,14 @@ function weeksOf(year: number) {
   }
   return out;
 }
-const level = (c: number) => (c === 0 ? 0 : c <= 2 ? 1 : c <= 6 ? 2 : c <= 15 ? 3 : 4);
+const level = (c: number) => (c === 0 ? 0 : c <= 5 ? 1 : c <= 15 ? 2 : c <= 40 ? 3 : 4);
 
 const rows = years.map((y) => ({ year: y, weeks: weeksOf(y) }));
-const total = github.commitsByWeek.reduce((s, w) => s + w.commits, 0);
-const active = github.commitsByWeek.length;
-const best = github.commitsByWeek.reduce((a, b) => (b.commits > a.commits ? b : a), { week: '', commits: 0 });
+// Weeks that end in a shown year (a week starting late in December belongs to the next row).
+const shown = github.contributionsByWeek.filter((w) => new Date(Date.parse(w.week) + 6 * 86_400_000).getUTCFullYear() >= firstYear);
+const total = shown.reduce((s, w) => s + w.count, 0);
+const active = shown.length;
+const best = shown.reduce((a, b) => (b.count > a.count ? b : a), { week: '', count: 0 });
 
 const CELL = 11;
 const GAP = 3;
@@ -38,13 +42,13 @@ const fmtDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short
 ---
 <figure class="keys" data-reveal>
   <figcaption>
-    <span class="title">{total.toLocaleString('en-US')} commits in {active} active weeks since {firstYear}</span>
+    <span class="title">{total.toLocaleString('en-US')} contributions in {active} active weeks since {firstYear}</span>
     <span class="muted">
-      One key per week, my own public repos. The brightest week was {fmtDate.format(new Date(best.week))}, with {best.commits} commits.
+      One key per week: commits, pull requests and reviews, private repos included. The brightest week was {fmtDate.format(new Date(best.week))}, with {best.count}.
     </span>
   </figcaption>
   <div class="scroll">
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Weekly commits from ${firstYear} to ${thisYear}`}>
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Weekly GitHub contributions from ${firstYear} to ${thisYear}`}>
       {
         rows.map((r, ri) => (
           <g transform={`translate(0 ${ri * (CELL + GAP + 3)})`}>
@@ -61,7 +65,7 @@ const fmtDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short
                 class={`k l${level(w.commits)}`}
                 style={`--i:${wi}`}
               >
-                {w.commits > 0 && <title>{`${w.commits} commits, week of ${fmtDate.format(new Date(w.week))}`}</title>}
+                {w.commits > 0 && <title>{`${w.commits} contributions, week of ${fmtDate.format(new Date(w.week))}`}</title>}
               </rect>
             ))}
           </g>
